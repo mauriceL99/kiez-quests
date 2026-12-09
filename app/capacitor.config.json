@@ -1,0 +1,19 @@
+{
+  "appId": "com.mauricel99.kiezquests",
+  "appName": "Kiez Quests",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#12132a",
+    "scheme": "Kiez Quests"
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
+  }
+}

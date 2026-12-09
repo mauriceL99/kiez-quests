@@ -6,7 +6,8 @@ const LS={get(k,d){try{const v=localStorage.getItem('kq_'+k);return v==null?d:JS
 const ic=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const km=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.lng)*t;const h=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const standalone=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const PN=NATIVE?window.Capacitor.Plugins.PushNotifications:null;
+const standalone=NATIVE||window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 
 /* ---------- Sprache ---------- */
 let lang=LS.get('lang',null)||((navigator.language||'de').toLowerCase().startsWith('de')?'de':'en');
@@ -402,8 +403,8 @@ function shopHTML(){const o=others(),bal=balance(me);
  ${hist.length?`<h2 class="h2" style="margin-top:22px">${t('history')}</h2><div class="box" style="margin-top:0">${hist.map(x=>red(x,0)).join('')}</div>`:''}`}
 
 /* ---------- Profil ---------- */
-function inviteLink(){return location.origin+location.pathname+'#join='+code}
-function pushState(){if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return isIOS&&!standalone?'ios-browser':'unsupported';return Notification.permission}
+function inviteLink(){return(NATIVE?(KQ.web||'https://mauricel99.github.io/kiez-quests/'):location.origin+location.pathname)+'#join='+code}
+function pushState(){if(NATIVE)return LS.get('npush','default');if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return isIOS&&!standalone?'ios-browser':'unsupported';return Notification.permission}
 function profileHTML(){const p=meP();const all=[p,...others()];
  const pcs=all.map(x=>{const h=earned(x.id),Lv=level(h),pct=Lv.next?Math.round((h-Lv.cur)/(Lv.next-Lv.cur)*100):100;const done=qs().filter(q=>q.to_id===x.id&&q.status==='confirmed').length;
   return`<div class="pc"><span class="lt" style="background:${color(x.id)}">${esc(letter(x.id))}</span><h4>${esc(x.nick)}</h4><p>${x.id===me?t('you')+' · ':''}${Lv.name}</p><div class="big">${ic('heart')}${h}</div><div class="bar"><i style="width:${pct}%"></i></div><p>${done} ${done===1?t('done1'):t('doneN')}${Lv.next?t('toNext',Lv.next-h,t('levels')[Lv.i+1]):''}</p>${x.id!==me?`<div class="acts"><button class="btn" data-act="poke" data-id="${esc(x.id)}">${ic('bell')}${t('poke')}</button></div>`:''}</div>`}).join('');
@@ -426,7 +427,8 @@ function profileHTML(){const p=meP();const all=[p,...others()];
  ${arch.length?`<div class="box" style="margin-top:0">${arch.map(q=>`<div class="mini"><span class="lt" style="background:${color(q.from_id)}">${esc(letter(q.from_id))}</span><div><b>${esc(q.title)}</b><small>${q.status==='confirmed'?t('archDone',num(q.hearts,1,5)):t('archDeclined')} · ${q.to_id===me?t('forYou'):t('forN',esc(nick(q.to_id)))}</small></div>${q.from_id===me?`<button data-act="again" data-id="${esc(q.id)}">${t('again')}</button>`:''}<button data-act="remove" data-id="${esc(q.id)}" aria-label="${t('del')}">${ic('x')}</button></div>`).join('')}</div>`:`<div class="empty">${t('archiveEmpty')}</div>`}
  <div class="acts" style="margin-top:22px"><button class="btn ghost" data-act="logout">${t('logout')}</button></div>
  <p class="note">${t('credits')}</p>`}
-async function enablePush(){try{
+async function enablePush(){if(NATIVE){try{let pm=await PN.checkPermissions();if(pm.receive!=='granted')pm=await PN.requestPermissions();if(pm.receive!=='granted'){LS.set('npush','denied');toast(t('pushNotAllowed'));render();return}await PN.register()}catch(e){toast(t('pushFail')+(e.message||e))}return}
+ try{
  const perm=await Notification.requestPermission();if(perm!=='granted'){toast(t('pushNotAllowed'));return}
  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(KQ.vapid)});
@@ -493,7 +495,7 @@ function inviteSheet(){const txt=t('inviteMsg',inviteLink())+` (Code ${fmtCode(c
  openSheet(`<h2 class="h2">${t('crewReady')}</h2><p class="sub" style="margin-top:0">${t('crewReadySub')}</p>
  <div class="box" style="margin-top:0"><div class="code">${esc(fmtCode(code))}</div><p id="invtxt" style="word-break:break-all">${esc(txt)}</p></div>
  <div class="acts"><button class="btn pri" data-act="share">${t('shareInv')}</button><button class="btn" data-act="copyinv">${t('copy')}</button></div>
- <p class="note">${t('homeTip')}</p>
+ ${NATIVE?'':`<p class="note">${t('homeTip')}</p>`}
  <div class="acts"><button class="btn ghost" data-act="close">${t('toMap')}</button></div>`)}
 function setSession(c,p){code=c;me=p;LS.set('code',c);LS.set('pid',p);firstLoad=!LS.get('init_'+c,false);connect()}
 function logout(){LS.del('code');LS.del('pid');code=null;me=null;ready=false;S.players={};S.quests={};render();startSheet()}
@@ -571,7 +573,13 @@ window.addEventListener('online',()=>code&&load());
 window.addEventListener('resize',()=>{if(!mobile())$('#app').classList.remove('col')});
 setInterval(()=>{if(!document.hidden&&code)load()},20000);
 setInterval(()=>{if(ready&&!sheetOpen()&&['mine','sent'].includes(tab)&&qs().some(q=>q.deadline))render()},30000);
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e));
+if(NATIVE){
+ PN.addListener('registration',async tk=>{try{await rpc('kq_push_save',{p_code:code,p_player:me,p_sub:{endpoint:'apns:'+tk.value,type:'apns'}});if(LS.get('npush','')!=='granted'){LS.set('npush','granted');toast(t('pushOk'))}render()}catch(e){console.warn(e)}});
+ PN.addListener('registrationError',e=>toast(t('pushFail')+(e.error||'')));
+ PN.addListener('pushNotificationReceived',()=>load());
+ PN.addListener('pushNotificationActionPerformed',a=>{const id=a?.notification?.data?.quest;load().then(()=>{if(id){setCol(false);select(id,true)}})});
+ PN.checkPermissions().then(pm=>{if(pm.receive==='granted'){LS.set('npush','granted');const go=()=>{if(code&&me)PN.register();else setTimeout(go,3000)};go()}}).catch(()=>{});
+}else if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e));
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='kq-sync')load();if(e.data?.type==='kq-open'){const u=new URL(e.data.url);const id=u.searchParams.get('q');load().then(()=>{if(id){setCol(false);select(id,true)}})}})}
 
 /* ---------- Start ---------- */
