@@ -190,7 +190,7 @@ function restyle(){const st=map.getStyle();if(!st)return;findPoiLayers();
  if(lang==='en')for(const l of st.layers){if(l.type==='symbol'&&l.layout&&l.layout['text-field']){try{map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:en'],['get','name_en'],['get','name']])}catch(e){}}}}
 map.on('style.load',()=>{restyle();renderMarkers()});
 map.on('styledata',()=>{if(!poiLayers.length)findPoiLayers()});
-$('#styleBtn').onclick=()=>{gta=!gta;LS.set('gta',gta);map.setStyle(KQ.style);toast(gta?t('styleGame'):t('styleNormal'))};
+$('#styleBtn').onclick=()=>{gta=!gta;LS.set('gta',gta);map.setStyle(KQ.style,{diff:false});toast(gta?t('styleGame'):t('styleNormal'))};
 map.on('mousemove',e=>{if(!poiLayers.length)return;const f=map.queryRenderedFeatures(e.point,{layers:poiLayers});map.getCanvas().style.cursor=pick?'crosshair':f.length?'pointer':''});
 function poiAt(pt){if(!poiLayers.length)return null;const fs=map.queryRenderedFeatures([[pt.x-16,pt.y-16],[pt.x+16,pt.y+16]],{layers:poiLayers});if(!fs.length)return null;
  let best=null,bd=1e9;for(const f of fs){if(f.geometry.type!=='Point')continue;const p=map.project(f.geometry.coordinates),d=(p.x-pt.x)**2+(p.y-pt.y)**2;if(d<bd){bd=d;best=f}}return best}
@@ -451,7 +451,7 @@ function inviteSheet(){const txt=t('inviteMsg',inviteLink())+` (Code ${fmtCode(c
  <div class="acts"><button class="btn ghost" data-act="close">${t('toMap')}</button></div>`)}
 function setSession(c,p){code=c;me=p;LS.set('code',c);LS.set('pid',p);firstLoad=!LS.get('init_'+c,false);connect()}
 function logout(){LS.del('code');LS.del('pid');code=null;me=null;ready=false;S.players={};S.quests={};render();startSheet()}
-function setLang(l){if(l===lang)return;lang=l;LS.set('lang',l);staticText();syncLang();map.setStyle(KQ.style);
+function setLang(l){if(l===lang)return;lang=l;LS.set('lang',l);staticText();syncLang();map.setStyle(KQ.style,{diff:false});
  if(sheetOpen()){const id=$('#jcode')?'start':($('#jn')?'who':null);if(id==='start')startSheet($('#jcode').value);else if(id==='who')whoSheet()}
  draft=null;render()}
 
