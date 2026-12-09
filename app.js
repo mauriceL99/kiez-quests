@@ -509,7 +509,7 @@ document.addEventListener('click',e=>{
  const d=tg.dataset;
  if(d.tab){tab=d.tab;LS.set('tab',tab);sel=null;if(tab==='new'&&!draft)draft=newDraft();setCol(false);render();$('#panel').scrollTop=0;return}
  if(d.lang){setLang(d.lang);return}
- if(d.mode){draft.mode=d.mode;render();return}
+ if(d.mode){if(d.mode==='chain'&&draft.mode!=='chain'&&!draft.chain.length)Object.assign(draft,{icon:'star',title:'',note:''});draft.mode=d.mode;render();return}
  if(d.rep){draft.rep=d.rep;render();return}
  if(d.buy){act(async()=>{await rpc('kq_redeem',{p_code:code,p_actor:me,p_reward:d.buy});chime();toast(t('redeemed'));sync()});return}
  if(d.sugg!==undefined){const g=t('sugg')[+d.sugg];shopDraft={title:g[0],cost:g[1],icon:g[2]};render();return}
