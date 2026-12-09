@@ -178,3 +178,8 @@ textarea.in{min-height:72px;resize:vertical}
 .qk .ic{width:16px;height:16px}
 .pp .btn{min-height:40px;font-size:14px;padding:0 10px}
 .pp .btn .ic{width:16px;height:16px}
+
+.chip{display:inline-flex;align-items:center;gap:4px}.chip .ic{width:13px;height:13px}
+.seg .pill{flex:1}
+.pill .ic{width:18px;height:18px;vertical-align:-4px}
+.lt .ic{width:20px;height:20px;color:#1b1d36}

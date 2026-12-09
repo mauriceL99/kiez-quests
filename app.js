@@ -11,7 +11,12 @@ const standalone=window.navigator.standalone===true||matchMedia('(display-mode: 
 /* ---------- Sprache ---------- */
 let lang=LS.get('lang',null)||((navigator.language||'de').toLowerCase().startsWith('de')?'de':'en');
 const L={
-de:{loading:'Lade …',pickTap:'Tippe auf einen Laden oder Ort',pickHome:'Tippe auf dein Zuhause',cancel:'Abbrechen',myLoc:'Mein Standort',mapStyle:'Kartenstil wechseln',styleGame:'Spielkarten-Look',styleNormal:'Normale Karte',
+de:{tabShop:'Shop',single:'Einmalig',recurring:'Wiederkehrend',chain:'Story',daily:'Täglich',weekly:'Wöchentlich',streak:n=>'Serie '+n,stopRepeat:'Wiederholung stoppen',repeatStopped:'Wiederholung gestoppt.',repeatInfo:'Nach jeder Bestätigung kommt die nächste automatisch, mit neuer Frist. Pünktlich erledigt verlängert die Serie.',
+ chainTitle:'Name der Story',chainTitlePh:'z. B. Überraschungs-Date',chainInfo:'Stationen werden nacheinander freigeschaltet. Erst wenn eine bestätigt ist, kommt die nächste.',station:n=>'Station '+n,addStation:'Station hinzufügen',stationAdded:'Station hinzugefügt. Jetzt die nächste.',chainMin:'Eine Story braucht mindestens 2 Stationen.',sendChain:'Story verschicken',chapter:(a,b)=>'Kapitel '+a+'/'+b,storyDone:'Story abgeschlossen',locked:'gesperrt',
+ balance:'Dein Guthaben',spendable:'Herzen zum Ausgeben',offeredBy:n=>'Angebote von '+n,noOffers:n=>n+' hat noch nichts angeboten. Stups an!',yourOffers:'Deine Angebote',yourOffersSub:'Was bekommt dein Partner, wenn er Herzen ausgibt?',addOffer:'Angebot hinzufügen',offerTitle:'Was bietest du an?',offerPh:'z. B. Massage',cost:'Preis in Herzen',buy:c=>'Einlösen für '+c,notEnough:'Nicht genug Herzen.',redeemed:'Eingelöst! Dein Partner bekommt Bescheid.',
+ toFulfil:'Einzulösen von dir',mineOpen:'Deine offenen Einlösungen',fulfil:'Erledigt',fulfilled:'Als erledigt markiert.',waiting:'wartet',doneLbl:'erledigt',history:'Verlauf',suggestions:'Vorschläge',offerSaved:'Angebot gespeichert.',
+ sugg:[['Massage',15,'heart'],['Ich koche',10,'food'],['Frühstück ans Bett',12,'coffee'],['Filmabend deiner Wahl',8,'star'],['Einmal nicht abwaschen',6,'recycle'],['Date-Abend geplant',20,'gift']],
+ loading:'Lade …',pickTap:'Tippe auf einen Laden oder Ort',pickHome:'Tippe auf dein Zuhause',cancel:'Abbrechen',myLoc:'Mein Standort',mapStyle:'Kartenstil wechseln',styleGame:'Spielkarten-Look',styleNormal:'Normale Karte',
  tabMine:'Für mich',tabSent:'Gesendet',tabNew:'+ Quest',tabMe:'Profil',yourQuests:'Deine Quests',sentByYou:'Von dir verschickt',
  emptyMineT:'Alles ruhig',emptyMine:'Keine offenen Quests. Genieß es, solange es hält.',emptySentT:'Noch keine Missionen',emptySent:'Tipp auf „+ Quest“ oder direkt auf ein Symbol auf der Karte.',
  st_open:'Neu',st_accepted:'Unterwegs',st_done:'Prüfen',st_confirmed:'Erfüllt',st_declined:'Abgelehnt',
@@ -50,7 +55,12 @@ de:{loading:'Lade …',pickTap:'Tippe auf einen Laden oder Ort',pickHome:'Tippe 
  levels:['Neuling','Späti-Stammgast','Kiez-Profi','Kiez-Legende','Held:in der Stadt','Endgegner der Herzen'],
  tpl:{coffee:['Bring mir Kaffee','Iced Americano bitte. Ich bin so müde.'],food:['Essen holen','Einmal mit alles, bitte.'],bottle:['Späti-Run','Was zu trinken und was Süßes.'],shirt:['Reinigung abholen','Bitteeeee'],box:['Paket abholen','Liegt hier für mich bereit.'],home:['Möbel aufbauen','Die Wohnung richtet sich nicht von allein ein.'],flower:['Blumen besorgen','Überrasch mich.'],gift:['Ich will ein Geschenk','Jetzt SOFORT.'],bag:['Einkauf erledigen','Liste schicke ich dir gleich.'],recycle:['Pfand wegbringen','Die Tüten stehen im Flur.'],star:['Eigene Quest',''],bread:['Brötchen holen','Frühstück wäre ein Traum.'],letter:['Brief einwerfen','Liegt auf dem Tisch.'],drug:['Drogerie-Run','Ich schick dir die Liste.']},
  kinds:{cafe:'Café',restaurant:'Restaurant',fast_food:'Imbiss',bar:'Bar',pub:'Kneipe',beer:'Kneipe',supermarket:'Supermarkt',convenience:'Späti / Kiosk',bakery:'Bäckerei',pharmacy:'Apotheke',chemist:'Drogerie',clothes:'Kleidung',clothing_store:'Kleidung',dry_cleaning:'Reinigung',laundry:'Wäscherei',florist:'Blumenladen',kiosk:'Kiosk',post:'Post',post_office:'Post',post_box:'Briefkasten',parcel_locker:'Packstation',shop:'Laden',grocery:'Lebensmittel',beverages:'Getränke',alcohol_shop:'Getränke',hairdresser:'Friseur',ice_cream:'Eisdiele',park:'Park',furniture:'Möbel',hardware:'Baumarkt',doityourself:'Baumarkt',books:'Bücher',electronics:'Elektronik',station:'Bahnhof',railway:'Bahnhof',bus:'Bushaltestelle',bus_stop:'Bushaltestelle',tram_stop:'Tramhaltestelle',subway:'U-Bahn',halt:'Haltestelle',ferry_terminal:'Fähre',platform:'Bahnsteig',parking:'Parkplatz',bicycle_parking:'Fahrradparkplatz',fuel:'Tankstelle',atm:'Geldautomat',bank:'Bank',cinema:'Kino',theatre:'Theater',nightclub:'Club',biergarten:'Biergarten',department_store:'Kaufhaus',mall:'Einkaufszentrum',butcher:'Fleischerei',greengrocer:'Obst & Gemüse',deli:'Feinkost',shoes:'Schuhe',cosmetics:'Kosmetik',mobile_phone:'Handyladen',optician:'Optiker',gift:'Geschenke',toys:'Spielzeug',pet:'Tierbedarf',bicycle:'Fahrradladen',school:'Schule',kindergarten:'Kita',college:'Hochschule',hospital:'Krankenhaus',doctors:'Arztpraxis',dentist:'Zahnarzt',playground:'Spielplatz',place_of_worship:'Gotteshaus',town_hall:'Rathaus',library:'Bibliothek',museum:'Museum',attraction:'Sehenswürdigkeit',hotel:'Hotel',police:'Polizei',fire_station:'Feuerwehr',toilets:'Toilette',drinking_water:'Trinkbrunnen',primary:'Straße',secondary:'Straße',tertiary:'Straße',residential:'Straße',house:'Adresse'}},
-en:{loading:'Loading …',pickTap:'Tap a shop or place',pickHome:'Tap your home',cancel:'Cancel',myLoc:'My location',mapStyle:'Change map style',styleGame:'Game map look',styleNormal:'Normal map',
+en:{tabShop:'Shop',single:'One-off',recurring:'Recurring',chain:'Story',daily:'Daily',weekly:'Weekly',streak:n=>'Streak '+n,stopRepeat:'Stop repeating',repeatStopped:'Repeat stopped.',repeatInfo:'After every confirmation the next one arrives automatically with a new deadline. On time keeps the streak going.',
+ chainTitle:'Story name',chainTitlePh:'e.g. Surprise date',chainInfo:'Stations unlock one after another. The next one only appears once the previous one is confirmed.',station:n=>'Station '+n,addStation:'Add station',stationAdded:'Station added. Now the next one.',chainMin:'A story needs at least 2 stations.',sendChain:'Send story',chapter:(a,b)=>'Chapter '+a+'/'+b,storyDone:'Story complete',locked:'locked',
+ balance:'Your balance',spendable:'hearts to spend',offeredBy:n=>'Offers from '+n,noOffers:n=>n+' hasn’t offered anything yet. Poke them!',yourOffers:'Your offers',yourOffersSub:'What does your partner get for spending hearts?',addOffer:'Add offer',offerTitle:'What do you offer?',offerPh:'e.g. Massage',cost:'Price in hearts',buy:c=>'Redeem for '+c,notEnough:'Not enough hearts.',redeemed:'Redeemed! Your partner has been notified.',
+ toFulfil:'For you to deliver',mineOpen:'Your open redemptions',fulfil:'Done',fulfilled:'Marked as done.',waiting:'waiting',doneLbl:'done',history:'History',suggestions:'Suggestions',offerSaved:'Offer saved.',
+ sugg:[['Massage',15,'heart'],['I cook dinner',10,'food'],['Breakfast in bed',12,'coffee'],['Movie night, your pick',8,'star'],['A night off dishes',6,'recycle'],['Date night, planned by me',20,'gift']],
+ loading:'Loading …',pickTap:'Tap a shop or place',pickHome:'Tap your home',cancel:'Cancel',myLoc:'My location',mapStyle:'Change map style',styleGame:'Game map look',styleNormal:'Normal map',
  tabMine:'For me',tabSent:'Sent',tabNew:'+ Quest',tabMe:'Profile',yourQuests:'Your quests',sentByYou:'Sent by you',
  emptyMineT:'All quiet',emptyMine:'No open quests. Enjoy it while it lasts.',emptySentT:'No missions yet',emptySent:'Tap “+ Quest” or tap a symbol on the map.',
  st_open:'New',st_accepted:'On it',st_done:'Check',st_confirmed:'Passed',st_declined:'Declined',
@@ -106,7 +116,7 @@ const DEFAULT_VIEW={lat:52.507,lng:13.405,z:13};
 /* ---------- Zustand ---------- */
 const sb=supabase.createClient(KQ.url,KQ.key,{auth:{persistSession:false,autoRefreshToken:false}});
 let code=LS.get('code',null),me=LS.get('pid',null);
-const S={players:{},quests:{}};
+const S={players:{},quests:{},rewards:[],redemptions:[]};
 let ready=false,tab=LS.get('tab','mine'),sel=null,pick=null,draft=null,busy=false,pos=null,lastLocSent=null,channel=null,loadSeq=0;
 let firstLoad=!LS.get('init_'+code,false);
 let notified=new Set(LS.get('notified',[]));const shown=new Set();const arrived=new Set();
@@ -117,7 +127,7 @@ const color=id=>{const c=S.players[id]?.color;return COLORS.includes(c)?c:COLORS
 const letter=id=>(nick(id).trim()[0]||'?').toUpperCase();
 const others=()=>Object.values(S.players).filter(p=>p.id!==me);
 const qs=()=>Object.values(S.quests);
-const earned=id=>qs().filter(q=>q.to_id===id&&q.status==='confirmed').reduce((a,q)=>a+(+q.hearts||0),0);
+const earned=id=>+S.players[id]?.earned||0;const balance=id=>earned(id)-(+S.players[id]?.spent||0);
 const level=h=>{let i=0;LEVELS.forEach((l,j)=>{if(h>=l)i=j});return{i,name:t('levels')[i],next:LEVELS[i+1]??null,cur:LEVELS[i]}};
 const safeIcon=k=>ICONS.includes(k)?k:'star';
 const num=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
@@ -129,12 +139,12 @@ const fmtCode=c=>String(c||'').replace(/(.{4})(?=.)/g,'$1-');
 async function rpc(fn,args){const{data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
 function errMsg(e){const m=(e&&(e.message||e.details))||'';
  if(m.includes('crew_not_found'))return t('eCrew');if(m.includes('player_not_found'))return t('ePlayer');if(m.includes('action_not_allowed'))return t('eAction');
- if(m.includes('crew_full'))return t('eFull');if(m.includes('image_invalid'))return t('eImg');if(!navigator.onLine)return t('eOffline');return t('eGeneric')}
+ if(m.includes('crew_full'))return t('eFull');if(m.includes('not_enough'))return t('notEnough');if(m.includes('chain_steps'))return t('chainMin');if(m.includes('image_invalid'))return t('eImg');if(!navigator.onLine)return t('eOffline');return t('eGeneric')}
 async function act(fn){if(busy)return;busy=true;try{await fn()}catch(e){console.warn(e);toast(errMsg(e));if(String(e?.message).includes('action_not_allowed'))load()}finally{busy=false;render()}}
 async function load(){if(!code)return;const seq=++loadSeq;
  try{const d=await rpc('kq_state',{p_code:code});if(seq!==loadSeq)return;
   const P={};(d.players||[]).forEach(p=>P[p.id]=p);S.players=P;
-  const Q={};(d.quests||[]).forEach(q=>Q[q.id]=q);S.quests=Q;
+  const Q={};(d.quests||[]).forEach(q=>Q[q.id]=q);S.quests=Q;S.rewards=d.rewards||[];S.redemptions=d.redemptions||[];
   ready=true;afterData()}
  catch(e){console.warn(e);const m=String(e?.message||'');if(m.includes('crew_not_found')){logout();toast(t('crewGone'))}else if(!ready){$('#view').innerHTML=`<div class="empty"><b>${t('connT')}</b>${t('conn')}</div>`}}}
 function sync(){load();try{channel&&channel.send({type:'broadcast',event:'sync',payload:{}})}catch(e){}}
@@ -260,6 +270,8 @@ function card(q,full){
  const dt=distTxt(q);if(dt)m+=`<span>${esc(dt)}</span>`;
  if(q.urg>0)m+=`<span class="stars">${'★'.repeat(num(q.urg,0,3))}</span>`;
  if(q.deadline&&['open','accepted'].includes(st)){const[x,l]=dl(ts(q.deadline));m+=`<span class="${l?'late':''}">${ic('clock')}${x}</span>`}
+ if(q.chain_id)m+=`<span class="chip">${ic('chain')}${t('chapter',q.step,q.steps)}${q.chain_title?' · '+esc(q.chain_title):''}</span>`;
+ if(q.repeat)m+=`<span class="chip">${ic('repeat')}${q.repeat==='daily'?t('daily'):t('weekly')}${q.streak?' · '+t('streak',q.streak):''}</span>`;
  m+=`<span class="chip ${st}">${t('st_'+st)}</span>`;
  m+=`<span>${toMe?(self?t('toSelf'):t('from',esc(nick(from)))):t('to',esc(nick(q.to_id)))} · ${rel(ts(q.created_at))}</span>`;
  if(q.redo&&st==='accepted')m+=`<span class="late">${t('redoAsked')}</span>`;
@@ -270,7 +282,8 @@ function card(q,full){
   else if(toMe&&st==='done'&&!self)a=`<span class="note">${t('waitConfirm',esc(nick(from)))}</span>`;
   if(from===me&&st==='done')a=`<button class="btn ok" data-act="confirm" data-id="${id}">${ic('heart')}${t('confirm',num(q.hearts,1,5))}</button><button class="btn" data-act="redo" data-id="${id}">${t('redo')}</button>`;
   if(from===me&&!toMe&&['open','accepted'].includes(st))a+=`${rt}<button class="btn ghost" data-act="withdraw" data-id="${id}">${t('withdraw')}</button>`;
-  if(self&&['open','accepted'].includes(st))a+=`<button class="btn ghost" data-act="withdraw" data-id="${id}">${t('del')}</button>`}
+  if(self&&['open','accepted'].includes(st))a+=`<button class="btn ghost" data-act="withdraw" data-id="${id}">${t('del')}</button>`;
+  if(from===me&&q.repeat&&['open','accepted'].includes(st))a+=`<button class="btn ghost" data-act="stoprepeat" data-id="${id}">${t('stopRepeat')}</button>`}
  const pr=full&&['done','confirmed'].includes(st)&&(q.has_proof||q.proof_note)?`<div class="proof" data-proof="${id}">${q.has_proof?`<span class="note">${t('proofLoading')}</span>`:''}${q.proof_note?`<div>„${esc(q.proof_note)}“</div>`:''}</div>`:'';
  const apT=from===me?(toMe?t('testSelf'):t('rewardFor',esc(nick(q.to_id)))):t('appreciate',esc(nick(from)));
  return`<article class="qc st-${st}${full&&q.id===sel?' sel':''}"${full?` id="qc-${id}"`:''} data-pick="${id}">${full&&st==='open'&&toMe?`<span class="tag">${t('newQuest')}</span>`:''}
@@ -287,11 +300,11 @@ async function fillProofs(){for(const el of document.querySelectorAll('#view [da
 function staticText(){document.documentElement.lang=lang;$('#picktxt').textContent=t('pickTap');$('#pickx').textContent=t('cancel');$('#locate').setAttribute('aria-label',t('myLoc'));$('#styleBtn').setAttribute('aria-label',t('mapStyle'))}
 function render(){
  const p=meP(),h=p?earned(me):0,Lv=level(h);
- $('#hearts').textContent=h;$('#lvl').textContent=p?Lv.name:'';
+ $('#hearts').textContent=p?balance(me):0;$('#lvl').textContent=p?Lv.name:'';
  const nOpen=qs().filter(q=>q.to_id===me&&q.status==='open').length,nCheck=qs().filter(q=>q.from_id===me&&q.to_id!==me&&q.status==='done').length;
- document.title=(nOpen+nCheck?`(${nOpen+nCheck}) `:'')+'Kiez Quests';
+ const nAll=nOpen+nCheck;document.title=(nAll?`(${nOpen+nCheck}) `:'')+'Kiez Quests';
  try{if(navigator.setAppBadge){nOpen+nCheck?navigator.setAppBadge(nOpen+nCheck):navigator.clearAppBadge()}}catch(e){}
- const T=[['mine',t('tabMine'),nOpen],['sent',t('tabSent'),nCheck],['new',t('tabNew'),0],['me',t('tabMe'),0]];
+ const nShop=S.redemptions.filter(x=>x.owner_id===me&&x.status==='pending').length;const T=[['mine',t('tabMine'),nOpen],['sent',t('tabSent'),nCheck],['new',t('tabNew'),0],['shop',t('tabShop'),nShop],['me',t('tabMe'),0]];
  $('#tabs').innerHTML=T.map(([k,l,n])=>`<button role="tab" class="${k==='new'?'new':''}" aria-selected="${tab===k}" data-tab="${k}">${l}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('');
  renderMarkers();renderMapcard();
  if(!ready||!p)return;
@@ -302,6 +315,7 @@ function render(){
  else if(tab==='sent'){const l=qs().filter(q=>q.from_id===me&&q.to_id!==me&&['open','accepted','done'].includes(q.status)).sort((a,b)=>(b.status==='done')-(a.status==='done')||sortQ(a,b));
   v.innerHTML=`<h2 class="h2">${t('sentByYou')}</h2>`+(l.length?`<div class="list">${l.map(q=>card(q,1)).join('')}</div>`:`<div class="empty"><b>${t('emptySentT')}</b>${t('emptySent')}</div>`)}
  else if(tab==='new')v.innerHTML=formHTML();
+ else if(tab==='shop')v.innerHTML=shopHTML();
  else v.innerHTML=profileHTML();
  fillProofs()}
 function renderMapcard(){const mc=$('#mapcard'),q=sel&&S.quests[sel];if(!q||!validPlace(q.place)||pick){mc.classList.remove('on');return}
@@ -314,14 +328,18 @@ function select(id,fromList){const q=S.quests[id];if(!q)return;sel=id;
  const el=document.getElementById('qc-'+id);if(el&&!fromList)el.scrollIntoView({behavior:'smooth',block:'nearest'})}
 
 /* ---------- Neue Quest ---------- */
-function newDraft(){const o=others();return{icon:'coffee',title:tplTitle('coffee'),note:tplNote('coffee'),hearts:2,urg:0,dlk:'',place:null,to:o[0]?.id||me,q:'',res:[]}}
-function startNew(over){draft={...newDraft(),...(over||{})};tab='new';LS.set('tab',tab);sel=null;render();$('#panel').scrollTop=0}
+function newDraft(){const o=others();return{icon:'coffee',title:tplTitle('coffee'),note:tplNote('coffee'),hearts:2,urg:0,dlk:'',place:null,to:o[0]?.id||me,q:'',res:[],mode:'single',rep:'weekly',chain:[],ctitle:''}}
+function startNew(over){const keep=draft&&draft.mode==='chain'?{mode:'chain',chain:draft.chain,ctitle:draft.ctitle,to:draft.to}:{};draft={...newDraft(),...keep,...(over||{})};tab='new';LS.set('tab',tab);sel=null;render();$('#panel').scrollTop=0}
 function dlVal(k){const n=new Date();if(k==='1h')return Date.now()+36e5;if(k==='3h')return Date.now()+3*36e5;if(k==='eve'){const d=new Date(n);d.setHours(22,0,0,0);if(d<n)d.setDate(d.getDate()+1);return d.getTime()}if(k==='tom'){const d=new Date(n);d.setDate(d.getDate()+1);d.setHours(20,0,0,0);return d.getTime()}return null}
 function resHTML(){return draft.res.length?`<div class="res">${draft.res.map((r,i)=>`<button data-res="${i}"><b>${esc(r.name)}</b><small>${esc([r.kind?kindDe(r.kind):'',r.addr].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`:''}
 function formHTML(){if(!draft)draft=newDraft();const d=draft,o=others();
  const rec=o.map(p=>`<button class="pill" data-to="${esc(p.id)}" aria-pressed="${d.to===p.id}">${esc(p.nick)}</button>`).join('')+`<button class="pill" data-to="${esc(me)}" aria-pressed="${d.to===me}">${t('meTest')}</button>`;
+ const modes=[['single',t('single')],['repeat',t('recurring')],['chain',t('chain')]];
+ const chainBox=d.mode==='chain'?`<div class="box" style="margin:0"><label for="fct">${t('chainTitle')}</label><input class="in" id="fct" data-f="ctitle" maxlength="40" placeholder="${esc(t('chainTitlePh'))}" value="${esc(d.ctitle)}"><p class="note">${t('chainInfo')}</p>${d.chain.map((c,i)=>`<div class="mini"><span class="lt" style="background:var(--card2);color:var(--ink)">${i+1}</span><div><b>${esc(c.title)}</b><small>${esc(c.place?c.place.name:'')}</small></div><button data-act="rmstation" data-i="${i}" aria-label="${t('remove')}">${ic('x')}</button></div>`).join('')}<p class="lab" style="margin:12px 0 0">${t('station',d.chain.length+1)}</p></div>`:'';
+ const repBox=d.mode==='repeat'?`<div><div class="row">${[['daily',t('daily')],['weekly',t('weekly')]].map(([k,l])=>`<button class="pill" data-rep="${k}" aria-pressed="${d.rep===k}">${l}</button>`).join('')}</div><p class="note">${t('repeatInfo')}</p></div>`:'';
  return`<h2 class="h2">${t('newQuest')}</h2><p class="sub">${t('newSub')}</p>
  <div class="f">
+ <div class="row seg">${modes.map(([k,l])=>`<button class="pill" data-mode="${k}" aria-pressed="${d.mode===k}">${l}</button>`).join('')}</div>${repBox}${chainBox}
  <div class="tpl">${TPL.map(([k])=>`<button data-tpl="${k}" aria-pressed="${d.icon===k}">${ic(k)}${esc(tplTitle(k))}</button>`).join('')}</div>
  <div><label for="ft">${t('title')}</label><input class="in" id="ft" data-f="title" maxlength="40" value="${esc(d.title)}"></div>
  <div><label for="fn">${t('message')}</label><textarea class="in" id="fn" data-f="note" maxlength="160" placeholder="${esc(t('msgPh'))}">${esc(d.note)}</textarea></div>
@@ -331,10 +349,10 @@ function formHTML(){if(!draft)draft=newDraft();const d=draft,o=others();
   <div id="fres">${resHTML()}</div>
   <div class="acts" style="margin-top:8px"><button class="btn" data-act="pickplace">${ic('pin')}${t('pickOnMap')}</button>${pos?`<button class="btn" data-act="hereplace">${ic('loc')}${t('myLoc')}</button>`:''}</div></div>
  <div><span class="lab">${t('reward')}</span><div class="row hrow">${[1,2,3,4,5].map(i=>`<button data-h="${i}" class="${i<=d.hearts?'on':''}" aria-label="${i}">${ic('heart')}</button>`).join('')}</div></div>
- <div><span class="lab">${t('urgency')}</span><div class="row srow">${[1,2,3].map(i=>`<button data-u="${i}" class="${i<=d.urg?'on':''}" aria-label="${i}">${ic('star')}</button>`).join('')}</div></div>
- <div><span class="lab">${t('deadline')}</span><div class="row">${[['',t('dlNone')],['1h',t('dl1h')],['3h',t('dl3h')],['eve',t('dlEve')],['tom',t('dlTom')]].map(([k,l])=>`<button class="pill" data-dl="${k}" aria-pressed="${d.dlk===k}">${l}</button>`).join('')}</div></div>
+ ${d.mode==='chain'?'':`<div><span class="lab">${t('urgency')}</span><div class="row srow">${[1,2,3].map(i=>`<button data-u="${i}" class="${i<=d.urg?'on':''}" aria-label="${i}">${ic('star')}</button>`).join('')}</div></div>
+ <div><span class="lab">${t('deadline')}</span><div class="row">${[['',t('dlNone')],['1h',t('dl1h')],['3h',t('dl3h')],['eve',t('dlEve')],['tom',t('dlTom')]].map(([k,l])=>`<button class="pill" data-dl="${k}" aria-pressed="${d.dlk===k}">${l}</button>`).join('')}</div></div>`}
  <div><span class="lab">${t('recipient')}</span><div class="row">${rec}</div>${o.length?'':`<p class="note">${t('inviteFirst')}</p>`}</div>
- <button class="btn pri" data-act="send" style="min-height:52px;font-size:18px">${t('sendQuest')}</button>
+ ${d.mode==='chain'?`<button class="btn" data-act="addstation">${ic('plus')}${t('addStation')}</button><button class="btn pri" data-act="send" style="min-height:52px;font-size:18px">${t('sendChain')} (${d.chain.length+(d.title.trim()?1:0)})</button>`:`<button class="btn pri" data-act="send" style="min-height:52px;font-size:18px">${t('sendQuest')}</button>`}
  </div>`}
 let st_;function search(q){clearTimeout(st_);draft.q=q;if(q.trim().length<2){draft.res=[];$('#fres').innerHTML='';return}
  st_=setTimeout(async()=>{const c=pos||{lat:map.getCenter().lat,lng:map.getCenter().lng};
@@ -346,14 +364,42 @@ let st_;function search(q){clearTimeout(st_);draft.q=q;if(q.trim().length<2){dra
    const web=(j.features||[]).map(f=>{const p=f.properties,[lng,lat]=f.geometry.coordinates,stt=[p.street,p.housenumber].filter(Boolean).join(' ');const d=km(c,{lat,lng});return{name:p.name||stt||p.district||p.city||t('place_'),addr:[p.name?stt:'',p.district||p.locality||p.city,d<50?fmtKm(d):''].filter(Boolean).join(', '),kind:p.osm_value&&p.osm_value!=='yes'?p.osm_value:'',lat:+lat.toFixed(6),lng:+lng.toFixed(6)}});
    draft.res=nearRes.concat(web).slice(0,9)}catch(e){draft.res=nearRes}
   const el=$('#fres');if(el)el.innerHTML=resHTML()||`<p class="note">${t('nothingFound')}</p>`},350)}
-function sendQuest(){act(async()=>{const d=draft;const title=d.title.trim().slice(0,40);if(!title){toast(t('needTitle'));return}
+function stationFrom(d){return{title:d.title.trim().slice(0,40),note:d.note.trim().slice(0,160),icon:safeIcon(d.icon),hearts:num(d.hearts,1,5),place:d.place?cleanPlace(d.place):null}}
+function cleanPlace(p){return{name:String(p.name).slice(0,80),addr:String(p.addr||'').slice(0,120),kind:String(p.kind||'').slice(0,40),lat:p.lat,lng:p.lng}}
+function addStation(){const d=draft;if(!d.title.trim()){toast(t('needTitle'));return}d.chain.push(stationFrom(d));Object.assign(d,{icon:'star',title:'',note:'',place:null,q:'',res:[]});render();toast(t('stationAdded'));setTimeout(()=>$('#ft')?.focus(),50)}
+function sendChain(){act(async()=>{const d=draft;const steps=d.chain.slice();if(d.title.trim())steps.push(stationFrom(d));if(steps.length<2){toast(t('chainMin'));return}
+ const to=S.players[d.to]?d.to:me;await rpc('kq_chain_create',{p_code:code,p_from:me,p_to:to,p_title:d.ctitle.trim().slice(0,40),p_steps:steps});
+ draft=null;tab=to===me?'mine':'sent';LS.set('tab',tab);sync();toast(to===me?t('sentSelf'):t('sentTo',nick(to)))})}
+function sendQuest(){if(draft.mode==='chain')return sendChain();act(async()=>{const d=draft;const title=d.title.trim().slice(0,40);if(!title){toast(t('needTitle'));return}
  const to=S.players[d.to]?d.to:me;const dv=dlVal(d.dlk);
  const place=d.place?{name:String(d.place.name).slice(0,80),addr:String(d.place.addr||'').slice(0,120),kind:String(d.place.kind||'').slice(0,40),lat:d.place.lat,lng:d.place.lng}:null;
- const id=await rpc('kq_quest_create',{p_code:code,p_from:me,p_q:{to_id:to,title,note:d.note.trim().slice(0,160),icon:safeIcon(d.icon),hearts:num(d.hearts,1,5),urg:num(d.urg,0,3),deadline:dv?new Date(dv).toISOString():null,place}});
+ const id=await rpc('kq_quest_create',{p_code:code,p_from:me,p_q:{to_id:to,title,note:d.note.trim().slice(0,160),icon:safeIcon(d.icon),hearts:num(d.hearts,1,5),urg:num(d.urg,0,3),deadline:dv?new Date(dv).toISOString():(d.mode==='repeat'?new Date(Date.now()+(d.rep==='daily'?864e5:6048e5)).toISOString():null),place,repeat:d.mode==='repeat'?d.rep:null}});
  draft=null;notified.add(id+':open');saveNotified();
  tab=to===me?'mine':'sent';LS.set('tab',tab);sel=place?id:null;sync();
  toast(to===me?t('sentSelf'):t('sentTo',nick(to)));
  if(place)map.flyTo({center:[place.lng,place.lat],zoom:Math.max(map.getZoom(),15)})})}
+
+/* ---------- Shop ---------- */
+let shopDraft={title:'',cost:10,icon:'heart'};
+const SHOP_ICONS=['heart','coffee','food','gift','star','home','flower','recycle'];
+function shopHTML(){const o=others(),bal=balance(me);
+ const offers=o.map(p=>{const rs=S.rewards.filter(r=>r.owner_id===p.id);return`<h2 class="h2" style="margin-top:20px">${esc(t('offeredBy',p.nick))}</h2>`+(rs.length?`<div class="list">${rs.map(r=>`<div class="qc" style="border-top-color:${color(p.id)}"><div class="qh"><span class="lt" style="background:${color(p.id)}">${ic(SHOP_ICONS.includes(r.icon)?r.icon:'heart')}</span><h3>${esc(r.title)}</h3></div><div class="acts"><button class="btn ${bal>=r.cost?'pri':''}" data-buy="${esc(r.id)}" ${bal>=r.cost?'':'disabled'}>${ic('heart')}${t('buy',r.cost)}</button></div></div>`).join('')}</div>`:`<div class="empty">${esc(t('noOffers',p.nick))}</div>`)}).join('');
+ const mine=S.rewards.filter(r=>r.owner_id===me);
+ const toDo=S.redemptions.filter(x=>x.owner_id===me&&x.status==='pending'),myOpen=S.redemptions.filter(x=>x.buyer_id===me&&x.status==='pending');
+ const hist=S.redemptions.filter(x=>x.status==='done').slice(0,15);
+ const red=(x,btn)=>`<div class="mini"><span class="lt" style="background:${color(x.buyer_id)}">${esc(letter(x.buyer_id))}</span><div><b>${esc(x.title)}</b><small>${x.cost} ♥ · ${esc(nick(x.buyer_id))} · ${rel(ts(x.created_at))}${x.status==='done'?' · '+t('doneLbl'):''}</small></div>${btn?`<button data-act="fulfil" data-id="${esc(x.id)}">${t('fulfil')}</button>`:''}</div>`;
+ return`<div class="pc" style="text-align:center"><p class="lab" style="margin:0">${t('balance')}</p><div class="big" style="justify-content:center;font-size:48px">${ic('heart')}${bal}</div><p>${t('spendable')}</p></div>
+ ${toDo.length?`<div class="box"><span class="lab">${t('toFulfil')}</span>${toDo.map(x=>red(x,1)).join('')}</div>`:''}
+ ${myOpen.length?`<div class="box"><span class="lab">${t('mineOpen')}</span>${myOpen.map(x=>red(x,0)).join('')}</div>`:''}
+ ${offers}
+ <h2 class="h2" style="margin-top:22px">${t('yourOffers')}</h2><p class="sub">${t('yourOffersSub')}</p>
+ ${mine.length?`<div class="box" style="margin-top:0">${mine.map(r=>`<div class="mini"><span class="lt" style="background:${color(me)}">${ic(SHOP_ICONS.includes(r.icon)?r.icon:'heart')}</span><div><b>${esc(r.title)}</b><small>${r.cost} ♥</small></div><button data-act="deloffer" data-id="${esc(r.id)}">${t('del')}</button></div>`).join('')}</div>`:''}
+ <div class="box f"><div><span class="lab">${t('suggestions')}</span><div class="row">${t('sugg').map((g,i)=>`<button class="pill" data-sugg="${i}">${esc(g[0])} · ${g[1]}</button>`).join('')}</div></div>
+  <div><label for="oft">${t('offerTitle')}</label><input class="in" id="oft" maxlength="40" placeholder="${esc(t('offerPh'))}" value="${esc(shopDraft.title)}"></div>
+  <div><label for="ofc">${t('cost')}</label><input class="in" id="ofc" type="number" inputmode="numeric" min="1" max="200" value="${shopDraft.cost}"></div>
+  <div class="row">${SHOP_ICONS.map(k=>`<button class="pill" data-sicon="${k}" aria-pressed="${shopDraft.icon===k}" aria-label="${k}">${ic(k)}</button>`).join('')}</div>
+  <button class="btn pri" data-act="saveoffer">${ic('plus')}${t('addOffer')}</button></div>
+ ${hist.length?`<h2 class="h2" style="margin-top:22px">${t('history')}</h2><div class="box" style="margin-top:0">${hist.map(x=>red(x,0)).join('')}</div>`:''}`}
 
 /* ---------- Profil ---------- */
 function inviteLink(){return location.origin+location.pathname+'#join='+code}
@@ -461,6 +507,11 @@ document.addEventListener('click',e=>{
  const d=tg.dataset;
  if(d.tab){tab=d.tab;LS.set('tab',tab);sel=null;if(tab==='new'&&!draft)draft=newDraft();setCol(false);render();$('#panel').scrollTop=0;return}
  if(d.lang){setLang(d.lang);return}
+ if(d.mode){draft.mode=d.mode;render();return}
+ if(d.rep){draft.rep=d.rep;render();return}
+ if(d.buy){act(async()=>{await rpc('kq_redeem',{p_code:code,p_actor:me,p_reward:d.buy});chime();toast(t('redeemed'));sync()});return}
+ if(d.sugg!==undefined){const g=t('sugg')[+d.sugg];shopDraft={title:g[0],cost:g[1],icon:g[2]};render();return}
+ if(d.sicon){shopDraft.icon=d.sicon;render();return}
  if(d.tpl){draft.icon=d.tpl;draft.title=d.tpl==='star'?'':tplTitle(d.tpl);draft.note=tplNote(d.tpl);draft.hearts=(TPL.find(r=>r[0]===d.tpl)||[,,2])[2];render();if(d.tpl==='star')$('#ft')?.focus();return}
  if(d.res){const r=draft.res[+d.res];draft.place=r;draft.res=[];draft.q='';render();map.flyTo({center:[r.lng,r.lat],zoom:16});return}
  if(d.h){draft.hearts=+d.h;render();return}
@@ -492,18 +543,24 @@ document.addEventListener('click',e=>{
   case'push':enablePush();return;
   case'poke':act(async()=>{await rpc('kq_poke',{p_code:code,p_actor:me,p_target:id});toast(t('poked',nick(id)))});return;
   case'send':sendQuest();return;
+  case'addstation':addStation();return;
+  case'rmstation':draft.chain.splice(+d.i,1);render();return;
+  case'stoprepeat':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'stoprepeat'});sync();toast(t('repeatStopped'))});return;
+  case'saveoffer':{const ti=($('#oft').value||'').trim(),c=num($('#ofc').value,1,200);if(!ti){toast(t('needTitle'));return}act(async()=>{await rpc('kq_reward_save',{p_code:code,p_actor:me,p_id:null,p_title:ti,p_cost:c,p_icon:safeIcon(shopDraft.icon)});shopDraft={title:'',cost:10,icon:'heart'};sync();toast(t('offerSaved'))});return}
+  case'deloffer':if(tg.dataset.sure){act(async()=>{await rpc('kq_reward_delete',{p_code:code,p_actor:me,p_id:id});sync()})}else{tg.dataset.sure='1';tg.textContent=t('sure')}return;
+  case'fulfil':act(async()=>{await rpc('kq_redemption_done',{p_code:code,p_actor:me,p_id:id});toast(t('fulfilled'));sync()});return;
   case'accept':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'accept'});sync();if(validPlace(q.place)&&!pos)startGeo(false)});return;
   case'decline':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'decline'});sync()});return;
   case'done':proofSheet(id);return;
   case'sendproof':{const note=$('#pnote').value.trim().slice(0,120);act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'done',p_note:note,p_img:proofImg||null});closeSheet();sync();toast(q.from_id===me?t('selfDone'):t('proofSent'))});return}
-  case'confirm':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'confirm'});notified.add(id+':confirmed');saveNotified();sel=null;chime();celebrate(q.to_id===me?t('passed'):t('confirmedT'),`${ic('heart')} ${esc(t('heartsFor',num(q.hearts,1,5),nick(q.to_id)))}`);sync()});return;
+  case'confirm':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'confirm'});notified.add(id+':confirmed');saveNotified();sel=null;chime();celebrate(q.chain_id&&q.step===q.steps?t('storyDone'):q.to_id===me?t('passed'):t('confirmedT'),`${ic('heart')} ${esc(t('heartsFor',num(q.hearts,1,5),nick(q.to_id)))}`);sync()});return;
   case'redo':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'redo'});sync()});return;
   case'withdraw':if(tg.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'withdraw'});sel=null;sync();toast(t('withdrawn'))})}else{tg.dataset.sure='1';tg.textContent=t('sure')}return;
   case'remove':if(tg.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'remove'});sync()})}else{tg.dataset.sure='1';tg.textContent=t('del')+'?'}return;
   case'again':startNew({icon:safeIcon(q.icon),title:q.title,note:q.note||'',hearts:num(q.hearts,1,5),urg:num(q.urg,0,3),place:validPlace(q.place)?q.place:null,to:q.to_id});return;
  }
  if(d.pick&&!e.target.closest('a,button')){if(tg.closest('#mapcard')){setCol(false);select(d.pick,false)}else select(d.pick,true)}});
-document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f&&draft)draft[f]=e.target.value;if(e.target.id==='fs'&&draft)search(e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='oft')shopDraft.title=e.target.value;if(e.target.id==='ofc')shopDraft.cost=e.target.value;const f=e.target.dataset.f;if(f&&draft)draft[f]=e.target.value;if(e.target.id==='fs'&&draft)search(e.target.value)});
 document.addEventListener('change',async e=>{
  if(e.target.id==='shareloc'){const on=e.target.checked;act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{share_loc:on}});if(on){lastLocSent=null;startGeo(false)}await load();if(on)shareLoc();sync()});return}
  if(e.target.id!=='pfile')return;const f=e.target.files[0];if(!f)return;const dp=$('#drop');const sp=dp.querySelector('span');if(sp)sp.textContent=t('shrinking');
