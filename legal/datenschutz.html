@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12132a">
+<title>Datenschutzerklärung / Privacy Policy – Kiez Quests</title>
+<!--
+  HINWEIS: Diese Texte sind ein Entwurf und ersetzen keine Rechtsberatung.
+  Vor der Veroeffentlichung juristisch pruefen lassen und alle [PLATZHALTER]
+  durch die echten Angaben des Betreibers ersetzen.
+  Offene Pruefpunkte: Drittlandtransfer-Grundlage von Supabase und GitHub
+  (SCC / EU-US Data Privacy Framework) aktuell verifizieren; Auftrags-
+  verarbeitungsvertrag (DPA) mit Supabase abschliessen.
+  ACHTUNG: Die Web-App (index.html/app.js) laedt derzeit zusaetzlich
+  Ressourcen von fonts.googleapis.com (Google Fonts), unpkg.com und
+  cdn.jsdelivr.net. Diese Abrufe uebertragen die IP-Adresse und sind in
+  dieser Erklaerung NICHT beschrieben. Entweder lokal einbinden oder
+  hier ergaenzen.
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #12132a;
+    color: #f3f4ff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 70ch;
+    margin: 0 auto;
+    padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem 3rem;
+  }
+  a { color: #ff5fa2; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid #ff5fa2; outline-offset: 2px; }
+  .back { display: inline-block; margin-bottom: 1.5rem; font-weight: 600; text-decoration: none; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .5rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; color: #ff5fa2; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin-bottom: .35rem; }
+  .lang-jump { font-size: .95rem; opacity: .85; }
+  .ph { background: rgba(255,95,162,.18); border-radius: 4px; padding: 0 .25em; }
+  hr { border: 0; border-top: 1px solid rgba(243,244,255,.2); margin: 3rem 0; }
+  footer { margin-top: 3rem; font-size: .9rem; opacity: .75; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">← Zurück zur App</a>
+
+<!-- ======================= DEUTSCH ======================= -->
+<section lang="de" id="de">
+<h1>Datenschutzerklärung</h1>
+<p class="lang-jump"><a href="#en">English version below</a></p>
+
+<p>Diese Erklärung informiert dich gemäß Art. 13 DSGVO darüber, welche
+personenbezogenen Daten bei der Nutzung von Kiez Quests (Web-App und
+iOS-App) verarbeitet werden, wozu und auf welcher Rechtsgrundlage.</p>
+
+<h2>1. Verantwortlicher</h2>
+<p>
+  <span class="ph">[VORNAME NACHNAME]</span><br>
+  <span class="ph">[STRASSE HAUSNUMMER]</span><br>
+  <span class="ph">[PLZ ORT]</span>, Deutschland<br>
+  E-Mail: <span class="ph">[E-MAIL]</span>
+</p>
+<p>Kiez Quests wird von einer Privatperson betrieben. Ein
+Datenschutzbeauftragter ist nicht benannt, da hierzu keine gesetzliche
+Pflicht besteht. Bei Fragen zum Datenschutz wende dich bitte an die oben
+genannte E-Mail-Adresse.</p>
+
+<h2>2. Kurz zusammengefasst</h2>
+<ul>
+  <li>Kein Konto mit E-Mail oder Passwort, keine Werbung, keine Analyse- oder
+  Tracking-Tools, keine Tracking-Cookies.</li>
+  <li>Gespeichert wird nur, was die App zum Funktionieren braucht – auf
+  Servern in der EU (Frankfurt am Main).</li>
+  <li>Dein Live-Standort wird nur übertragen, wenn du „Live-Standort teilen“
+  selbst einschaltest.</li>
+  <li>Du kannst alle deine Daten jederzeit in der App über
+  „Konto &amp; Daten löschen“ sofort löschen.</li>
+</ul>
+
+<h2>3. Welche Daten verarbeitet werden</h2>
+
+<h3>3.1 Gerätetoken statt Konto</h3>
+<p>Beim ersten Start erzeugt die App einen zufälligen Gerätetoken. Er wird
+lokal auf deinem Gerät gespeichert; in der Datenbank wird nur ein Hash
+(eine nicht umkehrbare Prüfsumme) davon abgelegt. Über den Token erkennt
+die App dein Gerät wieder. Einer Crew trittst du mit einem
+Einladungscode bei.</p>
+
+<h3>3.2 Profil- und Crew-Daten</h3>
+<p>Spielername, Farbe, Spracheinstellung und deine Zugehörigkeit zu einer
+Crew (höchstens 8 Personen). Diese Angaben sind für die Mitglieder deiner
+Crew sichtbar.</p>
+
+<h3>3.3 Quests, Fotos und Kommentare</h3>
+<ul>
+  <li>Quest-Inhalte: Titel, Notiz, Ort (Name, Adresse, Koordinaten), Frist,
+  Status und Zeitstempel, auch für wiederkehrende Quests und
+  Story-Ketten.</li>
+  <li>Beweisfotos (verkleinert, im JPEG-Format) und Kommentare.</li>
+  <li>Herzen (Punkte), Belohnungs-Angebote und deren Einlösungen. Es
+  werden keine Zahlungsdaten verarbeitet; es gibt keine Käufe.</li>
+</ul>
+<p>Diese Inhalte sind für die Mitglieder deiner Crew sichtbar. Bitte lade
+keine Fotos hoch, auf denen andere Personen ohne deren Einverständnis zu
+erkennen sind.</p>
+
+<h3>3.4 Standort</h3>
+<ul>
+  <li><strong>Gerätestandort (GPS):</strong> Wenn du den Standortzugriff
+  erlaubst, nutzt die App deinen Standort lokal auf dem Gerät, um
+  Entfernungen anzuzeigen. Er wird dabei nicht an den Server
+  übertragen.</li>
+  <li><strong>Basis-Standort (Zuhause):</strong> freiwillig. Wenn du ihn
+  festlegst, wird er gespeichert und ist für deine Crew sichtbar.</li>
+  <li><strong>Live-Standort:</strong> wird nur übertragen, wenn du
+  „Live-Standort teilen“ aktivierst, und nur, solange die App geöffnet
+  ist. Er ist für deine Crew sichtbar und wird beim Ausschalten der
+  Freigabe gelöscht.</li>
+</ul>
+
+<h3>3.5 Push-Mitteilungen</h3>
+<p>Wenn du Mitteilungen erlaubst, wird ein Push-Token gespeichert – in der
+Web-App ein Web-Push-Abonnement deines Browsers, in der iOS-App ein Token
+des Apple Push Notification service (APNs). Damit kann die App dich z. B.
+über neue Quests informieren. Die Zustellung erfolgt über den jeweiligen
+Push-Dienst deines Browsers bzw. über Apple.</p>
+
+<h3>3.6 Kamera und Fotomediathek</h3>
+<p>Auf Kamera oder Fotos greift die App nur zu, wenn du ein Beweisfoto
+aufnehmen oder auswählen möchtest und den Zugriff erlaubt hast. Es wird
+nur das ausgewählte Foto (verkleinert) hochgeladen.</p>
+
+<h3>3.7 Missbrauchsschutz (Ratenlimit)</h3>
+<p>Zum Schutz vor Missbrauch (z. B. massenhaften Anfragen) führt der Server
+ein technisches Protokoll über die Anzahl von Anfragen. Dabei wird die
+IP-Adresse nur in gehashter Form und nur kurzzeitig gespeichert,
+höchstens 24 Stunden.</p>
+
+<h3>3.8 Lokaler Speicher auf dem Gerät</h3>
+<p>Die App speichert den Gerätetoken und deine Einstellungen im lokalen
+Speicher des Geräts (localStorage). Das ist technisch unbedingt
+erforderlich, damit die App funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG). Es
+werden keine Cookies zu Analyse-, Werbe- oder Trackingzwecken
+gesetzt.</p>
+
+<h2>4. Rechtsgrundlagen</h2>
+<ul>
+  <li><strong>Art. 6 Abs. 1 lit. b DSGVO</strong> (Bereitstellung der
+  App): Profil- und Crew-Daten, Quests, Fotos, Kommentare, Herzen,
+  Belohnungen, Basis-Standort, Kartenanzeige und Ortssuche.</li>
+  <li><strong>Art. 6 Abs. 1 lit. a DSGVO</strong> (Einwilligung):
+  Live-Standort-Freigabe, Push-Mitteilungen, Zugriff auf Kamera/Fotos und
+  Gerätestandort. Du kannst deine Einwilligung jederzeit mit Wirkung für
+  die Zukunft widerrufen, z. B. indem du die Funktion in der App oder die
+  Berechtigung in den Einstellungen deines Geräts bzw. Browsers
+  abschaltest (Art. 7 Abs. 3 DSGVO).</li>
+  <li><strong>Art. 6 Abs. 1 lit. f DSGVO</strong> (berechtigtes Interesse):
+  Sicherheit und Missbrauchsabwehr (Ratenlimit) sowie
+  Server-Protokolle beim Hosting. Das berechtigte Interesse liegt im
+  sicheren und stabilen Betrieb der App.</li>
+</ul>
+<p>Du bist weder gesetzlich noch vertraglich verpflichtet, Daten
+bereitzustellen. Ohne Spielername und Crew-Zugehörigkeit kann die App
+jedoch nicht genutzt werden.</p>
+
+<h2>5. Empfänger und Dienstleister</h2>
+
+<h3>Supabase (Datenbank und Backend)</h3>
+<p>Alle unter Nr. 3 genannten Server-Daten werden bei Supabase Inc. (USA)
+in der Region EU (Frankfurt am Main, Rechenzentrum von Amazon Web
+Services, eu-central-1) gespeichert. Supabase verarbeitet die Daten als
+Auftragsverarbeiter (Art. 28 DSGVO). Da Supabase ein US-Unternehmen ist,
+kann ein Zugriff aus den USA nicht vollständig ausgeschlossen werden. Für
+diesen Fall stützt sich die Übermittlung nach Angaben von Supabase auf
+die EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO)
+<span class="ph">[BITTE PRÜFEN: ggf. Zertifizierung unter dem EU-US Data
+Privacy Framework, Art. 45 DSGVO]</span>. Datenschutzhinweise:
+<a href="https://supabase.com/privacy">supabase.com/privacy</a></p>
+
+<h3>GitHub Pages (Hosting der Web-Version)</h3>
+<p>Die Web-Version wird über GitHub Pages bereitgestellt (GitHub Inc., USA,
+ein Unternehmen von Microsoft). Beim Aufruf verarbeitet GitHub technisch
+notwendige Verbindungsdaten wie deine IP-Adresse in Server-Protokollen.
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung in die
+USA ist möglich; sie stützt sich nach Angaben von GitHub auf
+<span class="ph">[BITTE PRÜFEN: EU-US Data Privacy Framework und/oder
+Standardvertragsklauseln]</span>. Datenschutzhinweise:
+<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub
+Privacy Statement</a></p>
+
+<h3>OpenFreeMap (Kartenkacheln)</h3>
+<p>Die Karte wird von OpenFreeMap geladen. Dabei werden deine IP-Adresse
+und der angezeigte Kartenausschnitt an OpenFreeMap übertragen.
+Informationen: <a href="https://openfreemap.org">openfreemap.org</a>.
+Kartendaten © OpenStreetMap-Mitwirkende (ODbL).</p>
+
+<h3>Photon von Komoot (Ortssuche)</h3>
+<p>Wenn du einen Ort suchst, werden dein Suchbegriff und die ungefähre
+Position des Kartenausschnitts (sowie technisch bedingt deine
+IP-Adresse) an den Suchdienst Photon der Komoot GmbH (Deutschland)
+übertragen. Datenschutzhinweise:
+<a href="https://www.komoot.com/privacy">komoot.com/privacy</a></p>
+
+<h3>Apple (iOS-App)</h3>
+<p>In der iOS-App werden Push-Mitteilungen über den Apple Push
+Notification service zugestellt. Für Download, Updates und Testversionen
+(App Store, TestFlight) verarbeitet Apple Daten in eigener
+Verantwortung; es gelten die Datenschutzbestimmungen von Apple:
+<a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></p>
+
+<h3>Mitglieder deiner Crew</h3>
+<p>Deine Profil-, Quest-, Foto-, Kommentar-, Belohnungs- und (falls
+freigegeben) Standortdaten sind für die anderen Mitglieder deiner Crew
+sichtbar. Darüber hinaus werden deine Daten nicht weitergegeben oder
+verkauft.</p>
+
+<h2>6. Speicherdauer und Löschung</h2>
+<ul>
+  <li>Grundsätzlich werden deine Daten gespeichert, bis du sie löschst.</li>
+  <li>Über <strong>„Konto &amp; Daten löschen“</strong> in der App werden dein
+  Spielerprofil, deine Quests, Fotos, Belohnungs-Angebote und
+  Push-Tokens sofort gelöscht. Crews ohne Mitglieder werden
+  gelöscht.</li>
+  <li>Beweisfotos werden spätestens nach 90 Tagen automatisch
+  gelöscht.</li>
+  <li>Der Live-Standort wird beim Ausschalten der Freigabe gelöscht.</li>
+  <li>Einträge des Ratenlimit-Protokolls werden nach höchstens 24 Stunden
+  gelöscht.</li>
+  <li>Lokal gespeicherte Daten (Token, Einstellungen) entfernst du, indem
+  du die App löschst bzw. die Website-Daten im Browser löschst.</li>
+</ul>
+
+<h2>7. Deine Rechte</h2>
+<p>Du hast das Recht auf</p>
+<ul>
+  <li>Auskunft (Art. 15 DSGVO),</li>
+  <li>Berichtigung (Art. 16 DSGVO),</li>
+  <li>Löschung (Art. 17 DSGVO),</li>
+  <li>Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
+  <li>Datenübertragbarkeit (Art. 20 DSGVO),</li>
+  <li>Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft
+  (Art. 7 Abs. 3 DSGVO).</li>
+</ul>
+<p><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit eine
+Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO beruht, kannst du aus Gründen,
+die sich aus deiner besonderen Situation ergeben, jederzeit
+widersprechen.</p>
+<p>Da die App ohne E-Mail-Konto funktioniert, können wir dich bei Anfragen
+ggf. nur anhand deines Spielernamens und deiner Crew identifizieren. Die
+schnellste Löschung erreichst du direkt in der App.</p>
+
+<h3>Beschwerderecht bei der Aufsichtsbehörde</h3>
+<p>Du hast das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu
+beschweren (Art. 77 DSGVO). Zuständig für den Betreiber ist:</p>
+<p>Berliner Beauftragte für Datenschutz und Informationsfreiheit<br>
+Alt-Moabit 59–61<br>
+10555 Berlin<br>
+<a href="https://www.datenschutz-berlin.de">www.datenschutz-berlin.de</a></p>
+
+<h2>8. Keine automatisierte Entscheidungsfindung</h2>
+<p>Es findet keine automatisierte Entscheidungsfindung einschließlich
+Profiling im Sinne von Art. 22 DSGVO statt.</p>
+
+<h2>9. Mindestalter</h2>
+<p>Die Nutzung von Kiez Quests ist erst ab 16 Jahren erlaubt.</p>
+
+<h2>10. Änderungen</h2>
+<p>Diese Datenschutzerklärung wird angepasst, wenn sich die App oder die
+Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+
+<p>Siehe auch: <a href="impressum.html">Impressum</a> ·
+<a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></p>
+</section>
+
+<hr>
+
+<!-- ======================= ENGLISH ======================= -->
+<section lang="en" id="en">
+<h1>Privacy Policy</h1>
+<p class="lang-jump"><a href="#de">Deutsche Version oben</a></p>
+
+<p>This policy explains, in accordance with Art. 13 GDPR, which personal
+data is processed when you use Kiez Quests (web app and iOS app), for what
+purpose and on which legal basis. In case of doubt, the German version
+prevails.</p>
+
+<h2>1. Controller</h2>
+<p>
+  <span class="ph">[FIRST NAME LAST NAME]</span><br>
+  <span class="ph">[STREET HOUSE NUMBER]</span><br>
+  <span class="ph">[POSTCODE CITY]</span>, Germany<br>
+  Email: <span class="ph">[E-MAIL]</span>
+</p>
+<p>Kiez Quests is run by a private individual. No data protection officer
+has been appointed, as there is no legal obligation to do so. For privacy
+questions, please use the email address above.</p>
+
+<h2>2. In short</h2>
+<ul>
+  <li>No email/password account, no ads, no analytics or tracking tools, no
+  tracking cookies.</li>
+  <li>Only what the app needs to work is stored – on servers in the EU
+  (Frankfurt am Main).</li>
+  <li>Your live location is only transmitted if you switch on “Share live
+  location” yourself.</li>
+  <li>You can delete all your data at any time in the app via “Delete
+  account &amp; data”.</li>
+</ul>
+
+<h2>3. What data is processed</h2>
+
+<h3>3.1 Device token instead of an account</h3>
+<p>On first launch, the app creates a random device token. It is stored
+locally on your device; the database only stores a hash (a non-reversible
+checksum) of it. The token lets the app recognise your device. You join a
+crew with an invite code.</p>
+
+<h3>3.2 Profile and crew data</h3>
+<p>Player name, colour, language setting and your membership in a crew
+(max. 8 people). This information is visible to the members of your
+crew.</p>
+
+<h3>3.3 Quests, photos and comments</h3>
+<ul>
+  <li>Quest content: title, note, place (name, address, coordinates),
+  deadline, status and timestamps, including recurring quests and story
+  chains.</li>
+  <li>Proof photos (downscaled, JPEG) and comments.</li>
+  <li>Hearts (points), reward offers and their redemptions. No payment data
+  is processed; there are no purchases.</li>
+</ul>
+<p>This content is visible to the members of your crew. Please do not
+upload photos showing other identifiable people without their
+consent.</p>
+
+<h3>3.4 Location</h3>
+<ul>
+  <li><strong>Device location (GPS):</strong> If you allow location access,
+  the app uses your location locally on the device to show distances. It
+  is not sent to the server for this purpose.</li>
+  <li><strong>Base location (home):</strong> optional. If you set it, it is
+  stored and visible to your crew.</li>
+  <li><strong>Live location:</strong> only transmitted if you turn on
+  “Share live location”, and only while the app is open. It is visible to
+  your crew and deleted when you turn sharing off.</li>
+</ul>
+
+<h3>3.5 Push notifications</h3>
+<p>If you allow notifications, a push token is stored – in the web app a
+Web Push subscription of your browser, in the iOS app an Apple Push
+Notification service (APNs) token. This lets the app notify you, e.g. about
+new quests. Delivery is handled by your browser’s push service or by
+Apple.</p>
+
+<h3>3.6 Camera and photo library</h3>
+<p>The app only accesses your camera or photos when you want to take or
+pick a proof photo and have granted access. Only the selected photo
+(downscaled) is uploaded.</p>
+
+<h3>3.7 Abuse prevention (rate limiting)</h3>
+<p>To prevent abuse (e.g. mass requests), the server keeps a technical log
+of request counts. The IP address is stored only in hashed form and only
+briefly, for a maximum of 24 hours.</p>
+
+<h3>3.8 Local storage on your device</h3>
+<p>The app stores the device token and your settings in the device’s local
+storage (localStorage). This is strictly necessary for the app to work
+(§ 25(2) no. 2 TDDDG). No cookies are used for analytics, advertising or
+tracking.</p>
+
+<h2>4. Legal bases</h2>
+<ul>
+  <li><strong>Art. 6(1)(b) GDPR</strong> (providing the app): profile and
+  crew data, quests, photos, comments, hearts, rewards, base location, map
+  display and place search.</li>
+  <li><strong>Art. 6(1)(a) GDPR</strong> (consent): live location sharing,
+  push notifications, access to camera/photos and device location. You can
+  withdraw consent at any time with effect for the future, e.g. by turning
+  off the feature in the app or the permission in your device or browser
+  settings (Art. 7(3) GDPR).</li>
+  <li><strong>Art. 6(1)(f) GDPR</strong> (legitimate interest): security and
+  abuse prevention (rate limiting) and hosting server logs. The legitimate
+  interest is the secure and stable operation of the app.</li>
+</ul>
+<p>You are not legally or contractually obliged to provide data. However,
+the app cannot be used without a player name and crew membership.</p>
+
+<h2>5. Recipients and service providers</h2>
+
+<h3>Supabase (database and backend)</h3>
+<p>All server-side data listed in section 3 is stored with Supabase Inc.
+(USA) in the EU region (Frankfurt am Main, Amazon Web Services data centre,
+eu-central-1). Supabase acts as a processor (Art. 28 GDPR). As Supabase is
+a US company, access from the USA cannot be completely ruled out. For this
+case, according to Supabase, transfers are based on the EU Standard
+Contractual Clauses (Art. 46(2)(c) GDPR)
+<span class="ph">[PLEASE VERIFY: possibly certification under the EU-US
+Data Privacy Framework, Art. 45 GDPR]</span>. Privacy information:
+<a href="https://supabase.com/privacy">supabase.com/privacy</a></p>
+
+<h3>GitHub Pages (hosting of the web version)</h3>
+<p>The web version is served via GitHub Pages (GitHub Inc., USA, a
+Microsoft company). When you access it, GitHub processes technically
+necessary connection data such as your IP address in server logs. Legal
+basis: Art. 6(1)(f) GDPR. A transfer to the USA is possible; according to
+GitHub it is based on
+<span class="ph">[PLEASE VERIFY: EU-US Data Privacy Framework and/or
+Standard Contractual Clauses]</span>. Privacy information:
+<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub
+Privacy Statement</a></p>
+
+<h3>OpenFreeMap (map tiles)</h3>
+<p>The map is loaded from OpenFreeMap. This transmits your IP address and
+the displayed map area to OpenFreeMap. Information:
+<a href="https://openfreemap.org">openfreemap.org</a>. Map data ©
+OpenStreetMap contributors (ODbL).</p>
+
+<h3>Photon by Komoot (place search)</h3>
+<p>When you search for a place, your search term and the approximate
+position of the map view (and, for technical reasons, your IP address) are
+sent to the Photon search service of Komoot GmbH (Germany). Privacy
+information: <a href="https://www.komoot.com/privacy">komoot.com/privacy</a></p>
+
+<h3>Apple (iOS app)</h3>
+<p>In the iOS app, push notifications are delivered via the Apple Push
+Notification service. For downloads, updates and beta versions (App Store,
+TestFlight), Apple processes data under its own responsibility; Apple’s
+privacy policy applies:
+<a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></p>
+
+<h3>Members of your crew</h3>
+<p>Your profile, quest, photo, comment, reward and (if shared) location
+data are visible to the other members of your crew. Beyond that, your data
+is not shared or sold.</p>
+
+<h2>6. Retention and deletion</h2>
+<ul>
+  <li>In general, your data is stored until you delete it.</li>
+  <li><strong>“Delete account &amp; data”</strong> in the app immediately
+  deletes your player profile, your quests, photos, reward offers and push
+  tokens. Crews without members are deleted.</li>
+  <li>Proof photos are deleted automatically after 90 days at the
+  latest.</li>
+  <li>Live location is deleted when you turn sharing off.</li>
+  <li>Rate-limit log entries are deleted after 24 hours at most.</li>
+  <li>To remove locally stored data (token, settings), delete the app or
+  clear the website data in your browser.</li>
+</ul>
+
+<h2>7. Your rights</h2>
+<p>You have the right to</p>
+<ul>
+  <li>access (Art. 15 GDPR),</li>
+  <li>rectification (Art. 16 GDPR),</li>
+  <li>erasure (Art. 17 GDPR),</li>
+  <li>restriction of processing (Art. 18 GDPR),</li>
+  <li>data portability (Art. 20 GDPR),</li>
+  <li>withdraw consent with effect for the future (Art. 7(3) GDPR).</li>
+</ul>
+<p><strong>Right to object (Art. 21 GDPR):</strong> Where processing is
+based on Art. 6(1)(f) GDPR, you may object at any time on grounds relating
+to your particular situation.</p>
+<p>As the app works without an email account, we may only be able to
+identify you by your player name and crew when you contact us. The fastest
+way to delete your data is directly in the app.</p>
+
+<h3>Right to lodge a complaint</h3>
+<p>You have the right to lodge a complaint with a data protection
+supervisory authority (Art. 77 GDPR). The authority responsible for the
+operator is:</p>
+<p>Berliner Beauftragte für Datenschutz und Informationsfreiheit<br>
+(Berlin Commissioner for Data Protection and Freedom of Information)<br>
+Alt-Moabit 59–61<br>
+10555 Berlin, Germany<br>
+<a href="https://www.datenschutz-berlin.de">www.datenschutz-berlin.de</a></p>
+
+<h2>8. No automated decision-making</h2>
+<p>There is no automated decision-making, including profiling, within the
+meaning of Art. 22 GDPR.</p>
+
+<h2>9. Minimum age</h2>
+<p>You must be at least 16 years old to use Kiez Quests.</p>
+
+<h2>10. Changes</h2>
+<p>This policy will be updated when the app or the law changes. The version
+published here applies.</p>
+
+<p>See also: <a href="impressum.html#en">Legal Notice</a> ·
+<a href="nutzungsbedingungen.html#en">Terms of Use</a></p>
+</section>
+
+<footer>
+  <p>Stand: Dezember 2026 · Last updated: December 2026</p>
+</footer>
+</main>
+</body>
+</html>

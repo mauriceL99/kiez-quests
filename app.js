@@ -12,7 +12,12 @@ const standalone=NATIVE||window.navigator.standalone===true||matchMedia('(displa
 /* ---------- Sprache ---------- */
 let lang=LS.get('lang',null)||((navigator.language||'de').toLowerCase().startsWith('de')?'de':'en');
 const L={
-de:{tabShop:'Shop',single:'Einmalig',recurring:'Wiederkehrend',chain:'Story',daily:'Täglich',weekly:'Wöchentlich',streak:n=>'Serie '+n,stopRepeat:'Wiederholung stoppen',repeatStopped:'Wiederholung gestoppt.',repeatInfo:'Nach jeder Bestätigung kommt die nächste automatisch, mit neuer Frist. Pünktlich erledigt verlängert die Serie.',
+de:{obJoin:'Beitreten',obCreate:'Neue Crew',obLink:'Gerät verbinden',linkCodeL:'Gerätecode (8 Zeichen)',linkHelp:'Auf deinem anderen Gerät: Profil → „Weiteres Gerät verbinden“. Der Code gilt 10 Minuten.',obLinkBtn:'Gerät verbinden',
+ age16:'Ab 16 Jahren',privacy:'Datenschutz',terms:'Nutzungsbedingungen',imprint:'Impressum',linkLen:'Der Gerätecode hat 8 Zeichen.',eRate:'Zu viele Versuche. Bitte warte etwas.',eLink:'Gerätecode ungültig oder abgelaufen.',eLoc:'Ungültiger Ort.',
+ linkT:'Gerät verbinden',linkSub:'Öffne Kiez Quests auf dem neuen Gerät, wähle „Gerät verbinden“ und gib diesen Code ein.',linkValid:'Gilt 10 Minuten, nur einmal.',
+ rotated:'Neuer Einladungscode erstellt. Der alte gilt nicht mehr.',kicked:'Mitglied entfernt.',deleted:'Konto und Daten gelöscht.',delSure1:'Wirklich alles löschen?',delSure2:'Endgültig löschen',
+ secT:'Geräte & Sicherheit',linkDevice:'Weiteres Gerät verbinden',rotateInvite:'Einladungscode erneuern',kick:'Entfernen',deleteAcc:'Konto & Daten löschen',legal:'Rechtliches',secNote:'Jedes Gerät hat einen eigenen geheimen Schlüssel. Niemand kann sich mit dem Einladungscode als du ausgeben.',owner:'Crew-Chef',
+ tabShop:'Shop',single:'Einmalig',recurring:'Wiederkehrend',chain:'Story',daily:'Täglich',weekly:'Wöchentlich',streak:n=>'Serie '+n,stopRepeat:'Wiederholung stoppen',repeatStopped:'Wiederholung gestoppt.',repeatInfo:'Nach jeder Bestätigung kommt die nächste automatisch, mit neuer Frist. Pünktlich erledigt verlängert die Serie.',
  chainTitle:'Name der Story',chainTitlePh:'z. B. Überraschungs-Date',chainInfo:'Stationen werden nacheinander freigeschaltet. Erst wenn eine bestätigt ist, kommt die nächste.',station:n=>'Station '+n,addStation:'Station hinzufügen',stationAdded:'Station hinzugefügt. Jetzt die nächste.',chainMin:'Eine Story braucht mindestens 2 Stationen.',sendChain:'Story verschicken',chapter:(a,b)=>'Kapitel '+a+'/'+b,storyDone:'Story abgeschlossen',locked:'gesperrt',
  balance:'Dein Guthaben',spendable:'Herzen zum Ausgeben',offeredBy:n=>'Angebote von '+n,noOffers:n=>n+' hat noch nichts angeboten. Stups an!',yourOffers:'Deine Angebote',yourOffersSub:'Was bekommt dein Partner, wenn er Herzen ausgibt?',addOffer:'Angebot hinzufügen',offerTitle:'Was bietest du an?',offerPh:'z. B. Massage',cost:'Preis in Herzen',buy:c=>'Einlösen für '+c,notEnough:'Nicht genug Herzen.',redeemed:'Eingelöst! Dein Partner bekommt Bescheid.',
  toFulfil:'Einzulösen von dir',mineOpen:'Deine offenen Einlösungen',fulfil:'Erledigt',fulfilled:'Als erledigt markiert.',waiting:'wartet',doneLbl:'erledigt',history:'Verlauf',suggestions:'Vorschläge',offerSaved:'Angebot gespeichert.',
@@ -47,7 +52,7 @@ de:{tabShop:'Shop',single:'Einmalig',recurring:'Wiederkehrend',chain:'Story',dai
  hero:'Schickt euch gegenseitig Missionen durch eure Stadt. Erledigen, Beweisfoto schicken, Herzen kassieren.',haveCode:'Du hast einen Einladungscode?',joinCrew:'Crew beitreten',or:'oder',newCrewName:'Neue Crew gründen: dein Spielername',yourColor:'Deine Farbe',createCrew:'Neue Crew gründen',
  whoT:'Wer bist du?',whoSub:'Schon dabei? Dann tipp auf deinen Namen.',iam:n=>'Ich bin '+n,orNew:'oder neu dazukommen:',letsGo:"Los geht's",otherCode:'Anderen Code eingeben',namePh:'z. B. Luise',namePh2:'z. B. Maurice',
  crewReady:'Crew steht',crewReadySub:'Schick deinem Partner die Einladung. Wer den Link öffnet, ist in eurer Crew.',copy:'Kopieren',copied:'Kopiert.',copyFail:'Kopieren ging nicht.',codeCopied:'Code kopiert.',invCopied:'Einladung kopiert.',
- homeTip:'Tipp für euch beide: In Safari auf Teilen → „Zum Home-Bildschirm“. Dann läuft Kiez Quests wie eine App, mit Mitteilungen. Beim ersten Öffnen dort einfach „Ich bin …“ antippen.',toMap:'Weiter zur Karte',
+ homeTip:'Tipp für euch beide: In Safari auf Teilen → „Zum Home-Bildschirm“. Dann läuft Kiez Quests wie eine App, mit Mitteilungen. Beim ersten Öffnen dort „Gerät verbinden“ wählen und den Code aus Profil → „Weiteres Gerät verbinden“ eingeben.',toMap:'Weiter zur Karte',
  inviteMsg:(l)=>`Ich hab Quests für dich. Tritt meiner Crew bei Kiez Quests bei: ${l}`,whoName:'Wie heißt du?',codeLen:'Der Code hat 12 Zeichen.',welcomeBack:n=>'Willkommen zurück, '+n+'!',welcome:n=>'Willkommen in der Crew, '+n+'!',
  eCrew:'Diesen Code gibt es nicht. Prüf die Schreibweise.',ePlayer:'Dein Spieler wurde nicht gefunden. Melde dich neu an.',eAction:'Das geht gerade nicht mehr, der Stand hat sich geändert.',eFull:'Die Crew ist voll.',eImg:'Das Foto ist zu groß. Versuch ein anderes.',eOffline:'Keine Verbindung. Versuch es gleich nochmal.',eGeneric:'Hat nicht geklappt. Versuch es nochmal.',
  crewGone:'Crew nicht gefunden. Gib den Code neu ein.',connT:'Verbindung hakt',conn:'Die Daten kommen gerade nicht durch. Es wird weiter versucht.',
@@ -56,7 +61,12 @@ de:{tabShop:'Shop',single:'Einmalig',recurring:'Wiederkehrend',chain:'Story',dai
  levels:['Neuling','Späti-Stammgast','Kiez-Profi','Kiez-Legende','Held:in der Stadt','Endgegner der Herzen'],
  tpl:{coffee:['Bring mir Kaffee','Iced Americano bitte. Ich bin so müde.'],food:['Essen holen','Einmal mit alles, bitte.'],bottle:['Späti-Run','Was zu trinken und was Süßes.'],shirt:['Reinigung abholen','Bitteeeee'],box:['Paket abholen','Liegt hier für mich bereit.'],home:['Möbel aufbauen','Die Wohnung richtet sich nicht von allein ein.'],flower:['Blumen besorgen','Überrasch mich.'],gift:['Ich will ein Geschenk','Jetzt SOFORT.'],bag:['Einkauf erledigen','Liste schicke ich dir gleich.'],recycle:['Pfand wegbringen','Die Tüten stehen im Flur.'],star:['Eigene Quest',''],bread:['Brötchen holen','Frühstück wäre ein Traum.'],letter:['Brief einwerfen','Liegt auf dem Tisch.'],drug:['Drogerie-Run','Ich schick dir die Liste.']},
  kinds:{cafe:'Café',restaurant:'Restaurant',fast_food:'Imbiss',bar:'Bar',pub:'Kneipe',beer:'Kneipe',supermarket:'Supermarkt',convenience:'Späti / Kiosk',bakery:'Bäckerei',pharmacy:'Apotheke',chemist:'Drogerie',clothes:'Kleidung',clothing_store:'Kleidung',dry_cleaning:'Reinigung',laundry:'Wäscherei',florist:'Blumenladen',kiosk:'Kiosk',post:'Post',post_office:'Post',post_box:'Briefkasten',parcel_locker:'Packstation',shop:'Laden',grocery:'Lebensmittel',beverages:'Getränke',alcohol_shop:'Getränke',hairdresser:'Friseur',ice_cream:'Eisdiele',park:'Park',furniture:'Möbel',hardware:'Baumarkt',doityourself:'Baumarkt',books:'Bücher',electronics:'Elektronik',station:'Bahnhof',railway:'Bahnhof',bus:'Bushaltestelle',bus_stop:'Bushaltestelle',tram_stop:'Tramhaltestelle',subway:'U-Bahn',halt:'Haltestelle',ferry_terminal:'Fähre',platform:'Bahnsteig',parking:'Parkplatz',bicycle_parking:'Fahrradparkplatz',fuel:'Tankstelle',atm:'Geldautomat',bank:'Bank',cinema:'Kino',theatre:'Theater',nightclub:'Club',biergarten:'Biergarten',department_store:'Kaufhaus',mall:'Einkaufszentrum',butcher:'Fleischerei',greengrocer:'Obst & Gemüse',deli:'Feinkost',shoes:'Schuhe',cosmetics:'Kosmetik',mobile_phone:'Handyladen',optician:'Optiker',gift:'Geschenke',toys:'Spielzeug',pet:'Tierbedarf',bicycle:'Fahrradladen',school:'Schule',kindergarten:'Kita',college:'Hochschule',hospital:'Krankenhaus',doctors:'Arztpraxis',dentist:'Zahnarzt',playground:'Spielplatz',place_of_worship:'Gotteshaus',town_hall:'Rathaus',library:'Bibliothek',museum:'Museum',attraction:'Sehenswürdigkeit',hotel:'Hotel',police:'Polizei',fire_station:'Feuerwehr',toilets:'Toilette',drinking_water:'Trinkbrunnen',primary:'Straße',secondary:'Straße',tertiary:'Straße',residential:'Straße',house:'Adresse'}},
-en:{tabShop:'Shop',single:'One-off',recurring:'Recurring',chain:'Story',daily:'Daily',weekly:'Weekly',streak:n=>'Streak '+n,stopRepeat:'Stop repeating',repeatStopped:'Repeat stopped.',repeatInfo:'After every confirmation the next one arrives automatically with a new deadline. On time keeps the streak going.',
+en:{obJoin:'Join',obCreate:'New crew',obLink:'Link device',linkCodeL:'Device code (8 characters)',linkHelp:'On your other device: Profile → “Link another device”. The code is valid for 10 minutes.',obLinkBtn:'Link device',
+ age16:'16+ only',privacy:'Privacy',terms:'Terms',imprint:'Imprint',linkLen:'The device code has 8 characters.',eRate:'Too many attempts. Please wait a bit.',eLink:'Device code invalid or expired.',eLoc:'Invalid location.',
+ linkT:'Link device',linkSub:'Open Kiez Quests on the new device, choose “Link device” and enter this code.',linkValid:'Valid for 10 minutes, single use.',
+ rotated:'New invite code created. The old one no longer works.',kicked:'Member removed.',deleted:'Account and data deleted.',delSure1:'Really delete everything?',delSure2:'Delete permanently',
+ secT:'Devices & security',linkDevice:'Link another device',rotateInvite:'Renew invite code',kick:'Remove',deleteAcc:'Delete account & data',legal:'Legal',secNote:'Every device has its own secret key. Nobody can pose as you using the invite code.',owner:'Crew boss',
+ tabShop:'Shop',single:'One-off',recurring:'Recurring',chain:'Story',daily:'Daily',weekly:'Weekly',streak:n=>'Streak '+n,stopRepeat:'Stop repeating',repeatStopped:'Repeat stopped.',repeatInfo:'After every confirmation the next one arrives automatically with a new deadline. On time keeps the streak going.',
  chainTitle:'Story name',chainTitlePh:'e.g. Surprise date',chainInfo:'Stations unlock one after another. The next one only appears once the previous one is confirmed.',station:n=>'Station '+n,addStation:'Add station',stationAdded:'Station added. Now the next one.',chainMin:'A story needs at least 2 stations.',sendChain:'Send story',chapter:(a,b)=>'Chapter '+a+'/'+b,storyDone:'Story complete',locked:'locked',
  balance:'Your balance',spendable:'hearts to spend',offeredBy:n=>'Offers from '+n,noOffers:n=>n+' hasn’t offered anything yet. Poke them!',yourOffers:'Your offers',yourOffersSub:'What does your partner get for spending hearts?',addOffer:'Add offer',offerTitle:'What do you offer?',offerPh:'e.g. Massage',cost:'Price in hearts',buy:c=>'Redeem for '+c,notEnough:'Not enough hearts.',redeemed:'Redeemed! Your partner has been notified.',
  toFulfil:'For you to deliver',mineOpen:'Your open redemptions',fulfil:'Done',fulfilled:'Marked as done.',waiting:'waiting',doneLbl:'done',history:'History',suggestions:'Suggestions',offerSaved:'Offer saved.',
@@ -91,7 +101,7 @@ en:{tabShop:'Shop',single:'One-off',recurring:'Recurring',chain:'Story',daily:'D
  hero:'Send each other missions around your city. Get them done, send a proof photo, collect hearts.',haveCode:'Got an invite code?',joinCrew:'Join crew',or:'or',newCrewName:'Start a new crew: your player name',yourColor:'Your colour',createCrew:'Start new crew',
  whoT:'Who are you?',whoSub:'Already in? Tap your name.',iam:n=>'I’m '+n,orNew:'or join as someone new:',letsGo:'Let’s go',otherCode:'Enter another code',namePh:'e.g. Luise',namePh2:'e.g. Maurice',
  crewReady:'Crew is set',crewReadySub:'Send your partner the invite. Whoever opens the link joins your crew.',copy:'Copy',copied:'Copied.',copyFail:'Couldn’t copy.',codeCopied:'Code copied.',invCopied:'Invite copied.',
- homeTip:'Tip for both of you: in Safari tap Share → “Add to Home Screen”. Kiez Quests then runs like an app, with notifications. On first launch there, just tap “I’m …”.',toMap:'Go to map',
+ homeTip:'Tip for both of you: in Safari tap Share → “Add to Home Screen”. Kiez Quests then runs like an app, with notifications. On first launch there choose “Link device” and enter the code from Profile → “Link another device”.',toMap:'Go to map',
  inviteMsg:(l)=>`I’ve got quests for you. Join my crew on Kiez Quests: ${l}`,whoName:'What’s your name?',codeLen:'The code has 12 characters.',welcomeBack:n=>'Welcome back, '+n+'!',welcome:n=>'Welcome to the crew, '+n+'!',
  eCrew:'That code doesn’t exist. Check the spelling.',ePlayer:'Your player wasn’t found. Please sign in again.',eAction:'That’s no longer possible, things have changed.',eFull:'The crew is full.',eImg:'That photo is too large. Try another one.',eOffline:'No connection. Try again in a moment.',eGeneric:'That didn’t work. Please try again.',
  crewGone:'Crew not found. Enter the code again.',connT:'Connection trouble',conn:'Data isn’t coming through right now. Still trying.',
@@ -116,10 +126,10 @@ const DEFAULT_VIEW={lat:52.507,lng:13.405,z:13};
 
 /* ---------- Zustand ---------- */
 const sb=supabase.createClient(KQ.url,KQ.key,{auth:{persistSession:false,autoRefreshToken:false}});
-let code=LS.get('code',null),me=LS.get('pid',null);
+let token=LS.get('token',null),code=null,me=LS.get('pid',null),chan=null,owner=null;
 const S={players:{},quests:{},rewards:[],redemptions:[]};
 let ready=false,tab=LS.get('tab','mine'),sel=null,pick=null,draft=null,busy=false,pos=null,lastLocSent=null,channel=null,loadSeq=0;
-let firstLoad=!LS.get('init_'+code,false);
+let firstLoad=!LS.get('init_'+me,false);
 let notified=new Set(LS.get('notified',[]));const shown=new Set();const arrived=new Set();
 
 const meP=()=>S.players[me]||null;
@@ -140,18 +150,18 @@ const fmtCode=c=>String(c||'').replace(/(.{4})(?=.)/g,'$1-');
 async function rpc(fn,args){const{data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
 function errMsg(e){const m=(e&&(e.message||e.details))||'';
  if(m.includes('crew_not_found'))return t('eCrew');if(m.includes('player_not_found'))return t('ePlayer');if(m.includes('action_not_allowed'))return t('eAction');
- if(m.includes('crew_full'))return t('eFull');if(m.includes('not_enough'))return t('notEnough');if(m.includes('chain_steps'))return t('chainMin');if(m.includes('image_invalid'))return t('eImg');if(!navigator.onLine)return t('eOffline');return t('eGeneric')}
+ if(m.includes('crew_full'))return t('eFull');if(m.includes('rate_limited'))return t('eRate');if(m.includes('link_invalid'))return t('eLink');if(m.includes('invalid_location'))return t('eLoc');if(m==='auth')return t('ePlayer');if(m.includes('not_enough'))return t('notEnough');if(m.includes('chain_steps'))return t('chainMin');if(m.includes('image_invalid'))return t('eImg');if(!navigator.onLine)return t('eOffline');return t('eGeneric')}
 async function act(fn){if(busy)return;busy=true;try{await fn()}catch(e){console.warn(e);toast(errMsg(e));if(String(e?.message).includes('action_not_allowed'))load()}finally{busy=false;render()}}
-async function load(){if(!code)return;const seq=++loadSeq;
- try{const d=await rpc('kq_state',{p_code:code});if(seq!==loadSeq)return;
+async function load(){if(!token)return;const seq=++loadSeq;
+ try{const d=await rpc('kq_state',{p_token:token});if(seq!==loadSeq)return;
+  if(d.me!==me){me=d.me;LS.set('pid',me);firstLoad=!LS.get('init_'+me,false)}code=d.code;owner=d.owner;if(d.chan!==chan){chan=d.chan;connect()}
   const P={};(d.players||[]).forEach(p=>P[p.id]=p);S.players=P;
   const Q={};(d.quests||[]).forEach(q=>Q[q.id]=q);S.quests=Q;S.rewards=d.rewards||[];S.redemptions=d.redemptions||[];
   ready=true;afterData()}
- catch(e){console.warn(e);const m=String(e?.message||'');if(m.includes('crew_not_found')){logout();toast(t('crewGone'))}else if(!ready){$('#view').innerHTML=`<div class="empty"><b>${t('connT')}</b>${t('conn')}</div>`}}}
+ catch(e){console.warn(e);const m=String(e?.message||'');if(m==='auth'||m.includes('crew_not_found')){logout(true);toast(t('crewGone'))}else if(!ready){$('#view').innerHTML=`<div class="empty"><b>${t('connT')}</b>${t('conn')}</div>`}}}
 function sync(){load();try{channel&&channel.send({type:'broadcast',event:'sync',payload:{}})}catch(e){}}
-async function connect(){if(channel)try{sb.removeChannel(channel)}catch(e){}
- const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kq:'+code)))).slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
- channel=sb.channel('kq-'+h,{config:{broadcast:{self:false}}});channel.on('broadcast',{event:'sync'},()=>load()).subscribe()}
+function connect(){if(channel)try{sb.removeChannel(channel)}catch(e){}if(!chan)return;
+ channel=sb.channel('kq-'+chan,{config:{broadcast:{self:false}}});channel.on('broadcast',{event:'sync'},()=>load()).subscribe()}
 
 /* ---------- UI-Helfer ---------- */
 let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3400)}
@@ -257,7 +267,7 @@ function startGeo(fly){if(!('geolocation' in navigator)){toast(t('geoNo'));retur
 $('#locate').onclick=()=>startGeo(true);
 function shareLoc(){const p=meP();if(!p||!p.share_loc||!pos||!code)return;const now=Date.now();
  if(lastLocSent&&now-lastLocSent.t<60000&&km(lastLocSent,pos)<0.15)return;lastLocSent={...pos,t:now};
- rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{loc:{lat:+pos.lat.toFixed(5),lng:+pos.lng.toFixed(5),at:now}}}).catch(()=>{})}
+ rpc('kq_player_update',{p_token:token,p_patch:{loc:{lat:+pos.lat.toFixed(5),lng:+pos.lng.toFixed(5),at:now}}}).catch(()=>{})}
 function checkArrival(){if(!pos)return;qs().filter(q=>q.to_id===me&&q.status==='accepted'&&validPlace(q.place)).forEach(q=>{if(!arrived.has(q.id)&&km(pos,q.place)<0.08){arrived.add(q.id);banner(t('bArrived'),q.title,t('bArrivedTxt'),q.id)}})}
 
 /* ---------- Quests ---------- */
@@ -294,7 +304,7 @@ function card(q,full){
  ${full?`<div class="meta">${m}</div>`:''}${pr}${a?`<div class="acts">${a}</div>`:''}</article>`}
 const proofCache={};
 async function fillProofs(){for(const el of document.querySelectorAll('#view [data-proof]')){const id=el.dataset.proof;if(el.dataset.done)continue;el.dataset.done='1';if(!S.quests[id]?.has_proof)continue;
- try{const img=proofCache[id]||await rpc('kq_proof',{p_code:code,p_id:id});const sp=el.querySelector('.note');
+ try{const img=proofCache[id]||await rpc('kq_proof',{p_token:token,p_id:id});const sp=el.querySelector('.note');
   if(typeof img==='string'&&img.startsWith('data:image/')){proofCache[id]=img;const i=new Image();i.src=img;i.alt='Proof';sp?sp.replaceWith(i):el.prepend(i)}else if(sp)sp.textContent=t('noPhoto')}catch(e){}}}
 
 /* ---------- Render ---------- */
@@ -369,12 +379,12 @@ function stationFrom(d){return{title:d.title.trim().slice(0,40),note:d.note.trim
 function cleanPlace(p){return{name:String(p.name).slice(0,80),addr:String(p.addr||'').slice(0,120),kind:String(p.kind||'').slice(0,40),lat:p.lat,lng:p.lng}}
 function addStation(){const d=draft;if(!d.title.trim()){toast(t('needTitle'));return}d.chain.push(stationFrom(d));Object.assign(d,{icon:'star',title:'',note:'',place:null,q:'',res:[]});render();toast(t('stationAdded'));setTimeout(()=>$('#ft')?.focus(),50)}
 function sendChain(){act(async()=>{const d=draft;const steps=d.chain.slice();if(d.title.trim())steps.push(stationFrom(d));if(steps.length<2){toast(t('chainMin'));return}
- const to=S.players[d.to]?d.to:me;await rpc('kq_chain_create',{p_code:code,p_from:me,p_to:to,p_title:d.ctitle.trim().slice(0,40),p_steps:steps});
+ const to=S.players[d.to]?d.to:me;await rpc('kq_chain_create',{p_token:token,p_to:to,p_title:d.ctitle.trim().slice(0,40),p_steps:steps});
  draft=null;tab=to===me?'mine':'sent';LS.set('tab',tab);sync();toast(to===me?t('sentSelf'):t('sentTo',nick(to)))})}
 function sendQuest(){if(draft.mode==='chain')return sendChain();act(async()=>{const d=draft;const title=d.title.trim().slice(0,40);if(!title){toast(t('needTitle'));return}
  const to=S.players[d.to]?d.to:me;const dv=dlVal(d.dlk);
  const place=d.place?{name:String(d.place.name).slice(0,80),addr:String(d.place.addr||'').slice(0,120),kind:String(d.place.kind||'').slice(0,40),lat:d.place.lat,lng:d.place.lng}:null;
- const id=await rpc('kq_quest_create',{p_code:code,p_from:me,p_q:{to_id:to,title,note:d.note.trim().slice(0,160),icon:safeIcon(d.icon),hearts:num(d.hearts,1,5),urg:num(d.urg,0,3),deadline:dv?new Date(dv).toISOString():(d.mode==='repeat'?new Date(Date.now()+(d.rep==='daily'?864e5:6048e5)).toISOString():null),place,repeat:d.mode==='repeat'?d.rep:null}});
+ const id=await rpc('kq_quest_create',{p_token:token,p_q:{to_id:to,title,note:d.note.trim().slice(0,160),icon:safeIcon(d.icon),hearts:num(d.hearts,1,5),urg:num(d.urg,0,3),deadline:dv?new Date(dv).toISOString():(d.mode==='repeat'?new Date(Date.now()+(d.rep==='daily'?864e5:6048e5)).toISOString():null),place,repeat:d.mode==='repeat'?d.rep:null}});
  draft=null;notified.add(id+':open');saveNotified();
  tab=to===me?'mine':'sent';LS.set('tab',tab);sel=place?id:null;sync();
  toast(to===me?t('sentSelf'):t('sentTo',nick(to)));
@@ -407,7 +417,7 @@ function inviteLink(){return(NATIVE?(KQ.web||'https://mauricel99.github.io/kiez-
 function pushState(){if(NATIVE)return LS.get('npush','default');if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return isIOS&&!standalone?'ios-browser':'unsupported';return Notification.permission}
 function profileHTML(){const p=meP();const all=[p,...others()];
  const pcs=all.map(x=>{const h=earned(x.id),Lv=level(h),pct=Lv.next?Math.round((h-Lv.cur)/(Lv.next-Lv.cur)*100):100;const done=qs().filter(q=>q.to_id===x.id&&q.status==='confirmed').length;
-  return`<div class="pc"><span class="lt" style="background:${color(x.id)}">${esc(letter(x.id))}</span><h4>${esc(x.nick)}</h4><p>${x.id===me?t('you')+' · ':''}${Lv.name}</p><div class="big">${ic('heart')}${h}</div><div class="bar"><i style="width:${pct}%"></i></div><p>${done} ${done===1?t('done1'):t('doneN')}${Lv.next?t('toNext',Lv.next-h,t('levels')[Lv.i+1]):''}</p>${x.id!==me?`<div class="acts"><button class="btn" data-act="poke" data-id="${esc(x.id)}">${ic('bell')}${t('poke')}</button></div>`:''}</div>`}).join('');
+  return`<div class="pc"><span class="lt" style="background:${color(x.id)}">${esc(letter(x.id))}</span><h4>${esc(x.nick)}</h4><p>${x.id===me?t('you')+' · ':''}${x.id===owner?t('owner')+' · ':''}${Lv.name}</p><div class="big">${ic('heart')}${h}</div><div class="bar"><i style="width:${pct}%"></i></div><p>${done} ${done===1?t('done1'):t('doneN')}${Lv.next?t('toNext',Lv.next-h,t('levels')[Lv.i+1]):''}</p>${x.id!==me?`<div class="acts"><button class="btn" data-act="poke" data-id="${esc(x.id)}">${ic('bell')}${t('poke')}</button>${owner===me?`<button class="btn ghost" data-act="kick" data-id="${esc(x.id)}">${t('kick')}</button>`:''}</div>`:''}</div>`}).join('');
  const ps=pushState();
  const pushBox=ps==='granted'?`<p>${t('pushOn')}</p><div class="acts"><button class="btn" data-act="push">${t('pushRenew')}</button></div>`
   :ps==='ios-browser'?`<p>${t('pushIOS')}</p>`:ps==='denied'?`<p>${t('pushDenied')}</p>`:ps==='unsupported'?`<p>${t('pushNo')}</p>`
@@ -425,16 +435,18 @@ function profileHTML(){const p=meP();const all=[p,...others()];
  <div class="box"><label for="nn">${t('playerName')}</label><input class="in" id="nn" maxlength="16" value="${esc(p.nick)}"><div class="sw" style="margin-top:10px">${COLORS.map(c=>`<button data-col="${c}" style="background:${c}" aria-label="color" aria-pressed="${color(me)===c}"></button>`).join('')}</div><div class="acts"><button class="btn" data-act="savenick">${t('save')}</button></div></div>
  <h2 class="h2" style="margin-top:22px">${t('archive')}</h2>
  ${arch.length?`<div class="box" style="margin-top:0">${arch.map(q=>`<div class="mini"><span class="lt" style="background:${color(q.from_id)}">${esc(letter(q.from_id))}</span><div><b>${esc(q.title)}</b><small>${q.status==='confirmed'?t('archDone',num(q.hearts,1,5)):t('archDeclined')} · ${q.to_id===me?t('forYou'):t('forN',esc(nick(q.to_id)))}</small></div>${q.from_id===me?`<button data-act="again" data-id="${esc(q.id)}">${t('again')}</button>`:''}<button data-act="remove" data-id="${esc(q.id)}" aria-label="${t('del')}">${ic('x')}</button></div>`).join('')}</div>`:`<div class="empty">${t('archiveEmpty')}</div>`}
- <div class="acts" style="margin-top:22px"><button class="btn ghost" data-act="logout">${t('logout')}</button></div>
+ <div class="box"><span class="lab">${t('secT')}</span><p class="note" style="margin:0 0 8px">${t('secNote')}</p><div class="acts"><button class="btn" data-act="linkdev">${t('linkDevice')}</button>${owner===me?`<button class="btn" data-act="rotate">${t('rotateInvite')}</button>`:''}</div>
+  <div class="acts"><button class="btn ghost" data-act="logout">${t('logout')}</button><button class="btn ghost" data-act="delme" style="color:var(--red)">${t('deleteAcc')}</button></div></div>
+ <div class="box"><span class="lab">${t('legal')}</span><div class="row"><a class="pill" style="display:inline-flex;align-items:center;text-decoration:none" href="legal/datenschutz.html" target="_blank" rel="noopener">${t('privacy')}</a><a class="pill" style="display:inline-flex;align-items:center;text-decoration:none" href="legal/nutzungsbedingungen.html" target="_blank" rel="noopener">${t('terms')}</a><a class="pill" style="display:inline-flex;align-items:center;text-decoration:none" href="legal/impressum.html" target="_blank" rel="noopener">${t('imprint')}</a></div></div>
  <p class="note">${t('credits')}</p>`}
 async function enablePush(){if(NATIVE){try{let pm=await PN.checkPermissions();if(pm.receive!=='granted')pm=await PN.requestPermissions();if(pm.receive!=='granted'){LS.set('npush','denied');toast(t('pushNotAllowed'));render();return}await PN.register()}catch(e){toast(t('pushFail')+(e.message||e))}return}
  try{
  const perm=await Notification.requestPermission();if(perm!=='granted'){toast(t('pushNotAllowed'));return}
  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(KQ.vapid)});
- await rpc('kq_push_save',{p_code:code,p_player:me,p_sub:sub.toJSON()});toast(t('pushOk'));render()}catch(e){console.warn(e);toast(t('pushFail')+(e.message||e))}}
+ await rpc('kq_push_save',{p_token:token,p_sub:sub.toJSON()});toast(t('pushOk'));render()}catch(e){console.warn(e);toast(t('pushFail')+(e.message||e))}}
 function b64(s){const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))}
-function syncLang(){const p=meP();if(p&&p.lang!==lang&&code)rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{lang}}).then(()=>{p.lang=lang}).catch(()=>{})}
+function syncLang(){const p=meP();if(p&&p.lang!==lang&&token)rpc('kq_player_update',{p_token:token,p_patch:{lang}}).then(()=>{p.lang=lang}).catch(()=>{})}
 
 /* ---------- Beweis ---------- */
 let proofImg='';
@@ -459,7 +471,7 @@ $('#banner').onclick=()=>{const id=$('#banner').dataset.id;nextBanner();if(id){s
 function markSeen(k){if(notified.has(k))return;notified.add(k);saveNotified()}
 function saveNotified(){LS.set('notified',[...notified].slice(-500))}
 function notify(){const list=qs();
- if(firstLoad){list.forEach(q=>{if(!(q.to_id===me&&q.status==='open'))notified.add(q.id+':'+q.status)});firstLoad=false;LS.set('init_'+code,true);saveNotified()}
+ if(firstLoad){list.forEach(q=>{if(!(q.to_id===me&&q.status==='open'))notified.add(q.id+':'+q.status)});firstLoad=false;LS.set('init_'+me,true);saveNotified()}
  list.forEach(q=>{const k=q.id+':'+q.status;if(notified.has(k)||shown.has(k)||q.from_id===q.to_id)return;shown.add(k);
   if(q.to_id===me&&q.status==='open'){banner(t('bNew',nick(q.from_id)),q.title,q.note,q.id);return}
   if(q.from_id===me&&q.status==='accepted')banner(t('bOnWay',nick(q.to_id)),t('bAccepted'),q.title,q.id);
@@ -469,7 +481,7 @@ function notify(){const list=qs();
   else if(q.to_id===me&&q.status==='accepted'&&q.redo)banner(t('bRedo'),q.title,t('bWants',nick(q.from_id)),q.id);
   else return;
   notified.add(k)});saveNotified()}
-function afterData(){if(!S.players[me]){if(!sheetOpen())whoSheet();render();return}syncLang();notify();render();checkArrival();
+function afterData(){if(!S.players[me]){render();return}syncLang();notify();render();checkArrival();
  const qid=new URLSearchParams(location.search).get('q');if(qid&&S.quests[qid]){history.replaceState(null,'',location.pathname);setCol(false);select(qid,true)}}
 
 /* ---------- Onboarding ---------- */
@@ -477,30 +489,36 @@ function colorRow(s){return`<div class="sw" id="jc">${COLORS.map((c,i)=>`<button
 function bindColors(){$('#jc').onclick=e=>{const b=e.target.closest('[data-jc]');if(!b)return;$('#jc').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}}
 const pickedColor=()=>$('#jc [aria-pressed=true]')?.dataset.jc||COLORS[0];
 const langRow=()=>`<div class="row" style="justify-content:center"><button class="pill" data-lang="de" aria-pressed="${lang==='de'}">Deutsch</button><button class="pill" data-lang="en" aria-pressed="${lang==='en'}">English</button></div>`;
-function startSheet(prefill){openSheet(`<div class="hero"><b>K</b></div><h2 class="h2" style="text-align:center">Kiez Quests</h2><p class="sub" style="text-align:center;margin-top:0">${t('hero')}</p>${langRow()}
- <div class="f" style="margin-top:14px"><div><label for="jcode">${t('haveCode')}</label><input class="in" id="jcode" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" value="${esc(prefill||'')}"></div>
- <button class="btn pri" data-act="usecode" style="min-height:50px">${t('joinCrew')}</button>
- <p class="note" style="text-align:center">${t('or')}</p>
- <div><label for="jn">${t('newCrewName')}</label><input class="in" id="jn" maxlength="16" placeholder="${esc(t('namePh2'))}"></div>
- <div><span class="lab">${t('yourColor')}</span>${colorRow(COLORS[1])}</div>
- <button class="btn" data-act="create" style="min-height:50px">${t('createCrew')}</button></div>`,1);bindColors()}
-function whoSheet(){const ps=Object.values(S.players);
- openSheet(`<h2 class="h2">${t('whoT')}</h2><p class="sub" style="margin-top:0">Crew ${esc(fmtCode(code))}${ps.length?'. '+t('whoSub'):''}</p>${langRow()}
- <div class="f" style="margin-top:14px">${ps.length?`<div class="row">${ps.map(p=>`<button class="pill" data-iam="${esc(p.id)}" style="border-color:${COLORS.includes(p.color)?p.color:COLORS[0]}">${esc(t('iam',p.nick))}</button>`).join('')}</div><p class="note">${t('orNew')}</p>`:''}
- <div><label for="jn">${t('playerName')}</label><input class="in" id="jn" maxlength="16" placeholder="${esc(t('namePh'))}"></div>
- <div><span class="lab">${t('yourColor')}</span>${colorRow(ps.length?COLORS[0]:COLORS[1])}</div>
- <button class="btn pri" data-act="join" style="min-height:52px;font-size:18px">${t('letsGo')}</button>
- <button class="btn ghost" data-act="logout">${t('otherCode')}</button></div>`,1);bindColors()}
+let obMode='join';
+function startSheet(prefill){const m=obMode;
+ openSheet(`<div class="hero"><b>K</b></div><h2 class="h2" style="text-align:center">Kiez Quests</h2><p class="sub" style="text-align:center;margin-top:0">${t('hero')}</p>${langRow()}
+ <div class="row seg" style="margin-top:14px">${[['join',t('obJoin')],['create',t('obCreate')],['link',t('obLink')]].map(([k,l])=>`<button class="pill" data-ob="${k}" aria-pressed="${m===k}">${l}</button>`).join('')}</div>
+ <div class="f" style="margin-top:14px">
+ ${m!=='create'?`<div><label for="jcode">${m==='link'?t('linkCodeL'):t('haveCode')}</label><input class="in" id="jcode" placeholder="${m==='link'?'XXXX-XXXX':'XXXX-XXXX-XXXX'}" autocapitalize="characters" autocomplete="off" value="${esc(prefill||'')}"></div>`:''}
+ ${m==='link'?`<p class="note">${t('linkHelp')}</p>`:`<div><label for="jn">${t('playerName')}</label><input class="in" id="jn" maxlength="16" placeholder="${esc(m==='create'?t('namePh2'):t('namePh'))}"></div>
+ <div><span class="lab">${t('yourColor')}</span>${colorRow(m==='create'?COLORS[1]:COLORS[0])}</div>`}
+ <button class="btn pri" data-act="ob" style="min-height:52px;font-size:18px">${m==='join'?t('joinCrew'):m==='create'?t('createCrew'):t('obLinkBtn')}</button>
+ <p class="note" style="text-align:center">${t('age16')} · <a href="legal/datenschutz.html" target="_blank" rel="noopener">${t('privacy')}</a> · <a href="legal/nutzungsbedingungen.html" target="_blank" rel="noopener">${t('terms')}</a> · <a href="legal/impressum.html" target="_blank" rel="noopener">${t('imprint')}</a></p></div>`,1);if($('#jc'))bindColors()}
+async function onboard(){const m=obMode,c=($('#jcode')?.value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase(),n=($('#jn')?.value||'').trim();
+ if(m!=='link'&&!n){toast(t('whoName'));$('#jn').focus();return}
+ if(m==='join'&&c.length!==12){toast(t('codeLen'));return}
+ if(m==='link'&&c.length!==8){toast(t('linkLen'));return}
+ act(async()=>{const r=m==='create'?await rpc('kq_create_crew',{p_nick:n,p_color:pickedColor(),p_lang:lang}):m==='join'?await rpc('kq_join',{p_code:c,p_nick:n,p_color:pickedColor(),p_lang:lang}):await rpc('kq_link_claim',{p_code:c});
+  if(!r||r.error){toast(errMsg({message:r?.error||''}));return}
+  setSession(r.token,r.player_id);closeSheet();await load();sync();
+  if(m==='create')inviteSheet();else toast(m==='join'?t('welcome',n):t('welcomeBack',nick(me)));
+  if(!pos&&LS.get('geo',null)!==false)startGeo(false)})}
 function inviteSheet(){const txt=t('inviteMsg',inviteLink())+` (Code ${fmtCode(code)})`;
  openSheet(`<h2 class="h2">${t('crewReady')}</h2><p class="sub" style="margin-top:0">${t('crewReadySub')}</p>
  <div class="box" style="margin-top:0"><div class="code">${esc(fmtCode(code))}</div><p id="invtxt" style="word-break:break-all">${esc(txt)}</p></div>
  <div class="acts"><button class="btn pri" data-act="share">${t('shareInv')}</button><button class="btn" data-act="copyinv">${t('copy')}</button></div>
  ${NATIVE?'':`<p class="note">${t('homeTip')}</p>`}
  <div class="acts"><button class="btn ghost" data-act="close">${t('toMap')}</button></div>`)}
-function setSession(c,p){code=c;me=p;LS.set('code',c);LS.set('pid',p);firstLoad=!LS.get('init_'+c,false);connect()}
-function logout(){LS.del('code');LS.del('pid');code=null;me=null;ready=false;S.players={};S.quests={};render();startSheet()}
+function linkSheet(c){openSheet(`<h2 class="h2">${t('linkT')}</h2><p class="sub" style="margin-top:0">${t('linkSub')}</p><div class="box" style="margin-top:0;text-align:center"><div class="code">${esc(fmtCode(c))}</div><p class="note">${t('linkValid')}</p></div><div class="acts"><button class="btn ghost" data-act="close">${t('toMap')}</button></div>`)}
+function setSession(tk,p){token=tk;me=p;LS.set('token',tk);LS.set('pid',p);LS.del('code');firstLoad=!LS.get('init_'+p,false)}
+function logout(local){if(!local&&token)rpc('kq_logout',{p_token:token}).catch(()=>{});LS.del('token');LS.del('pid');LS.del('code');token=null;code=null;me=null;chan=null;ready=false;if(channel)try{sb.removeChannel(channel)}catch(e){}channel=null;S.players={};S.quests={};S.rewards=[];S.redemptions=[];render();$('#view').innerHTML='';startSheet()}
 function setLang(l){if(l===lang)return;lang=l;LS.set('lang',l);staticText();syncLang();map.setStyle(KQ.style,{diff:false});
- if(sheetOpen()){const id=$('#jcode')?'start':($('#jn')?'who':null);if(id==='start')startSheet($('#jcode').value);else if(id==='who')whoSheet()}
+ if(sheetOpen()&&!token)startSheet($('#jcode')?.value||'');
  draft=null;render()}
 
 /* ---------- Events ---------- */
@@ -509,9 +527,10 @@ document.addEventListener('click',e=>{
  const d=tg.dataset;
  if(d.tab){tab=d.tab;LS.set('tab',tab);sel=null;if(tab==='new'&&!draft)draft=newDraft();setCol(false);render();$('#panel').scrollTop=0;return}
  if(d.lang){setLang(d.lang);return}
+ if(d.ob){obMode=d.ob;startSheet($('#jcode')?.value||'');return}
  if(d.mode){if(d.mode==='chain'&&draft.mode!=='chain'&&!draft.chain.length)Object.assign(draft,{icon:'star',title:'',note:''});draft.mode=d.mode;render();return}
  if(d.rep){draft.rep=d.rep;render();return}
- if(d.buy){act(async()=>{await rpc('kq_redeem',{p_code:code,p_actor:me,p_reward:d.buy});chime();toast(t('redeemed'));sync()});return}
+ if(d.buy){act(async()=>{await rpc('kq_redeem',{p_token:token,p_reward:d.buy});chime();toast(t('redeemed'));sync()});return}
  if(d.sugg!==undefined){const g=t('sugg')[+d.sugg];shopDraft={title:g[0],cost:g[1],icon:g[2]};render();return}
  if(d.sicon){shopDraft.icon=d.sicon;render();return}
  if(d.tpl){draft.icon=d.tpl;draft.title=d.tpl==='star'?'':tplTitle(d.tpl);draft.note=tplNote(d.tpl);draft.hearts=(TPL.find(r=>r[0]===d.tpl)||[,,2])[2];render();if(d.tpl==='star')$('#ft')?.focus();return}
@@ -520,8 +539,7 @@ document.addEventListener('click',e=>{
  if(d.u){draft.urg=draft.urg===+d.u?0:+d.u;render();return}
  if(d.dl!==undefined&&tg.classList.contains('pill')){draft.dlk=d.dl;render();return}
  if(d.to){draft.to=d.to;render();return}
- if(d.col){act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{color:d.col}});sync()});return}
- if(d.iam){setSession(code,d.iam);closeSheet();toast(t('welcomeBack',nick(d.iam)));syncLang();render();return}
+ if(d.col){act(async()=>{await rpc('kq_player_update',{p_token:token,p_patch:{color:d.col}});sync()});return}
  const id=d.id,q=id&&S.quests[id];
  switch(d.act){
   case'close':closeSheet();return;
@@ -529,56 +547,55 @@ document.addEventListener('click',e=>{
   case'share':{const txt=t('inviteMsg',inviteLink());if(navigator.share){navigator.share({title:'Kiez Quests',text:txt}).catch(()=>{})}else{navigator.clipboard.writeText(txt).then(()=>toast(t('invCopied')),()=>toast(t('copyFail')))}return}
   case'copyinv':navigator.clipboard.writeText($('#invtxt').textContent).then(()=>toast(t('copied')),()=>toast(t('copyFail')));return;
   case'copycode':navigator.clipboard.writeText(fmtCode(code)).then(()=>toast(t('codeCopied')),()=>{});return;
-  case'usecode':{const c=$('#jcode').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<8){toast(t('codeLen'));return}
-   act(async()=>{const st=await rpc('kq_state',{p_code:c});code=c;LS.set('code',c);me=null;LS.del('pid');firstLoad=!LS.get('init_'+c,false);S.players={};(st.players||[]).forEach(p=>S.players[p.id]=p);S.quests={};(st.quests||[]).forEach(x=>S.quests[x.id]=x);ready=true;connect();whoSheet()});return}
-  case'create':{const n=$('#jn').value.trim();if(!n){toast(t('whoName'));$('#jn').focus();return}
-   act(async()=>{const r=await rpc('kq_create_crew',{p_nick:n,p_color:pickedColor()});setSession(r.code,r.player_id);await load();closeSheet();inviteSheet()});return}
-  case'join':{const n=$('#jn').value.trim();if(!n){toast(t('whoName'));$('#jn').focus();return}
-   act(async()=>{const r=await rpc('kq_join',{p_code:code,p_nick:n,p_color:pickedColor()});setSession(code,r.player_id);closeSheet();await load();sync();toast(t('welcome',n));if(!pos&&LS.get('geo',null)!==false)startGeo(false)});return}
+  case'ob':onboard();return;
   case'logout':logout();return;
+  case'linkdev':act(async()=>{const r=await rpc('kq_link_create',{p_token:token});linkSheet(r.code)});return;
+  case'rotate':if(tg.dataset.sure){act(async()=>{code=await rpc('kq_invite_rotate',{p_token:token});toast(t('rotated'));await load()})}else{tg.dataset.sure='1';tg.textContent=t('sure')}return;
+  case'kick':if(tg.dataset.sure){act(async()=>{await rpc('kq_kick',{p_token:token,p_player:id});sync();toast(t('kicked'))})}else{tg.dataset.sure='1';tg.textContent=t('sure')}return;
+  case'delme':if(tg.dataset.sure==='2'){act(async()=>{await rpc('kq_delete_me',{p_token:token});logout(true);toast(t('deleted'))})}else{tg.dataset.sure=tg.dataset.sure?'2':'1';tg.textContent=tg.dataset.sure==='2'?t('delSure2'):t('delSure1')}return;
   case'pickplace':startPick(t('pickTap'),(place,upd)=>{if(!draft)return;draft.place=place;if(tab==='new')render();if(!upd)setCol(false)});return;
   case'hereplace':if(pos){draft.place={name:t('myLoc'),addr:'',lat:+pos.lat.toFixed(6),lng:+pos.lng.toFixed(6)};reverse(draft.place).then(()=>render());render()}return;
   case'clearplace':draft.place=null;render();return;
-  case'pickbase':startPick(t('pickHome'),(place,upd)=>{if(!upd)act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{base:{lat:place.lat,lng:place.lng}}});await load();setCol(false);toast(t('baseDone'))})});return;
-  case'herebase':act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{base:{lat:+pos.lat.toFixed(5),lng:+pos.lng.toFixed(5)}}});await load();toast(t('baseDone'))});return;
-  case'savenick':{const n=$('#nn').value.trim().slice(0,16);if(!n){toast(t('nameMissing'));return}act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{nick:n}});sync();toast(t('saved'))});return}
+  case'pickbase':startPick(t('pickHome'),(place,upd)=>{if(!upd)act(async()=>{await rpc('kq_player_update',{p_token:token,p_patch:{base:{lat:place.lat,lng:place.lng}}});await load();setCol(false);toast(t('baseDone'))})});return;
+  case'herebase':act(async()=>{await rpc('kq_player_update',{p_token:token,p_patch:{base:{lat:+pos.lat.toFixed(5),lng:+pos.lng.toFixed(5)}}});await load();toast(t('baseDone'))});return;
+  case'savenick':{const n=$('#nn').value.trim().slice(0,16);if(!n){toast(t('nameMissing'));return}act(async()=>{await rpc('kq_player_update',{p_token:token,p_patch:{nick:n}});sync();toast(t('saved'))});return}
   case'push':enablePush();return;
-  case'poke':act(async()=>{await rpc('kq_poke',{p_code:code,p_actor:me,p_target:id});toast(t('poked',nick(id)))});return;
+  case'poke':act(async()=>{await rpc('kq_poke',{p_token:token,p_target:id});toast(t('poked',nick(id)))});return;
   case'send':sendQuest();return;
   case'addstation':addStation();return;
   case'rmstation':draft.chain.splice(+d.i,1);render();return;
-  case'stoprepeat':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'stoprepeat'});sync();toast(t('repeatStopped'))});return;
-  case'saveoffer':{const ti=($('#oft').value||'').trim(),c=num($('#ofc').value,1,200);if(!ti){toast(t('needTitle'));return}act(async()=>{await rpc('kq_reward_save',{p_code:code,p_actor:me,p_id:null,p_title:ti,p_cost:c,p_icon:safeIcon(shopDraft.icon)});shopDraft={title:'',cost:10,icon:'heart'};sync();toast(t('offerSaved'))});return}
-  case'deloffer':if(tg.dataset.sure){act(async()=>{await rpc('kq_reward_delete',{p_code:code,p_actor:me,p_id:id});sync()})}else{tg.dataset.sure='1';tg.textContent=t('sure')}return;
-  case'fulfil':act(async()=>{await rpc('kq_redemption_done',{p_code:code,p_actor:me,p_id:id});toast(t('fulfilled'));sync()});return;
-  case'accept':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'accept'});sync();if(validPlace(q.place)&&!pos)startGeo(false)});return;
-  case'decline':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'decline'});sync()});return;
+  case'stoprepeat':act(async()=>{await rpc('kq_quest_act',{p_token:token,p_id:id,p_action:'stoprepeat'});sync();toast(t('repeatStopped'))});return;
+  case'saveoffer':{const ti=($('#oft').value||'').trim(),c=num($('#ofc').value,1,200);if(!ti){toast(t('needTitle'));return}act(async()=>{await rpc('kq_reward_save',{p_token:token,p_title:ti,p_cost:c,p_icon:safeIcon(shopDraft.icon)});shopDraft={title:'',cost:10,icon:'heart'};sync();toast(t('offerSaved'))});return}
+  case'deloffer':if(tg.dataset.sure){act(async()=>{await rpc('kq_reward_delete',{p_token:token,p_id:id});sync()})}else{tg.dataset.sure='1';tg.textContent=t('sure')}return;
+  case'fulfil':act(async()=>{await rpc('kq_redemption_done',{p_token:token,p_id:id});toast(t('fulfilled'));sync()});return;
+  case'accept':act(async()=>{await rpc('kq_quest_act',{p_token:token,p_id:id,p_action:'accept'});sync();if(validPlace(q.place)&&!pos)startGeo(false)});return;
+  case'decline':act(async()=>{await rpc('kq_quest_act',{p_token:token,p_id:id,p_action:'decline'});sync()});return;
   case'done':proofSheet(id);return;
-  case'sendproof':{const note=$('#pnote').value.trim().slice(0,120);act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'done',p_note:note,p_img:proofImg||null});closeSheet();sync();toast(q.from_id===me?t('selfDone'):t('proofSent'))});return}
-  case'confirm':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'confirm'});notified.add(id+':confirmed');saveNotified();sel=null;chime();celebrate(q.chain_id&&q.step===q.steps?t('storyDone'):q.to_id===me?t('passed'):t('confirmedT'),`${ic('heart')} ${esc(t('heartsFor',num(q.hearts,1,5),nick(q.to_id)))}`);sync()});return;
-  case'redo':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'redo'});sync()});return;
-  case'withdraw':if(tg.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'withdraw'});sel=null;sync();toast(t('withdrawn'))})}else{tg.dataset.sure='1';tg.textContent=t('sure')}return;
-  case'remove':if(tg.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'remove'});sync()})}else{tg.dataset.sure='1';tg.textContent=t('del')+'?'}return;
+  case'sendproof':{const note=$('#pnote').value.trim().slice(0,120);act(async()=>{await rpc('kq_quest_act',{p_token:token,p_id:id,p_action:'done',p_note:note,p_img:proofImg||null});closeSheet();sync();toast(q.from_id===me?t('selfDone'):t('proofSent'))});return}
+  case'confirm':act(async()=>{await rpc('kq_quest_act',{p_token:token,p_id:id,p_action:'confirm'});notified.add(id+':confirmed');saveNotified();sel=null;chime();celebrate(q.chain_id&&q.step===q.steps?t('storyDone'):q.to_id===me?t('passed'):t('confirmedT'),`${ic('heart')} ${esc(t('heartsFor',num(q.hearts,1,5),nick(q.to_id)))}`);sync()});return;
+  case'redo':act(async()=>{await rpc('kq_quest_act',{p_token:token,p_id:id,p_action:'redo'});sync()});return;
+  case'withdraw':if(tg.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_token:token,p_id:id,p_action:'withdraw'});sel=null;sync();toast(t('withdrawn'))})}else{tg.dataset.sure='1';tg.textContent=t('sure')}return;
+  case'remove':if(tg.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_token:token,p_id:id,p_action:'remove'});sync()})}else{tg.dataset.sure='1';tg.textContent=t('del')+'?'}return;
   case'again':startNew({icon:safeIcon(q.icon),title:q.title,note:q.note||'',hearts:num(q.hearts,1,5),urg:num(q.urg,0,3),place:validPlace(q.place)?q.place:null,to:q.to_id});return;
  }
  if(d.pick&&!e.target.closest('a,button')){if(tg.closest('#mapcard')){setCol(false);select(d.pick,false)}else select(d.pick,true)}});
 document.addEventListener('input',e=>{if(e.target.id==='oft')shopDraft.title=e.target.value;if(e.target.id==='ofc')shopDraft.cost=e.target.value;const f=e.target.dataset.f;if(f&&draft)draft[f]=e.target.value;if(e.target.id==='fs'&&draft)search(e.target.value)});
 document.addEventListener('change',async e=>{
- if(e.target.id==='shareloc'){const on=e.target.checked;act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{share_loc:on}});if(on){lastLocSent=null;startGeo(false)}await load();if(on)shareLoc();sync()});return}
+ if(e.target.id==='shareloc'){const on=e.target.checked;act(async()=>{await rpc('kq_player_update',{p_token:token,p_patch:{share_loc:on}});if(on){lastLocSent=null;startGeo(false)}await load();if(on)shareLoc();sync()});return}
  if(e.target.id!=='pfile')return;const f=e.target.files[0];if(!f)return;const dp=$('#drop');const sp=dp.querySelector('span');if(sp)sp.textContent=t('shrinking');
  try{proofImg=await compress(f);if(!proofImg)throw 0;dp.innerHTML=`<img alt="" src="${proofImg}"><input type="file" accept="image/*" id="pfile">`}catch(_){proofImg='';dp.innerHTML=`<span>${t('badImg')}</span><input type="file" accept="image/*" id="pfile">`}});
 $('#sheetbg').addEventListener('click',e=>{if(e.target.id==='sheetbg'&&!e.currentTarget.dataset.lock)closeSheet()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code)load()});
-window.addEventListener('online',()=>code&&load());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token)load()});
+window.addEventListener('online',()=>token&&load());
 window.addEventListener('resize',()=>{if(!mobile())$('#app').classList.remove('col')});
-setInterval(()=>{if(!document.hidden&&code)load()},20000);
+setInterval(()=>{if(!document.hidden&&token)load()},45000);
 setInterval(()=>{if(ready&&!sheetOpen()&&['mine','sent'].includes(tab)&&qs().some(q=>q.deadline))render()},30000);
 if(NATIVE){
- PN.addListener('registration',async tk=>{try{await rpc('kq_push_save',{p_code:code,p_player:me,p_sub:{endpoint:'apns:'+tk.value,type:'apns'}});if(LS.get('npush','')!=='granted'){LS.set('npush','granted');toast(t('pushOk'))}render()}catch(e){console.warn(e)}});
+ PN.addListener('registration',async tk=>{try{await rpc('kq_push_save',{p_token:token,p_sub:{endpoint:'apns:'+tk.value,type:'apns'}});if(LS.get('npush','')!=='granted'){LS.set('npush','granted');toast(t('pushOk'))}render()}catch(e){console.warn(e)}});
  PN.addListener('registrationError',e=>toast(t('pushFail')+(e.error||'')));
  PN.addListener('pushNotificationReceived',()=>load());
  PN.addListener('pushNotificationActionPerformed',a=>{const id=a?.notification?.data?.quest;load().then(()=>{if(id){setCol(false);select(id,true)}})});
- PN.checkPermissions().then(pm=>{if(pm.receive==='granted'){LS.set('npush','granted');const go=()=>{if(code&&me)PN.register();else setTimeout(go,3000)};go()}}).catch(()=>{});
+ PN.checkPermissions().then(pm=>{if(pm.receive==='granted'){LS.set('npush','granted');const go=()=>{if(token)PN.register();else setTimeout(go,3000)};go()}}).catch(()=>{});
 }else if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e));
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='kq-sync')load();if(e.data?.type==='kq-open'){const u=new URL(e.data.url);const id=u.searchParams.get('q');load().then(()=>{if(id){setCol(false);select(id,true)}})}})}
 
@@ -586,11 +603,12 @@ if(NATIVE){
 (function boot(){
  staticText();
  const m=location.hash.match(/join=([A-Za-z0-9-]+)/);
- if(m){const c=m[1].replace(/-/g,'').toUpperCase();history.replaceState(null,'',location.pathname+location.search);
-  if(c!==code){code=c;me=null;LS.set('code',c);LS.del('pid');firstLoad=!LS.get('init_'+c,false)}}
+ let pre='';if(m){pre=m[1].replace(/-/g,'').toUpperCase();history.replaceState(null,'',location.pathname+location.search)}
  render();
- if(!code){startSheet();return}
- connect();load();
+ const legacyCode=LS.get('code',null);
+ if(!token&&legacyCode&&me){rpc('kq_legacy_claim',{p_code:legacyCode,p_player:me}).then(r=>{if(r&&r.token){setSession(r.token,r.player_id);load()}else{LS.del('code');startSheet(pre)}}).catch(()=>startSheet(pre));return}
+ if(!token){if(pre)obMode='join';startSheet(pre);return}
+ load();
  if(LS.get('geo',null)===true)startGeo(false);
 })();
 }

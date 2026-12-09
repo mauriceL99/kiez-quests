@@ -8,13 +8,31 @@ const root = path.resolve('..');
 const www = path.resolve('www');
 const run = (c) => { console.log('› ' + c); execSync(c, { stdio: 'inherit' }); };
 
+// 0) Bibliotheken + Schriften aus node_modules nach ../vendor (lokal statt CDN)
+const nm = (p) => path.resolve('node_modules', p);
+const vendor = path.join(root, 'vendor');
+fs.mkdirSync(path.join(vendor, 'fonts'), { recursive: true });
+fs.copyFileSync(nm('maplibre-gl/dist/maplibre-gl.js'), path.join(vendor, 'maplibre-gl.js'));
+fs.copyFileSync(nm('maplibre-gl/dist/maplibre-gl.css'), path.join(vendor, 'maplibre-gl.css'));
+fs.copyFileSync(nm('maplibre-gl/LICENSE.txt'), path.join(vendor, 'maplibre-LICENSE.txt'));
+fs.copyFileSync(nm('@supabase/supabase-js/dist/umd/supabase.js'), path.join(vendor, 'supabase.js'));
+const fontFiles = [['anton', 'anton-latin-400-normal'], ['anton', 'anton-latin-ext-400-normal'],
+  ...[400, 500, 600, 700].flatMap((w) => [['barlow', `barlow-latin-${w}-normal`], ['barlow', `barlow-latin-ext-${w}-normal`]]),
+  ...[600, 700].flatMap((w) => [['barlow-condensed', `barlow-condensed-latin-${w}-normal`], ['barlow-condensed', `barlow-condensed-latin-ext-${w}-normal`]])];
+for (const [pkg, f] of fontFiles) fs.copyFileSync(nm(`@fontsource/${pkg}/files/${f}.woff2`), path.join(vendor, 'fonts', `${f}.woff2`));
+try { fs.copyFileSync(nm('@fontsource/anton/LICENSE'), path.join(vendor, 'fonts', 'OFL-LICENSE.txt')); } catch {}
+console.log('vendor/ aktualisiert');
+if (process.argv.includes('--vendor-only')) process.exit(0);
+
 // 1) Web-Dateien kopieren (ohne Service Worker, den braucht die native App nicht)
 fs.rmSync(www, { recursive: true, force: true });
 fs.mkdirSync(www, { recursive: true });
-for (const f of ['index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest']) fs.copyFileSync(path.join(root, f), path.join(www, f));
-fs.cpSync(path.join(root, 'icons'), path.join(www, 'icons'), { recursive: true });
+for (const f of ['index.html', 'style.css', 'app.js', 'config.js', 'loader.js', 'manifest.webmanifest']) fs.copyFileSync(path.join(root, f), path.join(www, f));
+for (const d of ['icons', 'vendor', 'legal']) fs.cpSync(path.join(root, d), path.join(www, d), { recursive: true });
 let html = fs.readFileSync(path.join(www, 'index.html'), 'utf8');
-html = html.replace('<script src="config.js', '<script src="capacitor.js"></script>\n<script src="config.js');
+html = html.replace('<script src="loader.js', '<script src="capacitor.js"></script>\n<script src="loader.js');
+// In der App gibt es keinen CDN-Fallback: nur lokale Skripte erlauben
+html = html.replace(" https://unpkg.com https://cdn.jsdelivr.net;", ";").replace(" https://unpkg.com;", ";");
 fs.writeFileSync(path.join(www, 'index.html'), html);
 
 // 2) iOS-Projekt anlegen (einmalig)

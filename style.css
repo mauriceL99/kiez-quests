@@ -1,3 +1,10 @@
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/anton-latin-400-normal.woff2) format('woff2'),url(vendor/fonts/anton-latin-ext-400-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/barlow-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
 :root{color-scheme:dark;--bg:#12132a;--panel:#1b1d36;--card:#25284a;--card2:#2d3157;--ink:#f3f4ff;--mute:#a7acd3;--line:#383c66;--pink:#ff5fa2;--rose:#f5a3c7;--mint:#4fe3c1;--gold:#ffcf4a;--red:#ff6b6b;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}

@@ -6,12 +6,18 @@
   "scripts": {
     "setup": "node setup.mjs",
     "sync": "node setup.mjs --sync",
-    "open": "npx cap open ios"
+    "open": "npx cap open ios",
+    "vendor": "node setup.mjs --vendor-only"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",
     "@capacitor/ios": "^7.0.0",
-    "@capacitor/push-notifications": "^7.0.0"
+    "@capacitor/push-notifications": "^7.0.0",
+    "maplibre-gl": "4.7.1",
+    "@supabase/supabase-js": "2.45.4",
+    "@fontsource/anton": "5.1.0",
+    "@fontsource/barlow": "5.1.0",
+    "@fontsource/barlow-condensed": "5.1.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0"
