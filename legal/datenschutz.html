@@ -12,11 +12,10 @@
   Offene Pruefpunkte: Drittlandtransfer-Grundlage von Supabase und GitHub
   (SCC / EU-US Data Privacy Framework) aktuell verifizieren; Auftrags-
   verarbeitungsvertrag (DPA) mit Supabase abschliessen.
-  ACHTUNG: Die Web-App (index.html/app.js) laedt derzeit zusaetzlich
-  Ressourcen von fonts.googleapis.com (Google Fonts), unpkg.com und
-  cdn.jsdelivr.net. Diese Abrufe uebertragen die IP-Adresse und sind in
-  dieser Erklaerung NICHT beschrieben. Entweder lokal einbinden oder
-  hier ergaenzen.
+  Google Fonts wurde entfernt. Bibliotheken liegen in vendor/ (lokal).
+  Solange vendor/ noch nicht im Repo ist, laedt die Web-App ersatzweise
+  von unpkg.com/cdn.jsdelivr.net – erst nach dem vendor-Commit gilt
+  diese Erklaerung vollstaendig. Die iOS-App laedt nie von CDNs.
 -->
 <style>
   :root { color-scheme: dark; }
