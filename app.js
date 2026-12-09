@@ -5,17 +5,103 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem('kq_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kq_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('kq_'+k)}catch(e){}}};
 const ic=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const km=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.lng)*t;const h=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-const fmtKm=d=>d<1?Math.round(d*1000/10)*10+' m':d.toFixed(1).replace('.',',')+' km';
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 
+/* ---------- Sprache ---------- */
+let lang=LS.get('lang',null)||((navigator.language||'de').toLowerCase().startsWith('de')?'de':'en');
+const L={
+de:{loading:'Lade …',pickTap:'Tippe auf einen Laden oder Ort',pickHome:'Tippe auf dein Zuhause',cancel:'Abbrechen',myLoc:'Mein Standort',mapStyle:'Kartenstil wechseln',styleGame:'Spielkarten-Look',styleNormal:'Normale Karte',
+ tabMine:'Für mich',tabSent:'Gesendet',tabNew:'+ Quest',tabMe:'Profil',yourQuests:'Deine Quests',sentByYou:'Von dir verschickt',
+ emptyMineT:'Alles ruhig',emptyMine:'Keine offenen Quests. Genieß es, solange es hält.',emptySentT:'Noch keine Missionen',emptySent:'Tipp auf „+ Quest“ oder direkt auf ein Symbol auf der Karte.',
+ st_open:'Neu',st_accepted:'Unterwegs',st_done:'Prüfen',st_confirmed:'Erfüllt',st_declined:'Abgelehnt',
+ newQuest:'Neue Quest',accept:'Annehmen',decline:'Ablehnen',route:'Route',reportDone:'Erledigt melden',withdraw:'Zurückziehen',del:'Löschen',sure:'Wirklich?',redo:'Nachbessern',again:'Nochmal',sendAgain:'Nochmal senden',
+ confirm:h=>'Bestätigen +'+h,waitConfirm:n=>`Beweis ist raus. Warte auf Bestätigung von ${n}.`,redoAsked:'Nachbessern verlangt',
+ toSelf:'an dich selbst',from:n=>'von '+n,to:n=>'an '+n,appreciate:n=>n+' wird das zu schätzen wissen',rewardFor:n=>'Belohnung für '+n,testSelf:'Test-Quest an dich selbst',
+ away:d=>d+' entfernt',fromBase:d=>d+' von deiner Basis',proofLoading:'Beweisfoto lädt …',noPhoto:'Kein Foto gefunden.',
+ now:'gerade eben',minAgo:m=>'vor '+m+' Min',hAgo:h=>'vor '+h+' Std',dlOver:'Frist abgelaufen',dlMin:m=>'noch '+m+' Min',dlH:h=>'noch '+h+' Std',dlUntil:d=>'bis '+d,
+ newSub:'Vorlage wählen, Laden suchen oder direkt auf ein Symbol auf der Karte tippen.',title:'Titel',message:'Nachricht',msgPh:'Was genau? Wie dringend?',place:'Ort',remove:'Entfernen',
+ searchPh:'Laden oder Adresse, z. B. Rossmann',pickOnMap:'Auf der Karte wählen',reward:'Belohnung',urgency:'Dringlichkeit',deadline:'Frist',
+ dlNone:'Keine',dl1h:'1 Stunde',dl3h:'3 Stunden',dlEve:'Heute 22 Uhr',dlTom:'Morgen Abend',recipient:'Empfänger',meTest:'Mich selbst (Test)',inviteFirst:'Lade zuerst deinen Partner ein (Profil → Einladen).',sendQuest:'Quest verschicken',
+ nothingFound:'Nichts gefunden. Versuch es mit Straße oder Viertel.',searchDown:'Suche gerade nicht erreichbar.',nearby:'in der Nähe',
+ needTitle:'Gib der Quest einen Titel.',sentSelf:'Test-Quest an dich selbst verschickt.',sentTo:n=>'Quest an '+n+' verschickt.',
+ crew:'Crew',you:'Du',done1:'Quest erfüllt',doneN:'Quests erfüllt',toNext:(n,l)=>` · noch ${n} bis „${l}“`,poke:'Anstupsen',poked:n=>n+' wurde angestupst (falls Mitteilungen an sind).',
+ invite:'Einladen',inviteTxt:'Schick diesen Link. Wer ihn öffnet, wählt seinen Namen und ist dabei.',inviteMore:'Neues Gerät oder neues Crew-Mitglied? ',shareInv:'Einladung teilen',copyCode:'Code kopieren',
+ notif:'Mitteilungen',pushOn:'Mitteilungen sind an. Du bekommst Bescheid bei neuen Quests, Beweisen und Bestätigungen.',pushRenew:'Auf diesem Gerät erneuern',
+ pushIOS:'Auf dem iPhone gehen Mitteilungen nur, wenn die App auf dem Home-Bildschirm liegt: in Safari auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach von dort öffnen und hier „Mitteilungen aktivieren“ tippen.',
+ pushDenied:'Mitteilungen sind blockiert. Schalte sie in den iPhone-Einstellungen → Mitteilungen → Kiez Quests wieder ein.',pushNo:'Dieser Browser kann keine Mitteilungen empfangen.',
+ pushAsk:'Lass dich benachrichtigen, wenn eine Quest reinkommt oder ein Beweis eingereicht wird.',pushEnable:'Mitteilungen aktivieren',pushNotAllowed:'Mitteilungen wurden nicht erlaubt.',pushOk:'Mitteilungen sind an.',pushFail:'Mitteilungen gingen nicht: ',
+ location:'Standort',shareLoc:'Live-Standort für die Crew sichtbar',shareLocNote:'Nur solange die App offen ist. Ausschalten löscht deinen letzten Standort sofort.',
+ baseSet:'Deine Basis ist gesetzt. Ohne GPS wird die Entfernung ab dort berechnet.',baseUnset:'Setz dein Zuhause als Basis. Ohne GPS wird die Entfernung ab dort berechnet.',basePick:'Basis auf Karte wählen',baseHere:'Hier ist meine Basis',baseDone:'Basis gesetzt.',
+ playerName:'Dein Spielername',save:'Speichern',saved:'Gespeichert.',nameMissing:'Name fehlt.',language:'Sprache',archive:'Archiv',archiveEmpty:'Erfüllte und abgelehnte Quests landen hier.',
+ archDone:h=>'Erfüllt +'+h+' Herzen',archDeclined:'Abgelehnt',forYou:'für dich',forN:n=>'für '+n,logout:'Auf diesem Gerät abmelden',credits:'Karte © OpenStreetMap-Mitwirkende, OpenFreeMap. Suche: Photon by Komoot.',
+ proofT:'Mission erledigt?',proofSub:(t,n)=>`${t}. Schick ${n} einen Beweis.`,yourself:'dir',photo:'Foto aufnehmen oder wählen',comment:'Kommentar (optional)',commentPh:'Ist erledigt.',sendProof:'Beweis abschicken',shrinking:'Bild wird verkleinert …',badImg:'Das Bild ging nicht. Versuch ein anderes.',
+ proofSent:'Beweis verschickt.',selfDone:'Erledigt. Jetzt unter „Für mich“ bestätigen.',passed:'Mission erfüllt',confirmedT:'Mission bestätigt',heartsFor:(h,n)=>`+${h} für ${n}`,heartsPlus:(h,t)=>`+${h} Herzen · ${t}`,withdrawn:'Quest zurückgezogen.',
+ bNew:n=>'Neue Quest von '+n,bOnWay:n=>n+' ist unterwegs',bAccepted:'Quest angenommen',bProof:'Beweis eingereicht',bTap:'Tippen zum Prüfen',bDeclined:n=>n+' hat abgelehnt',bRedo:'Nachbessern',bWants:n=>n+' will noch was',bArrived:'Ziel erreicht',bArrivedTxt:'Erledigen und Beweisfoto schicken',
+ hero:'Schickt euch gegenseitig Missionen durch eure Stadt. Erledigen, Beweisfoto schicken, Herzen kassieren.',haveCode:'Du hast einen Einladungscode?',joinCrew:'Crew beitreten',or:'oder',newCrewName:'Neue Crew gründen: dein Spielername',yourColor:'Deine Farbe',createCrew:'Neue Crew gründen',
+ whoT:'Wer bist du?',whoSub:'Schon dabei? Dann tipp auf deinen Namen.',iam:n=>'Ich bin '+n,orNew:'oder neu dazukommen:',letsGo:"Los geht's",otherCode:'Anderen Code eingeben',namePh:'z. B. Luise',namePh2:'z. B. Maurice',
+ crewReady:'Crew steht',crewReadySub:'Schick deinem Partner die Einladung. Wer den Link öffnet, ist in eurer Crew.',copy:'Kopieren',copied:'Kopiert.',copyFail:'Kopieren ging nicht.',codeCopied:'Code kopiert.',invCopied:'Einladung kopiert.',
+ homeTip:'Tipp für euch beide: In Safari auf Teilen → „Zum Home-Bildschirm“. Dann läuft Kiez Quests wie eine App, mit Mitteilungen. Beim ersten Öffnen dort einfach „Ich bin …“ antippen.',toMap:'Weiter zur Karte',
+ inviteMsg:(l)=>`Ich hab Quests für dich. Tritt meiner Crew bei Kiez Quests bei: ${l}`,whoName:'Wie heißt du?',codeLen:'Der Code hat 12 Zeichen.',welcomeBack:n=>'Willkommen zurück, '+n+'!',welcome:n=>'Willkommen in der Crew, '+n+'!',
+ eCrew:'Diesen Code gibt es nicht. Prüf die Schreibweise.',ePlayer:'Dein Spieler wurde nicht gefunden. Melde dich neu an.',eAction:'Das geht gerade nicht mehr, der Stand hat sich geändert.',eFull:'Die Crew ist voll.',eImg:'Das Foto ist zu groß. Versuch ein anderes.',eOffline:'Keine Verbindung. Versuch es gleich nochmal.',eGeneric:'Hat nicht geklappt. Versuch es nochmal.',
+ crewGone:'Crew nicht gefunden. Gib den Code neu ein.',connT:'Verbindung hakt',conn:'Die Daten kommen gerade nicht durch. Es wird weiter versucht.',
+ geoNo:'Standort wird hier nicht unterstützt.',geoBlocked:'Standort ist blockiert. Erlaube ihn in den iPhone-Einstellungen.',
+ quickQuest:'Schnell-Quest hier',ownQuest:'Eigene Quest hier',marked:'Markierter Ort',place_:'Ort',
+ levels:['Neuling','Späti-Stammgast','Kiez-Profi','Kiez-Legende','Held:in der Stadt','Endgegner der Herzen'],
+ tpl:{coffee:['Bring mir Kaffee','Iced Americano bitte. Ich bin so müde.'],food:['Essen holen','Einmal mit alles, bitte.'],bottle:['Späti-Run','Was zu trinken und was Süßes.'],shirt:['Reinigung abholen','Bitteeeee'],box:['Paket abholen','Liegt hier für mich bereit.'],home:['Möbel aufbauen','Die Wohnung richtet sich nicht von allein ein.'],flower:['Blumen besorgen','Überrasch mich.'],gift:['Ich will ein Geschenk','Jetzt SOFORT.'],bag:['Einkauf erledigen','Liste schicke ich dir gleich.'],recycle:['Pfand wegbringen','Die Tüten stehen im Flur.'],star:['Eigene Quest',''],bread:['Brötchen holen','Frühstück wäre ein Traum.'],letter:['Brief einwerfen','Liegt auf dem Tisch.'],drug:['Drogerie-Run','Ich schick dir die Liste.']},
+ kinds:{cafe:'Café',restaurant:'Restaurant',fast_food:'Imbiss',bar:'Bar',pub:'Kneipe',beer:'Kneipe',supermarket:'Supermarkt',convenience:'Späti / Kiosk',bakery:'Bäckerei',pharmacy:'Apotheke',chemist:'Drogerie',clothes:'Kleidung',clothing_store:'Kleidung',dry_cleaning:'Reinigung',laundry:'Wäscherei',florist:'Blumenladen',kiosk:'Kiosk',post:'Post',post_office:'Post',post_box:'Briefkasten',parcel_locker:'Packstation',shop:'Laden',grocery:'Lebensmittel',beverages:'Getränke',alcohol_shop:'Getränke',hairdresser:'Friseur',ice_cream:'Eisdiele',park:'Park',furniture:'Möbel',hardware:'Baumarkt',doityourself:'Baumarkt',books:'Bücher',electronics:'Elektronik',station:'Bahnhof',railway:'Bahnhof',bus:'Bushaltestelle',platform:'Bahnsteig',parking:'Parkplatz',bicycle_parking:'Fahrradparkplatz',fuel:'Tankstelle',atm:'Geldautomat',bank:'Bank',cinema:'Kino',theatre:'Theater',nightclub:'Club',biergarten:'Biergarten',department_store:'Kaufhaus',mall:'Einkaufszentrum',butcher:'Fleischerei',greengrocer:'Obst & Gemüse',deli:'Feinkost',shoes:'Schuhe',cosmetics:'Kosmetik',mobile_phone:'Handyladen',optician:'Optiker',gift:'Geschenke',toys:'Spielzeug',pet:'Tierbedarf',bicycle:'Fahrradladen',school:'Schule',kindergarten:'Kita',college:'Hochschule',hospital:'Krankenhaus',doctors:'Arztpraxis',dentist:'Zahnarzt',playground:'Spielplatz',place_of_worship:'Gotteshaus',town_hall:'Rathaus',library:'Bibliothek',museum:'Museum',attraction:'Sehenswürdigkeit',hotel:'Hotel',police:'Polizei',fire_station:'Feuerwehr',toilets:'Toilette',drinking_water:'Trinkbrunnen',primary:'Straße',secondary:'Straße',tertiary:'Straße',residential:'Straße',house:'Adresse'}},
+en:{loading:'Loading …',pickTap:'Tap a shop or place',pickHome:'Tap your home',cancel:'Cancel',myLoc:'My location',mapStyle:'Change map style',styleGame:'Game map look',styleNormal:'Normal map',
+ tabMine:'For me',tabSent:'Sent',tabNew:'+ Quest',tabMe:'Profile',yourQuests:'Your quests',sentByYou:'Sent by you',
+ emptyMineT:'All quiet',emptyMine:'No open quests. Enjoy it while it lasts.',emptySentT:'No missions yet',emptySent:'Tap “+ Quest” or tap a symbol on the map.',
+ st_open:'New',st_accepted:'On it',st_done:'Check',st_confirmed:'Passed',st_declined:'Declined',
+ newQuest:'New quest',accept:'Accept',decline:'Decline',route:'Route',reportDone:'Report done',withdraw:'Withdraw',del:'Delete',sure:'Sure?',redo:'Redo',again:'Again',sendAgain:'Send again',
+ confirm:h=>'Confirm +'+h,waitConfirm:n=>`Proof sent. Waiting for ${n} to confirm.`,redoAsked:'Redo requested',
+ toSelf:'to yourself',from:n=>'from '+n,to:n=>'to '+n,appreciate:n=>n+' will appreciate this',rewardFor:n=>'Reward for '+n,testSelf:'Test quest to yourself',
+ away:d=>d+' away',fromBase:d=>d+' from your base',proofLoading:'Loading proof photo …',noPhoto:'No photo found.',
+ now:'just now',minAgo:m=>m+' min ago',hAgo:h=>h+' h ago',dlOver:'Deadline passed',dlMin:m=>m+' min left',dlH:h=>h+' h left',dlUntil:d=>'until '+d,
+ newSub:'Pick a template, search a shop or tap a symbol on the map.',title:'Title',message:'Message',msgPh:'What exactly? How urgent?',place:'Place',remove:'Remove',
+ searchPh:'Shop or address, e.g. Starbucks',pickOnMap:'Pick on map',reward:'Reward',urgency:'Urgency',deadline:'Deadline',
+ dlNone:'None',dl1h:'1 hour',dl3h:'3 hours',dlEve:'Tonight 10 pm',dlTom:'Tomorrow night',recipient:'Recipient',meTest:'Myself (test)',inviteFirst:'Invite your partner first (Profile → Invite).',sendQuest:'Send quest',
+ nothingFound:'Nothing found. Try a street or neighbourhood.',searchDown:'Search is unavailable right now.',nearby:'nearby',
+ needTitle:'Give the quest a title.',sentSelf:'Test quest sent to yourself.',sentTo:n=>'Quest sent to '+n+'.',
+ crew:'Crew',you:'You',done1:'quest passed',doneN:'quests passed',toNext:(n,l)=>` · ${n} to “${l}”`,poke:'Poke',poked:n=>n+' was poked (if notifications are on).',
+ invite:'Invite',inviteTxt:'Send this link. Whoever opens it picks a name and joins.',inviteMore:'New device or new crew member? ',shareInv:'Share invite',copyCode:'Copy code',
+ notif:'Notifications',pushOn:'Notifications are on. You’ll hear about new quests, proofs and confirmations.',pushRenew:'Renew on this device',
+ pushIOS:'On iPhone, notifications only work when the app is on your Home Screen: in Safari tap Share, then “Add to Home Screen”. Open it from there and tap “Enable notifications” here.',
+ pushDenied:'Notifications are blocked. Turn them back on in iPhone Settings → Notifications → Kiez Quests.',pushNo:'This browser can’t receive notifications.',
+ pushAsk:'Get notified when a quest comes in or a proof is submitted.',pushEnable:'Enable notifications',pushNotAllowed:'Notifications weren’t allowed.',pushOk:'Notifications are on.',pushFail:'Notifications failed: ',
+ location:'Location',shareLoc:'Show my live location to the crew',shareLocNote:'Only while the app is open. Turning it off deletes your last location right away.',
+ baseSet:'Your base is set. Without GPS, distances are measured from there.',baseUnset:'Set your home as base. Without GPS, distances are measured from there.',basePick:'Pick base on map',baseHere:'My base is here',baseDone:'Base set.',
+ playerName:'Your player name',save:'Save',saved:'Saved.',nameMissing:'Name missing.',language:'Language',archive:'Archive',archiveEmpty:'Passed and declined quests end up here.',
+ archDone:h=>'Passed +'+h+' hearts',archDeclined:'Declined',forYou:'for you',forN:n=>'for '+n,logout:'Sign out on this device',credits:'Map © OpenStreetMap contributors, OpenFreeMap. Search: Photon by Komoot.',
+ proofT:'Mission done?',proofSub:(t,n)=>`${t}. Send ${n} some proof.`,yourself:'yourself',photo:'Take or choose a photo',comment:'Comment (optional)',commentPh:'All done.',sendProof:'Send proof',shrinking:'Shrinking image …',badImg:'That image didn’t work. Try another one.',
+ proofSent:'Proof sent.',selfDone:'Done. Now confirm it under “For me”.',passed:'Mission passed',confirmedT:'Mission confirmed',heartsFor:(h,n)=>`+${h} for ${n}`,heartsPlus:(h,t)=>`+${h} hearts · ${t}`,withdrawn:'Quest withdrawn.',
+ bNew:n=>'New quest from '+n,bOnWay:n=>n+' is on it',bAccepted:'Quest accepted',bProof:'Proof submitted',bTap:'Tap to check',bDeclined:n=>n+' declined',bRedo:'Needs a redo',bWants:n=>n+' wants more',bArrived:'You’ve arrived',bArrivedTxt:'Finish it and send a proof photo',
+ hero:'Send each other missions around your city. Get them done, send a proof photo, collect hearts.',haveCode:'Got an invite code?',joinCrew:'Join crew',or:'or',newCrewName:'Start a new crew: your player name',yourColor:'Your colour',createCrew:'Start new crew',
+ whoT:'Who are you?',whoSub:'Already in? Tap your name.',iam:n=>'I’m '+n,orNew:'or join as someone new:',letsGo:'Let’s go',otherCode:'Enter another code',namePh:'e.g. Luise',namePh2:'e.g. Maurice',
+ crewReady:'Crew is set',crewReadySub:'Send your partner the invite. Whoever opens the link joins your crew.',copy:'Copy',copied:'Copied.',copyFail:'Couldn’t copy.',codeCopied:'Code copied.',invCopied:'Invite copied.',
+ homeTip:'Tip for both of you: in Safari tap Share → “Add to Home Screen”. Kiez Quests then runs like an app, with notifications. On first launch there, just tap “I’m …”.',toMap:'Go to map',
+ inviteMsg:(l)=>`I’ve got quests for you. Join my crew on Kiez Quests: ${l}`,whoName:'What’s your name?',codeLen:'The code has 12 characters.',welcomeBack:n=>'Welcome back, '+n+'!',welcome:n=>'Welcome to the crew, '+n+'!',
+ eCrew:'That code doesn’t exist. Check the spelling.',ePlayer:'Your player wasn’t found. Please sign in again.',eAction:'That’s no longer possible, things have changed.',eFull:'The crew is full.',eImg:'That photo is too large. Try another one.',eOffline:'No connection. Try again in a moment.',eGeneric:'That didn’t work. Please try again.',
+ crewGone:'Crew not found. Enter the code again.',connT:'Connection trouble',conn:'Data isn’t coming through right now. Still trying.',
+ geoNo:'Location isn’t supported here.',geoBlocked:'Location is blocked. Allow it in your iPhone settings.',
+ quickQuest:'Quick quest here',ownQuest:'Custom quest here',marked:'Marked place',place_:'Place',
+ levels:['Rookie','Corner-shop regular','Street pro','Local legend','City hero','Final boss of hearts'],
+ tpl:{coffee:['Bring me coffee','Iced americano please. I’m so sleepy.'],food:['Food run','Surprise me.'],bottle:['Corner-shop run','Something to drink and something sweet.'],shirt:['Pick up dry cleaning','Pleaseeeee'],box:['Pick up a parcel','It’s waiting for me here.'],home:['Build furniture','This apartment isn’t going to furnish itself.'],flower:['Get flowers','Surprise me.'],gift:['I want a gift','Right NOW.'],bag:['Do the groceries','I’ll send you the list.'],recycle:['Return the bottles','The bags are in the hallway.'],star:['Custom quest',''],bread:['Get fresh rolls','Breakfast would be a dream.'],letter:['Post a letter','It’s on the table.'],drug:['Drugstore run','I’ll send you the list.']},
+ kinds:{cafe:'Café',restaurant:'Restaurant',fast_food:'Fast food',bar:'Bar',pub:'Pub',beer:'Pub',supermarket:'Supermarket',convenience:'Corner shop',bakery:'Bakery',pharmacy:'Pharmacy',chemist:'Drugstore',clothes:'Clothes',clothing_store:'Clothes',dry_cleaning:'Dry cleaning',laundry:'Laundry',florist:'Florist',kiosk:'Kiosk',post:'Post office',post_office:'Post office',post_box:'Post box',parcel_locker:'Parcel locker',shop:'Shop',grocery:'Grocery',beverages:'Drinks',alcohol_shop:'Drinks',hairdresser:'Hairdresser',ice_cream:'Ice cream',park:'Park',furniture:'Furniture',hardware:'Hardware',doityourself:'DIY store',books:'Books',electronics:'Electronics',station:'Station',railway:'Station',bus:'Bus stop',platform:'Platform',parking:'Parking',bicycle_parking:'Bike parking',fuel:'Petrol station',atm:'ATM',bank:'Bank',cinema:'Cinema',theatre:'Theatre',nightclub:'Club',biergarten:'Beer garden',department_store:'Department store',mall:'Mall',butcher:'Butcher',greengrocer:'Greengrocer',deli:'Deli',shoes:'Shoes',cosmetics:'Cosmetics',mobile_phone:'Phone shop',optician:'Optician',gift:'Gifts',toys:'Toys',pet:'Pet shop',bicycle:'Bike shop',school:'School',kindergarten:'Kindergarten',college:'College',hospital:'Hospital',doctors:'Doctor',dentist:'Dentist',playground:'Playground',place_of_worship:'Place of worship',town_hall:'Town hall',library:'Library',museum:'Museum',attraction:'Attraction',hotel:'Hotel',police:'Police',fire_station:'Fire station',toilets:'Toilets',drinking_water:'Drinking water',primary:'Street',secondary:'Street',tertiary:'Street',residential:'Street',house:'Address'}}};
+const t=(k,...a)=>{const v=L[lang][k]??L.de[k]??k;return typeof v==='function'?v(...a):v};
+const loc=()=>lang==='de'?'de-DE':'en-GB';
+const fmtKm=d=>d<1?Math.round(d*100)*10+' m':d.toLocaleString(loc(),{maximumFractionDigits:1})+' km';
+const kindDe=k=>L[lang].kinds[k]||(k?String(k).replace(/_/g,' '):t('place_'));
+
 /* ---------- Konstanten ---------- */
 const ICONS=['coffee','food','bottle','shirt','box','home','flower','gift','bag','recycle','star'];
-const TPL=[['coffee','Bring mir Kaffee','Iced Americano bitte. Ich bin so müde.',2],['food','Döner-Mission','Einmal mit alles und scharf.',2],['bottle','Späti-Run','Club-Mate und was Süßes.',1],['shirt','Reinigung abholen','Bitteeeee',2],['box','Paket abholen','Liegt in der Packstation.',2],['home','Möbel aufbauen','Die Wohnung richtet sich nicht von allein ein.',4],['flower','Blumen besorgen','Überrasch mich.',3],['gift','Ich will ein Geschenk','Jetzt SOFORT.',3],['bag','Einkauf erledigen','Liste schicke ich dir gleich.',2],['recycle','Pfand wegbringen','Die Tüten stehen im Flur.',1],['star','Eigene Quest','',2]];
+const TPL=[['coffee','coffee',2],['food','food',2],['bottle','bottle',1],['shirt','shirt',2],['box','box',2],['home','home',4],['flower','flower',3],['gift','gift',3],['bag','bag',2],['recycle','recycle',1],['star','star',2]];
+const QUICK={bread:['food',2],letter:['box',1],drug:['bag',2]};
+const tplTitle=k=>L[lang].tpl[k][0],tplNote=k=>L[lang].tpl[k][1];
 const COLORS=['#f5a3c7','#4fe3c1','#ffcf4a','#7fb8ff'];
-const LEVELS=[[0,'Kiez-Neuling'],[8,'Späti-Stammgast'],[20,'Ringbahn-Profi'],[40,'Kiez-Legende'],[75,'Held:in von Berlin'],[120,'Endgegner der Herzen']];
-const STAT={open:'Neu',accepted:'Unterwegs',done:'Prüfen',confirmed:'Erfüllt',declined:'Abgelehnt'};
-const BERLIN={lat:52.507,lng:13.405};
+const LEVELS=[0,8,20,40,75,120];
+const DEFAULT_VIEW={lat:52.507,lng:13.405,z:13};
 
 /* ---------- Zustand ---------- */
 const sb=supabase.createClient(KQ.url,KQ.key,{auth:{persistSession:false,autoRefreshToken:false}});
@@ -26,13 +112,13 @@ let firstLoad=!LS.get('init_'+code,false);
 let notified=new Set(LS.get('notified',[]));const shown=new Set();const arrived=new Set();
 
 const meP=()=>S.players[me]||null;
-const nick=id=>S.players[id]?.nick||'Jemand';
+const nick=id=>S.players[id]?.nick||'?';
 const color=id=>{const c=S.players[id]?.color;return COLORS.includes(c)?c:COLORS[0]};
 const letter=id=>(nick(id).trim()[0]||'?').toUpperCase();
 const others=()=>Object.values(S.players).filter(p=>p.id!==me);
 const qs=()=>Object.values(S.quests);
 const earned=id=>qs().filter(q=>q.to_id===id&&q.status==='confirmed').reduce((a,q)=>a+(+q.hearts||0),0);
-const level=h=>{let i=0;LEVELS.forEach((l,j)=>{if(h>=l[0])i=j});return{i,name:LEVELS[i][1],next:LEVELS[i+1]?.[0]??null,cur:LEVELS[i][0]}};
+const level=h=>{let i=0;LEVELS.forEach((l,j)=>{if(h>=l)i=j});return{i,name:t('levels')[i],next:LEVELS[i+1]??null,cur:LEVELS[i]}};
 const safeIcon=k=>ICONS.includes(k)?k:'star';
 const num=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
 const ts=v=>v?Date.parse(v):0;
@@ -42,40 +128,47 @@ const fmtCode=c=>String(c||'').replace(/(.{4})(?=.)/g,'$1-');
 /* ---------- Backend ---------- */
 async function rpc(fn,args){const{data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
 function errMsg(e){const m=(e&&(e.message||e.details))||'';
- if(m.includes('crew_not_found'))return'Diesen Code gibt es nicht. Prüf die Schreibweise.';
- if(m.includes('player_not_found'))return'Dein Spieler wurde nicht gefunden. Melde dich neu an.';
- if(m.includes('action_not_allowed'))return'Das geht gerade nicht mehr, der Stand hat sich geändert.';
- if(m.includes('crew_full'))return'Die Crew ist voll.';
- if(m.includes('image_invalid'))return'Das Foto ist zu groß. Versuch ein anderes.';
- if(!navigator.onLine)return'Keine Verbindung. Versuch es gleich nochmal.';
- return'Hat nicht geklappt. Versuch es nochmal.'}
+ if(m.includes('crew_not_found'))return t('eCrew');if(m.includes('player_not_found'))return t('ePlayer');if(m.includes('action_not_allowed'))return t('eAction');
+ if(m.includes('crew_full'))return t('eFull');if(m.includes('image_invalid'))return t('eImg');if(!navigator.onLine)return t('eOffline');return t('eGeneric')}
 async function act(fn){if(busy)return;busy=true;try{await fn()}catch(e){console.warn(e);toast(errMsg(e));if(String(e?.message).includes('action_not_allowed'))load()}finally{busy=false;render()}}
 async function load(){if(!code)return;const seq=++loadSeq;
  try{const d=await rpc('kq_state',{p_code:code});if(seq!==loadSeq)return;
   const P={};(d.players||[]).forEach(p=>P[p.id]=p);S.players=P;
   const Q={};(d.quests||[]).forEach(q=>Q[q.id]=q);S.quests=Q;
   ready=true;afterData()}
- catch(e){console.warn(e);const m=String(e?.message||'');if(m.includes('crew_not_found')){logout();toast('Crew nicht gefunden. Gib den Code neu ein.')}else if(!ready){$('#view').innerHTML='<div class="empty"><b>Verbindung hakt</b>Die Daten kommen gerade nicht durch. Es wird weiter versucht.</div>'}}}
+ catch(e){console.warn(e);const m=String(e?.message||'');if(m.includes('crew_not_found')){logout();toast(t('crewGone'))}else if(!ready){$('#view').innerHTML=`<div class="empty"><b>${t('connT')}</b>${t('conn')}</div>`}}}
 function sync(){load();try{channel&&channel.send({type:'broadcast',event:'sync',payload:{}})}catch(e){}}
 async function connect(){if(channel)try{sb.removeChannel(channel)}catch(e){}
  const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kq:'+code)))).slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
  channel=sb.channel('kq-'+h,{config:{broadcast:{self:false}}});channel.on('broadcast',{event:'sync'},()=>load()).subscribe()}
 
 /* ---------- UI-Helfer ---------- */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3400)}
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3400)}
 function openSheet(h,lock){$('#sheet').innerHTML=h;$('#sheetbg').classList.add('on');$('#sheetbg').dataset.lock=lock?'1':''}
 function closeSheet(){$('#sheetbg').classList.remove('on')}
 const sheetOpen=()=>$('#sheetbg').classList.contains('on');
-function rel(t){const d=(Date.now()-t)/6e4;if(d<1)return'gerade eben';if(d<60)return'vor '+Math.round(d)+' Min';if(d<1440)return'vor '+Math.round(d/60)+' Std';return new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}
-function dl(t){const m=(t-Date.now())/6e4;if(m<0)return['Frist abgelaufen',1];if(m<60)return['noch '+Math.max(1,Math.round(m))+' Min',m<20];if(m<1440)return['noch '+Math.round(m/60)+' Std',0];return['bis '+new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'}),0]}
+function rel(x){const d=(Date.now()-x)/6e4;if(d<1)return t('now');if(d<60)return t('minAgo',Math.round(d));if(d<1440)return t('hAgo',Math.round(d/60));return new Date(x).toLocaleDateString(loc(),{day:'numeric',month:'short'})}
+function dl(x){const m=(x-Date.now())/6e4;if(m<0)return[t('dlOver'),1];if(m<60)return[t('dlMin',Math.max(1,Math.round(m))),m<20];if(m<1440)return[t('dlH',Math.round(m/60)),0];return[t('dlUntil',new Date(x).toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})),0]}
 function route(p){if(!validPlace(p))return'';const n=p.name?'&q='+encodeURIComponent(p.name):'';return`https://maps.apple.com/?daddr=${+p.lat},${+p.lng}${n}&dirflg=w`}
-function distTxt(q){const p=q.place;if(!validPlace(p))return'';if(pos)return fmtKm(km(pos,p))+' entfernt';const b=meP()?.base;if(validPlace(b))return fmtKm(km(b,p))+' von deiner Basis';return''}
+function distTxt(q){const p=q.place;if(!validPlace(p))return'';if(pos)return t('away',fmtKm(km(pos,p)));const b=meP()?.base;if(validPlace(b))return t('fromBase',fmtKm(km(b,p)));return''}
+
+/* ---------- Einklappbare Liste (Handy) ---------- */
+const mobile=()=>innerWidth<900;
+function setCol(c){if(!mobile())c=false;const a=$('#app');if(a.classList.contains('col')===c)return;a.classList.toggle('col',c);setTimeout(()=>map.resize(),320)}
+$('#grab').onclick=()=>setCol(!$('#app').classList.contains('col'));
+{let y0=null;const zone=$('#panelhead');zone.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+ zone.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;if(dy>40)setCol(true);else if(dy<-40)setCol(false)},{passive:true})}
 
 /* ---------- Karte ---------- */
 let gta=LS.get('gta',true);let poiLayers=[];
-const map=new maplibregl.Map({container:'map',style:KQ.style,center:[BERLIN.lng,BERLIN.lat],zoom:13,attributionControl:{compact:true},pitchWithRotate:false,dragRotate:false});
+const v0=LS.get('view',DEFAULT_VIEW);
+const map=new maplibregl.Map({container:'map',style:KQ.style,center:[v0.lng,v0.lat],zoom:v0.z,attributionControl:{compact:true},pitchWithRotate:false,dragRotate:false});
 map.touchZoomRotate.disableRotation();
-function restyle(){const st=map.getStyle();if(!st)return;poiLayers=st.layers.filter(l=>l['source-layer']==='poi'&&l.type==='symbol').map(l=>l.id);
+map.on('moveend',()=>{const c=map.getCenter();LS.set('view',{lat:+c.lat.toFixed(5),lng:+c.lng.toFixed(5),z:+map.getZoom().toFixed(2)})});
+map.on('dragstart',e=>{if(e.originalEvent)setCol(true)});
+map.on('zoomstart',e=>{if(e.originalEvent)setCol(true)});
+function findPoiLayers(){const st=map.getStyle();if(st)poiLayers=st.layers.filter(l=>l['source-layer']==='poi'&&l.type==='symbol').map(l=>l.id)}
+function restyle(){const st=map.getStyle();if(!st)return;findPoiLayers();
  if(!gta)return;
  const set=(id,p,v)=>{try{map.setPaintProperty(id,p,v)}catch(e){}};
  for(const l of st.layers){const id=l.id,sl=l['source-layer']||'';
@@ -90,31 +183,44 @@ function restyle(){const st=map.getStyle();if(!st)return;poiLayers=st.layers.fil
   else if(l.type==='line'){
    if(sl==='waterway'||/water|river|canal|stream/.test(id))set(id,'line-color','#8fd0ee');
    else if(sl==='transportation'||/road|highway|street|bridge|tunnel|path|motorway|trunk|primary|secondary|tertiary|minor|service|link/.test(id)){
-    if(/rail|transit/.test(id))set(id,'line-color','#5a63a8');
-    else set(id,'line-color',/casing|outline/.test(id)?'#a7b2e6':'#f4f6ff')}
+    if(/rail|transit/.test(id))set(id,'line-color','#5a63a8');else set(id,'line-color',/casing|outline/.test(id)?'#a7b2e6':'#f4f6ff')}
    else if(sl==='boundary')set(id,'line-color','#6b74b8')}
   else if(l.type==='symbol'&&(sl==='place'||sl==='transportation_name'||sl==='water_name')){set(id,'text-color','#232857');set(id,'text-halo-color','#d6dcf6')}
- }}
+ }
+ if(lang==='en')for(const l of st.layers){if(l.type==='symbol'&&l.layout&&l.layout['text-field']){try{map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:en'],['get','name_en'],['get','name']])}catch(e){}}}}
 map.on('style.load',()=>{restyle();renderMarkers()});
-map.on('styledata',()=>{if(!poiLayers.length){const st=map.getStyle();if(st)poiLayers=st.layers.filter(l=>l['source-layer']==='poi'&&l.type==='symbol').map(l=>l.id)}});
-$('#styleBtn').onclick=()=>{gta=!gta;LS.set('gta',gta);map.setStyle(KQ.style);toast(gta?'Spielkarten-Look':'Normale Karte')};
-map.on('mouseenter',()=>{});
+map.on('styledata',()=>{if(!poiLayers.length)findPoiLayers()});
+$('#styleBtn').onclick=()=>{gta=!gta;LS.set('gta',gta);map.setStyle(KQ.style);toast(gta?t('styleGame'):t('styleNormal'))};
 map.on('mousemove',e=>{if(!poiLayers.length)return;const f=map.queryRenderedFeatures(e.point,{layers:poiLayers});map.getCanvas().style.cursor=pick?'crosshair':f.length?'pointer':''});
-map.on('click',async e=>{
- const f=poiLayers.length?map.queryRenderedFeatures([[e.point.x-12,e.point.y-12],[e.point.x+12,e.point.y+12]],{layers:poiLayers}).find(x=>x.properties&&x.properties.name):null;
- if(pick){const cb=pick.cb;stopPick();let place;
-  if(f){const [lng,lat]=f.geometry.coordinates;place={name:f.properties.name,addr:'',lat:+lat.toFixed(6),lng:+lng.toFixed(6),kind:f.properties.class||f.properties.subclass||''}}
-  else place={name:'Markierter Ort',addr:'',lat:+e.lngLat.lat.toFixed(6),lng:+e.lngLat.lng.toFixed(6)};
+function poiAt(pt){if(!poiLayers.length)return null;const fs=map.queryRenderedFeatures([[pt.x-16,pt.y-16],[pt.x+16,pt.y+16]],{layers:poiLayers});if(!fs.length)return null;
+ let best=null,bd=1e9;for(const f of fs){if(f.geometry.type!=='Point')continue;const p=map.project(f.geometry.coordinates),d=(p.x-pt.x)**2+(p.y-pt.y)**2;if(d<bd){bd=d;best=f}}return best}
+function poiPlace(f){const [lng,lat]=f.geometry.coordinates,p=f.properties||{};const kind=p.subclass||p.class||'';const nm=(lang==='en'&&(p['name:en']||p.name_en))||p.name;return{name:nm||kindDe(kind),addr:'',lat:+lat.toFixed(6),lng:+lng.toFixed(6),kind}}
+map.on('click',e=>{const f=poiAt(e.point);
+ if(pick){const cb=pick.cb;stopPick();const place=f?poiPlace(f):{name:t('marked'),addr:'',lat:+e.lngLat.lat.toFixed(6),lng:+e.lngLat.lng.toFixed(6)};
   cb(place);reverse(place).then(()=>cb(place,true));return}
- if(f){poiPopup(f);return}
+ if(f){poiPopup(poiPlace(f));return}
  if(sel){sel=null;render()}});
-function poiPopup(f){const [lng,lat]=f.geometry.coordinates,p=f.properties;const place={name:p.name,addr:'',lat:+lat.toFixed(6),lng:+lng.toFixed(6),kind:p.class||p.subclass||''};
- const el=document.createElement('div');el.className='pp';el.innerHTML=`<b>${esc(p.name)}</b><small>${esc(kindDe(p.subclass||p.class))}</small><button class="btn pri" style="width:100%">Quest hier erstellen</button>`;
- const pop=new maplibregl.Popup({offset:12,maxWidth:'260px'}).setLngLat([lng,lat]).setDOMContent(el).addTo(map);
- el.querySelector('button').onclick=()=>{pop.remove();startNew({place});reverse(place).then(()=>{if(draft&&draft.place===place)render()})}}
-const KIND={cafe:'Café',restaurant:'Restaurant',fast_food:'Imbiss',bar:'Bar',pub:'Kneipe',supermarket:'Supermarkt',convenience:'Späti / Kiosk',bakery:'Bäckerei',pharmacy:'Apotheke',chemist:'Drogerie',clothes:'Kleidung',dry_cleaning:'Reinigung',laundry:'Wäscherei',florist:'Blumenladen',kiosk:'Kiosk',post_office:'Post',parcel_locker:'Packstation',shop:'Laden',grocery:'Lebensmittel',beverages:'Getränke',hairdresser:'Friseur',ice_cream:'Eisdiele',park:'Park',furniture:'Möbel',hardware:'Baumarkt',doityourself:'Baumarkt',books:'Bücher',electronics:'Elektronik',station:'Bahnhof',platform:'Bahnsteig',stop_position:'Haltestelle',bus_stop:'Bushaltestelle',primary:'Straße',secondary:'Straße',tertiary:'Straße',residential:'Straße',living_street:'Straße',pedestrian:'Fußgängerzone',house:'Adresse',department_store:'Kaufhaus',mall:'Einkaufszentrum',variety_store:'Kramladen',alcohol:'Getränke',butcher:'Fleischerei',greengrocer:'Obst & Gemüse',deli:'Feinkost',shoes:'Schuhe',cosmetics:'Kosmetik',mobile_phone:'Handyladen',optician:'Optiker',gift:'Geschenke',toys:'Spielzeug',pet:'Tierbedarf',bicycle:'Fahrradladen',fuel:'Tankstelle',atm:'Geldautomat',bank:'Bank',cinema:'Kino',theatre:'Theater',nightclub:'Club',biergarten:'Biergarten'};
-const kindDe=k=>KIND[k]||(k?String(k).replace(/_/g,' '):'Ort');
-async function reverse(place){try{const r=await fetch(`https://photon.komoot.io/reverse?lat=${place.lat}&lon=${place.lng}&lang=de&limit=1`);const j=await r.json();const p=j.features?.[0]?.properties;if(!p)return;const st=[p.street,p.housenumber].filter(Boolean).join(' ');place.addr=[st,p.district||p.locality||p.city].filter(Boolean).join(', ');if(place.name==='Markierter Ort'&&(p.name||st))place.name=p.name||st}catch(e){}}
+function quickFor(k){k=String(k||'');
+ if(/cafe|coffee/.test(k))return['coffee'];if(/bakery/.test(k))return['bread','coffee'];
+ if(/fast_food|restaurant|food|ice_cream|pizza/.test(k))return['food'];
+ if(/supermarket|grocery|convenience|kiosk|alcohol|beverages|greengrocer|butcher|deli/.test(k))return['bag','bottle'];
+ if(/post|parcel|letter/.test(k))return['box','letter'];if(/laundry|dry_clean/.test(k))return['shirt'];
+ if(/florist|garden/.test(k))return['flower'];if(/pharmacy|chemist|drugstore|cosmetics/.test(k))return['drug'];
+ if(/furniture|hardware|doityourself/.test(k))return['home'];if(/gift|toys|books|shoes|cloth|mall|department/.test(k))return['gift','bag'];
+ if(/bar|pub|beer|biergarten|nightclub/.test(k))return['bottle'];return[]}
+let popup=null;
+function poiPopup(place){if(popup)popup.remove();
+ const quick=quickFor(place.kind);const d=pos?t('away',fmtKm(km(pos,place))):'';
+ const el=document.createElement('div');el.className='pp';
+ el.innerHTML=`<b>${esc(place.name)}</b><small>${esc(kindDe(place.kind))}${d?' · '+esc(d):''}</small><small class="pa"></small>
+ <div class="qk">${quick.map(k=>`<button class="pill" data-qk="${k}">${ic(QUICK[k]?QUICK[k][0]:k)}${esc(tplTitle(k))}</button>`).join('')}</div>
+ <div class="acts" style="margin-top:8px"><button class="btn pri" data-qk="star">${ic('plus')}${t('ownQuest')}</button><a class="btn" href="${esc(route(place))}" target="_blank" rel="noopener">${ic('route')}${t('route')}</a></div>`;
+ popup=new maplibregl.Popup({offset:14,maxWidth:'290px',focusAfterOpen:false}).setLngLat([place.lng,place.lat]).setDOMContent(el).addTo(map);
+ reverse(place).then(()=>{const a=el.querySelector('.pa');if(a)a.textContent=place.addr});
+ el.addEventListener('click',ev=>{const b=ev.target.closest('[data-qk]');if(!b)return;const k=b.dataset.qk;popup.remove();
+  const icon=QUICK[k]?QUICK[k][0]:k,hearts=QUICK[k]?QUICK[k][1]:(TPL.find(x=>x[0]===k)||[,,2])[2];
+  startNew({place,icon,title:k==='star'?'':tplTitle(k),note:tplNote(k),hearts});setCol(false);if(k==='star')setTimeout(()=>$('#ft')?.focus(),350)})}
+async function reverse(place){try{const r=await fetch(`https://photon.komoot.io/reverse?lat=${place.lat}&lon=${place.lng}&lang=${lang}&limit=1`);const j=await r.json();const p=j.features?.[0]?.properties;if(!p)return;const st=[p.street,p.housenumber].filter(Boolean).join(' ');place.addr=[st,p.district||p.locality||p.city].filter(Boolean).join(', ');if(place.name===t('marked')&&(p.name||st))place.name=p.name||st}catch(e){}}
 
 const markers=new Map();
 function mkEl(cls,html){const el=document.createElement('div');el.className=cls;el.innerHTML=html;return el}
@@ -126,48 +232,48 @@ function renderMarkers(){markers.forEach(m=>m._keep=false);
  others().filter(p=>p.share_loc&&validPlace(p.loc)&&Date.now()-(+p.loc.at||0)<36e5).forEach(p=>setMarker('p'+p.id,[p.loc.lng,p.loc.lat],()=>mkEl('blip',''),el=>{el.style.background=color(p.id);el.textContent=letter(p.id);el.title=nick(p.id)+' · '+rel(+p.loc.at)},'center'));
  if(pos)setMarker('me',[pos.lng,pos.lat],()=>mkEl('me',''),null,'center');
  markers.forEach((m,k)=>{if(!m._keep){m.remove();markers.delete(k)}})}
-function startPick(txt,cb){pick={cb};$('#picktxt').textContent=txt;$('#pick').classList.add('on');$('#mapcard').classList.remove('on');document.querySelector('.mapwrap').scrollIntoView({behavior:'smooth',block:'start'})}
+function startPick(txt,cb){pick={cb};$('#picktxt').textContent=txt;$('#pick').classList.add('on');$('#mapcard').classList.remove('on');setCol(true)}
 function stopPick(){pick=null;$('#pick').classList.remove('on');renderMapcard()}
-$('#pickx').onclick=stopPick;
+$('#pickx').onclick=()=>{stopPick();setCol(false)};
 
 /* ---------- Standort ---------- */
 let watchId=null;
-function startGeo(fly){if(!('geolocation' in navigator)){toast('Standort wird hier nicht unterstützt.');return}
+function startGeo(fly){if(!('geolocation' in navigator)){toast(t('geoNo'));return}
  if(watchId!==null){if(pos&&fly)map.flyTo({center:[pos.lng,pos.lat],zoom:Math.max(map.getZoom(),15)});return}
  watchId=navigator.geolocation.watchPosition(p=>{const first=!pos;pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};LS.set('geo',true);$('#locate').classList.add('on');
-  if(first&&fly)map.flyTo({center:[pos.lng,pos.lat],zoom:15});renderMarkers();shareLoc();checkArrival();if(first&&ready)render()},
-  e=>{watchId=null;$('#locate').classList.remove('on');if(e.code===1){LS.set('geo',false);toast('Standort ist blockiert. Erlaube ihn in den iPhone-Einstellungen für Safari.')}},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})}
+  if(first&&(fly||!LS.get('view',null)))map.flyTo({center:[pos.lng,pos.lat],zoom:15});renderMarkers();shareLoc();checkArrival();if(first&&ready)render()},
+  e=>{watchId=null;$('#locate').classList.remove('on');if(e.code===1){LS.set('geo',false);toast(t('geoBlocked'))}},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})}
 $('#locate').onclick=()=>startGeo(true);
 function shareLoc(){const p=meP();if(!p||!p.share_loc||!pos||!code)return;const now=Date.now();
  if(lastLocSent&&now-lastLocSent.t<60000&&km(lastLocSent,pos)<0.15)return;lastLocSent={...pos,t:now};
  rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{loc:{lat:+pos.lat.toFixed(5),lng:+pos.lng.toFixed(5),at:now}}}).catch(()=>{})}
-function checkArrival(){if(!pos)return;qs().filter(q=>q.to_id===me&&q.status==='accepted'&&validPlace(q.place)).forEach(q=>{if(!arrived.has(q.id)&&km(pos,q.place)<0.08){arrived.add(q.id);banner('Ziel erreicht',q.title,'Erledigen und Beweisfoto schicken',q.id)}})}
+function checkArrival(){if(!pos)return;qs().filter(q=>q.to_id===me&&q.status==='accepted'&&validPlace(q.place)).forEach(q=>{if(!arrived.has(q.id)&&km(pos,q.place)<0.08){arrived.add(q.id);banner(t('bArrived'),q.title,t('bArrivedTxt'),q.id)}})}
 
 /* ---------- Quests ---------- */
 function active(){return qs().filter(q=>['open','accepted','done'].includes(q.status))}
 const sortQ=(a,b)=>(b.urg||0)-(a.urg||0)||ts(b.created_at)-ts(a.created_at);
+const ST=['open','accepted','done','confirmed','declined'];
 function card(q,full){
- const from=q.from_id,toMe=q.to_id===me,self=q.from_id===q.to_id,st=STAT[q.status]?q.status:'open',id=esc(q.id);
+ const from=q.from_id,toMe=q.to_id===me,self=q.from_id===q.to_id,st=ST.includes(q.status)?q.status:'open',id=esc(q.id);
  let m='';
- if(validPlace(q.place)){m+=`<span>${ic('pin')}${esc(q.place.name||'Ort')}${q.place.addr?' · '+esc(q.place.addr):''}</span>`}
+ if(validPlace(q.place))m+=`<span>${ic('pin')}${esc(q.place.name||t('place_'))}${q.place.addr?' · '+esc(q.place.addr):''}</span>`;
  const dt=distTxt(q);if(dt)m+=`<span>${esc(dt)}</span>`;
  if(q.urg>0)m+=`<span class="stars">${'★'.repeat(num(q.urg,0,3))}</span>`;
- if(q.deadline&&['open','accepted'].includes(st)){const[t,l]=dl(ts(q.deadline));m+=`<span class="${l?'late':''}">${ic('clock')}${t}</span>`}
- m+=`<span class="chip ${st}">${STAT[st]}</span>`;
- m+=`<span>${toMe?(self?'an dich selbst':'von '+esc(nick(from))):'an '+esc(nick(q.to_id))} · ${rel(ts(q.created_at))}</span>`;
- if(q.redo&&st==='accepted')m+=`<span class="late">Nachbessern verlangt</span>`;
+ if(q.deadline&&['open','accepted'].includes(st)){const[x,l]=dl(ts(q.deadline));m+=`<span class="${l?'late':''}">${ic('clock')}${x}</span>`}
+ m+=`<span class="chip ${st}">${t('st_'+st)}</span>`;
+ m+=`<span>${toMe?(self?t('toSelf'):t('from',esc(nick(from)))):t('to',esc(nick(q.to_id)))} · ${rel(ts(q.created_at))}</span>`;
+ if(q.redo&&st==='accepted')m+=`<span class="late">${t('redoAsked')}</span>`;
  let a='';
- if(full){const r=route(q.place);const rt=r&&['open','accepted'].includes(st)?`<a class="btn" href="${esc(r)}" target="_blank" rel="noopener">${ic('route')}Route</a>`:'';
-  if(toMe&&st==='open')a=`<button class="btn pri" data-act="accept" data-id="${id}">${ic('check')}Annehmen</button><button class="btn" data-act="decline" data-id="${id}">Ablehnen</button>${rt}`;
-  else if(toMe&&st==='accepted')a=`<button class="btn pri" data-act="done" data-id="${id}">${ic('cam')}Erledigt melden</button>${rt}`;
-  else if(toMe&&st==='done'&&!self)a=`<span class="note">Beweis ist raus. Warte auf Bestätigung von ${esc(nick(from))}.</span>`;
-  if(from===me&&st==='done')a=`<button class="btn ok" data-act="confirm" data-id="${id}">${ic('heart')}Bestätigen +${num(q.hearts,1,5)}</button><button class="btn" data-act="redo" data-id="${id}">Nachbessern</button>`;
-  if(from===me&&!toMe&&['open','accepted'].includes(st))a+=`${rt}<button class="btn ghost" data-act="withdraw" data-id="${id}">Zurückziehen</button>`;
-  if(self&&['open','accepted'].includes(st))a+=`<button class="btn ghost" data-act="withdraw" data-id="${id}">Löschen</button>`;
- }
- const pr=full&&['done','confirmed'].includes(st)&&(q.has_proof||q.proof_note)?`<div class="proof" data-proof="${id}">${q.has_proof?'<span class="note">Beweisfoto lädt …</span>':''}${q.proof_note?`<div>„${esc(q.proof_note)}“</div>`:''}</div>`:'';
- const apT=from===me?(toMe?'Test-Quest an dich selbst':'Belohnung für '+esc(nick(q.to_id))):esc(nick(from))+' wird das zu schätzen wissen';
- return`<article class="qc st-${st}${full&&q.id===sel?' sel':''}"${full?` id="qc-${id}"`:''} data-pick="${id}">${full&&st==='open'&&toMe?'<span class="tag">Neue Quest</span>':''}
+ if(full){const r=route(q.place);const rt=r&&['open','accepted'].includes(st)?`<a class="btn" href="${esc(r)}" target="_blank" rel="noopener">${ic('route')}${t('route')}</a>`:'';
+  if(toMe&&st==='open')a=`<button class="btn pri" data-act="accept" data-id="${id}">${ic('check')}${t('accept')}</button><button class="btn" data-act="decline" data-id="${id}">${t('decline')}</button>${rt}`;
+  else if(toMe&&st==='accepted')a=`<button class="btn pri" data-act="done" data-id="${id}">${ic('cam')}${t('reportDone')}</button>${rt}`;
+  else if(toMe&&st==='done'&&!self)a=`<span class="note">${t('waitConfirm',esc(nick(from)))}</span>`;
+  if(from===me&&st==='done')a=`<button class="btn ok" data-act="confirm" data-id="${id}">${ic('heart')}${t('confirm',num(q.hearts,1,5))}</button><button class="btn" data-act="redo" data-id="${id}">${t('redo')}</button>`;
+  if(from===me&&!toMe&&['open','accepted'].includes(st))a+=`${rt}<button class="btn ghost" data-act="withdraw" data-id="${id}">${t('withdraw')}</button>`;
+  if(self&&['open','accepted'].includes(st))a+=`<button class="btn ghost" data-act="withdraw" data-id="${id}">${t('del')}</button>`}
+ const pr=full&&['done','confirmed'].includes(st)&&(q.has_proof||q.proof_note)?`<div class="proof" data-proof="${id}">${q.has_proof?`<span class="note">${t('proofLoading')}</span>`:''}${q.proof_note?`<div>„${esc(q.proof_note)}“</div>`:''}</div>`:'';
+ const apT=from===me?(toMe?t('testSelf'):t('rewardFor',esc(nick(q.to_id)))):t('appreciate',esc(nick(from)));
+ return`<article class="qc st-${st}${full&&q.id===sel?' sel':''}"${full?` id="qc-${id}"`:''} data-pick="${id}">${full&&st==='open'&&toMe?`<span class="tag">${t('newQuest')}</span>`:''}
  <div class="qh"><span class="lt" style="background:${color(from)}">${esc(letter(from))}</span><h3>${esc(q.title)}</h3>${ic(safeIcon(q.icon))}</div>
  <p class="ap">${ic('heart')}${apT} <b>+${num(q.hearts,1,5)}</b></p>
  ${q.note?`<p class="nt">${esc(q.note)}</p>`:''}
@@ -175,116 +281,120 @@ function card(q,full){
 const proofCache={};
 async function fillProofs(){for(const el of document.querySelectorAll('#view [data-proof]')){const id=el.dataset.proof;if(el.dataset.done)continue;el.dataset.done='1';if(!S.quests[id]?.has_proof)continue;
  try{const img=proofCache[id]||await rpc('kq_proof',{p_code:code,p_id:id});const sp=el.querySelector('.note');
-  if(typeof img==='string'&&img.startsWith('data:image/')){proofCache[id]=img;const i=new Image();i.src=img;i.alt='Beweisfoto';sp?sp.replaceWith(i):el.prepend(i)}else if(sp)sp.textContent='Kein Foto gefunden.'}catch(e){}}}
+  if(typeof img==='string'&&img.startsWith('data:image/')){proofCache[id]=img;const i=new Image();i.src=img;i.alt='Proof';sp?sp.replaceWith(i):el.prepend(i)}else if(sp)sp.textContent=t('noPhoto')}catch(e){}}}
 
 /* ---------- Render ---------- */
+function staticText(){document.documentElement.lang=lang;$('#picktxt').textContent=t('pickTap');$('#pickx').textContent=t('cancel');$('#locate').setAttribute('aria-label',t('myLoc'));$('#styleBtn').setAttribute('aria-label',t('mapStyle'))}
 function render(){
- const p=meP(),h=p?earned(me):0,L=level(h);
- $('#hearts').textContent=h;$('#lvl').textContent=p?L.name:'';
+ const p=meP(),h=p?earned(me):0,Lv=level(h);
+ $('#hearts').textContent=h;$('#lvl').textContent=p?Lv.name:'';
  const nOpen=qs().filter(q=>q.to_id===me&&q.status==='open').length,nCheck=qs().filter(q=>q.from_id===me&&q.to_id!==me&&q.status==='done').length;
  document.title=(nOpen+nCheck?`(${nOpen+nCheck}) `:'')+'Kiez Quests';
  try{if(navigator.setAppBadge){nOpen+nCheck?navigator.setAppBadge(nOpen+nCheck):navigator.clearAppBadge()}}catch(e){}
- const T=[['mine','Für mich',nOpen],['sent','Gesendet',nCheck],['new','+ Quest',0],['me','Profil',0]];
+ const T=[['mine',t('tabMine'),nOpen],['sent',t('tabSent'),nCheck],['new',t('tabNew'),0],['me',t('tabMe'),0]];
  $('#tabs').innerHTML=T.map(([k,l,n])=>`<button role="tab" class="${k==='new'?'new':''}" aria-selected="${tab===k}" data-tab="${k}">${l}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('');
  renderMarkers();renderMapcard();
  if(!ready||!p)return;
  const v=$('#view');
  if(tab==='mine'){const l=qs().filter(q=>q.to_id===me&&['open','accepted','done'].includes(q.status)).sort(sortQ);
-  v.innerHTML=`<h2 class="h2">Deine Quests</h2>`+(l.length?`<div class="list">${l.map(q=>card(q,1)).join('')}</div>`:`<div class="empty"><b>Alles ruhig im Kiez</b>Keine offenen Quests. Genieß es, solange es hält.</div>`);
+  v.innerHTML=`<h2 class="h2">${t('yourQuests')}</h2>`+(l.length?`<div class="list">${l.map(q=>card(q,1)).join('')}</div>`:`<div class="empty"><b>${t('emptyMineT')}</b>${t('emptyMine')}</div>`);
   l.forEach(q=>{if(q.status==='open')markSeen(q.id+':open')})}
  else if(tab==='sent'){const l=qs().filter(q=>q.from_id===me&&q.to_id!==me&&['open','accepted','done'].includes(q.status)).sort((a,b)=>(b.status==='done')-(a.status==='done')||sortQ(a,b));
-  v.innerHTML=`<h2 class="h2">Von dir verschickt</h2>`+(l.length?`<div class="list">${l.map(q=>card(q,1)).join('')}</div>`:`<div class="empty"><b>Noch keine Missionen</b>Tipp auf „+ Quest“ oder direkt auf einen Laden auf der Karte.</div>`)}
+  v.innerHTML=`<h2 class="h2">${t('sentByYou')}</h2>`+(l.length?`<div class="list">${l.map(q=>card(q,1)).join('')}</div>`:`<div class="empty"><b>${t('emptySentT')}</b>${t('emptySent')}</div>`)}
  else if(tab==='new')v.innerHTML=formHTML();
  else v.innerHTML=profileHTML();
  fillProofs()}
 function renderMapcard(){const mc=$('#mapcard'),q=sel&&S.quests[sel];if(!q||!validPlace(q.place)||pick){mc.classList.remove('on');return}
- mc.innerHTML=`<button class="x" data-act="unsel" aria-label="Schließen">${ic('x')}</button>`+card(q,0);mc.classList.add('on')}
+ mc.innerHTML=`<button class="x" data-act="unsel" aria-label="${t('cancel')}">${ic('x')}</button>`+card(q,0);mc.classList.add('on')}
 function select(id,fromList){const q=S.quests[id];if(!q)return;sel=id;
- const t=q.to_id===me&&['open','accepted','done'].includes(q.status)?'mine':q.from_id===me&&['open','accepted','done'].includes(q.status)?'sent':tab;
- if(t!==tab){tab=t;LS.set('tab',tab)}
+ const tb=q.to_id===me&&['open','accepted','done'].includes(q.status)?'mine':q.from_id===me&&['open','accepted','done'].includes(q.status)?'sent':tab;
+ if(tb!==tab){tab=tb;LS.set('tab',tab)}
  render();
  if(validPlace(q.place)&&fromList)map.flyTo({center:[+q.place.lng,+q.place.lat],zoom:Math.max(map.getZoom(),15.5)});
- const el=document.getElementById('qc-'+id);if(el&&!fromList)el.scrollIntoView({behavior:'smooth',block:'nearest'});
- if(fromList&&validPlace(q.place))document.querySelector('.mapwrap').scrollIntoView({behavior:'smooth',block:'start'})}
+ const el=document.getElementById('qc-'+id);if(el&&!fromList)el.scrollIntoView({behavior:'smooth',block:'nearest'})}
 
 /* ---------- Neue Quest ---------- */
-function newDraft(){const o=others();return{icon:'coffee',title:'Bring mir Kaffee',note:'Iced Americano bitte. Ich bin so müde.',hearts:2,urg:0,dlk:'',place:null,to:o[0]?.id||me,q:'',res:[]}}
+function newDraft(){const o=others();return{icon:'coffee',title:tplTitle('coffee'),note:tplNote('coffee'),hearts:2,urg:0,dlk:'',place:null,to:o[0]?.id||me,q:'',res:[]}}
 function startNew(over){draft={...newDraft(),...(over||{})};tab='new';LS.set('tab',tab);sel=null;render();$('#panel').scrollTop=0}
 function dlVal(k){const n=new Date();if(k==='1h')return Date.now()+36e5;if(k==='3h')return Date.now()+3*36e5;if(k==='eve'){const d=new Date(n);d.setHours(22,0,0,0);if(d<n)d.setDate(d.getDate()+1);return d.getTime()}if(k==='tom'){const d=new Date(n);d.setDate(d.getDate()+1);d.setHours(20,0,0,0);return d.getTime()}return null}
 function resHTML(){return draft.res.length?`<div class="res">${draft.res.map((r,i)=>`<button data-res="${i}"><b>${esc(r.name)}</b><small>${esc([r.kind?kindDe(r.kind):'',r.addr].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`:''}
 function formHTML(){if(!draft)draft=newDraft();const d=draft,o=others();
- const rec=o.map(p=>`<button class="pill" data-to="${esc(p.id)}" aria-pressed="${d.to===p.id}">${esc(p.nick)}</button>`).join('')+`<button class="pill" data-to="${esc(me)}" aria-pressed="${d.to===me}">Mich selbst (Test)</button>`;
- return`<h2 class="h2">Neue Quest</h2><p class="sub">Vorlage wählen, Laden suchen oder direkt auf der Karte auf einen Laden tippen.</p>
+ const rec=o.map(p=>`<button class="pill" data-to="${esc(p.id)}" aria-pressed="${d.to===p.id}">${esc(p.nick)}</button>`).join('')+`<button class="pill" data-to="${esc(me)}" aria-pressed="${d.to===me}">${t('meTest')}</button>`;
+ return`<h2 class="h2">${t('newQuest')}</h2><p class="sub">${t('newSub')}</p>
  <div class="f">
- <div class="tpl">${TPL.map(([k,t])=>`<button data-tpl="${k}" aria-pressed="${d.icon===k}">${ic(k)}${t}</button>`).join('')}</div>
- <div><label for="ft">Titel</label><input class="in" id="ft" data-f="title" maxlength="40" value="${esc(d.title)}"></div>
- <div><label for="fn">Nachricht</label><textarea class="in" id="fn" data-f="note" maxlength="160" placeholder="Was genau? Wie dringend?">${esc(d.note)}</textarea></div>
- <div><span class="lab">Ort</span>
-  ${d.place?`<div class="placebox">${ic('pin')}<div><b>${esc(d.place.name)}</b><small>${esc([d.place.kind?kindDe(d.place.kind):'',d.place.addr].filter(Boolean).join(' · '))}</small></div><button class="pill" data-act="clearplace">Entfernen</button></div>`:''}
-  <div class="search" style="margin-top:8px">${ic('search')}<input class="in" id="fs" placeholder="Laden oder Adresse, z. B. Rossmann" value="${esc(d.q)}" autocomplete="off" enterkeyhint="search"></div>
+ <div class="tpl">${TPL.map(([k])=>`<button data-tpl="${k}" aria-pressed="${d.icon===k}">${ic(k)}${esc(tplTitle(k))}</button>`).join('')}</div>
+ <div><label for="ft">${t('title')}</label><input class="in" id="ft" data-f="title" maxlength="40" value="${esc(d.title)}"></div>
+ <div><label for="fn">${t('message')}</label><textarea class="in" id="fn" data-f="note" maxlength="160" placeholder="${esc(t('msgPh'))}">${esc(d.note)}</textarea></div>
+ <div><span class="lab">${t('place')}</span>
+  ${d.place?`<div class="placebox">${ic('pin')}<div><b>${esc(d.place.name)}</b><small>${esc([d.place.kind?kindDe(d.place.kind):'',d.place.addr].filter(Boolean).join(' · '))}</small></div><button class="pill" data-act="clearplace">${t('remove')}</button></div>`:''}
+  <div class="search" style="margin-top:8px">${ic('search')}<input class="in" id="fs" placeholder="${esc(t('searchPh'))}" value="${esc(d.q)}" autocomplete="off" enterkeyhint="search"></div>
   <div id="fres">${resHTML()}</div>
-  <div class="acts" style="margin-top:8px"><button class="btn" data-act="pickplace">${ic('pin')}Auf der Karte wählen</button>${pos?`<button class="btn" data-act="hereplace">${ic('loc')}Mein Standort</button>`:''}</div></div>
- <div><span class="lab">Belohnung</span><div class="row hrow">${[1,2,3,4,5].map(i=>`<button data-h="${i}" class="${i<=d.hearts?'on':''}" aria-label="${i} Herzen">${ic('heart')}</button>`).join('')}</div></div>
- <div><span class="lab">Dringlichkeit</span><div class="row srow">${[1,2,3].map(i=>`<button data-u="${i}" class="${i<=d.urg?'on':''}" aria-label="Dringlichkeit ${i}">${ic('star')}</button>`).join('')}</div></div>
- <div><span class="lab">Frist</span><div class="row">${[['','Keine'],['1h','1 Stunde'],['3h','3 Stunden'],['eve','Heute 22 Uhr'],['tom','Morgen Abend']].map(([k,l])=>`<button class="pill" data-dl="${k}" aria-pressed="${d.dlk===k}">${l}</button>`).join('')}</div></div>
- <div><span class="lab">Empfänger</span><div class="row">${rec}</div>${o.length?'':'<p class="note">Lade zuerst deinen Partner ein (Profil → Einladen).</p>'}</div>
- <button class="btn pri" data-act="send" style="min-height:52px;font-size:18px">Quest verschicken</button>
+  <div class="acts" style="margin-top:8px"><button class="btn" data-act="pickplace">${ic('pin')}${t('pickOnMap')}</button>${pos?`<button class="btn" data-act="hereplace">${ic('loc')}${t('myLoc')}</button>`:''}</div></div>
+ <div><span class="lab">${t('reward')}</span><div class="row hrow">${[1,2,3,4,5].map(i=>`<button data-h="${i}" class="${i<=d.hearts?'on':''}" aria-label="${i}">${ic('heart')}</button>`).join('')}</div></div>
+ <div><span class="lab">${t('urgency')}</span><div class="row srow">${[1,2,3].map(i=>`<button data-u="${i}" class="${i<=d.urg?'on':''}" aria-label="${i}">${ic('star')}</button>`).join('')}</div></div>
+ <div><span class="lab">${t('deadline')}</span><div class="row">${[['',t('dlNone')],['1h',t('dl1h')],['3h',t('dl3h')],['eve',t('dlEve')],['tom',t('dlTom')]].map(([k,l])=>`<button class="pill" data-dl="${k}" aria-pressed="${d.dlk===k}">${l}</button>`).join('')}</div></div>
+ <div><span class="lab">${t('recipient')}</span><div class="row">${rec}</div>${o.length?'':`<p class="note">${t('inviteFirst')}</p>`}</div>
+ <button class="btn pri" data-act="send" style="min-height:52px;font-size:18px">${t('sendQuest')}</button>
  </div>`}
 let st_;function search(q){clearTimeout(st_);draft.q=q;if(q.trim().length<2){draft.res=[];$('#fres').innerHTML='';return}
  st_=setTimeout(async()=>{const c=pos||{lat:map.getCenter().lat,lng:map.getCenter().lng};
-  try{const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${c.lat}&lon=${c.lng}&limit=7&lang=de&bbox=13.05,52.33,13.80,52.69`);const j=await r.json();
-   if(draft.q!==q)return;const ql=q.toLowerCase(),seen=new Set(),loc=[];try{for(const f of map.querySourceFeatures('openmaptiles',{sourceLayer:'poi'})){const n=f.properties&&f.properties.name;if(!n||!n.toLowerCase().includes(ql))continue;const [lng,lat]=f.geometry.coordinates;const key=n+lat.toFixed(4)+lng.toFixed(4);if(seen.has(key))continue;seen.add(key);loc.push({name:n,addr:'in der Nähe',kind:f.properties.subclass||f.properties.class||'',lat:+lat.toFixed(6),lng:+lng.toFixed(6),d:km(c,{lat,lng})})}}catch(e){}loc.sort((a,b)=>a.d-b.d);
-   draft.res=loc.slice(0,4).map(x=>({...x,addr:fmtKm(x.d)+' entfernt'})).concat((j.features||[]).map(f=>{const p=f.properties,[lng,lat]=f.geometry.coordinates,stt=[p.street,p.housenumber].filter(Boolean).join(' ');return{name:p.name||stt||p.district||'Ort',addr:[p.name?stt:'',p.district||p.locality||p.city].filter(Boolean).join(', '),kind:p.osm_value&&p.osm_value!=='yes'?p.osm_value:'',lat:+lat.toFixed(6),lng:+lng.toFixed(6)}})).slice(0,9);
-   const el=$('#fres');if(el)el.innerHTML=resHTML()||'<p class="note">Nichts gefunden. Versuch es mit Straße oder Kiez.</p>'}catch(e){const el=$('#fres');if(el)el.innerHTML='<p class="note">Suche gerade nicht erreichbar.</p>'}},350)}
-function sendQuest(){act(async()=>{const d=draft;const title=d.title.trim().slice(0,40);if(!title){toast('Gib der Quest einen Titel.');return}
+  const ql=q.toLowerCase(),seen=new Set(),near=[];
+  try{for(const f of map.querySourceFeatures('openmaptiles',{sourceLayer:'poi'})){const n=f.properties&&f.properties.name;if(!n||!n.toLowerCase().includes(ql)||f.geometry.type!=='Point')continue;const [lng,lat]=f.geometry.coordinates;const key=n+lat.toFixed(4)+lng.toFixed(4);if(seen.has(key))continue;seen.add(key);near.push({name:n,addr:'',kind:f.properties.subclass||f.properties.class||'',lat:+lat.toFixed(6),lng:+lng.toFixed(6),d:km(c,{lat,lng})})}}catch(e){}
+  near.sort((a,b)=>a.d-b.d);const nearRes=near.slice(0,4).map(x=>({...x,addr:t('away',fmtKm(x.d))}));
+  try{const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${c.lat}&lon=${c.lng}&limit=7&lang=${lang}&location_bias_scale=0.5&zoom=14`);const j=await r.json();
+   if(draft.q!==q)return;
+   const web=(j.features||[]).map(f=>{const p=f.properties,[lng,lat]=f.geometry.coordinates,stt=[p.street,p.housenumber].filter(Boolean).join(' ');const d=km(c,{lat,lng});return{name:p.name||stt||p.district||p.city||t('place_'),addr:[p.name?stt:'',p.district||p.locality||p.city,d<50?fmtKm(d):''].filter(Boolean).join(', '),kind:p.osm_value&&p.osm_value!=='yes'?p.osm_value:'',lat:+lat.toFixed(6),lng:+lng.toFixed(6)}});
+   draft.res=nearRes.concat(web).slice(0,9)}catch(e){draft.res=nearRes}
+  const el=$('#fres');if(el)el.innerHTML=resHTML()||`<p class="note">${t('nothingFound')}</p>`},350)}
+function sendQuest(){act(async()=>{const d=draft;const title=d.title.trim().slice(0,40);if(!title){toast(t('needTitle'));return}
  const to=S.players[d.to]?d.to:me;const dv=dlVal(d.dlk);
  const place=d.place?{name:String(d.place.name).slice(0,80),addr:String(d.place.addr||'').slice(0,120),kind:String(d.place.kind||'').slice(0,40),lat:d.place.lat,lng:d.place.lng}:null;
  const id=await rpc('kq_quest_create',{p_code:code,p_from:me,p_q:{to_id:to,title,note:d.note.trim().slice(0,160),icon:safeIcon(d.icon),hearts:num(d.hearts,1,5),urg:num(d.urg,0,3),deadline:dv?new Date(dv).toISOString():null,place}});
  draft=null;notified.add(id+':open');saveNotified();
  tab=to===me?'mine':'sent';LS.set('tab',tab);sel=place?id:null;sync();
- toast(to===me?'Test-Quest an dich selbst verschickt.':'Quest an '+nick(to)+' verschickt.');
+ toast(to===me?t('sentSelf'):t('sentTo',nick(to)));
  if(place)map.flyTo({center:[place.lng,place.lat],zoom:Math.max(map.getZoom(),15)})})}
 
 /* ---------- Profil ---------- */
 function inviteLink(){return location.origin+location.pathname+'#join='+code}
 function pushState(){if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return isIOS&&!standalone?'ios-browser':'unsupported';return Notification.permission}
 function profileHTML(){const p=meP();const all=[p,...others()];
- const pcs=all.map(x=>{const h=earned(x.id),L=level(h),pct=L.next?Math.round((h-L.cur)/(L.next-L.cur)*100):100;const done=qs().filter(q=>q.to_id===x.id&&q.status==='confirmed').length;
-  return`<div class="pc"><span class="lt" style="background:${color(x.id)}">${esc(letter(x.id))}</span><h4>${esc(x.nick)}</h4><p>${x.id===me?'Du · ':''}${L.name}</p><div class="big">${ic('heart')}${h}</div><div class="bar"><i style="width:${pct}%"></i></div><p>${done} ${done===1?'Quest':'Quests'} erfüllt${L.next?` · noch ${L.next-h} bis „${LEVELS[L.i+1][1]}“`:''}</p>${x.id!==me?`<div class="acts"><button class="btn" data-act="poke" data-id="${esc(x.id)}">${ic('bell')}Anstupsen</button></div>`:''}</div>`}).join('');
+ const pcs=all.map(x=>{const h=earned(x.id),Lv=level(h),pct=Lv.next?Math.round((h-Lv.cur)/(Lv.next-Lv.cur)*100):100;const done=qs().filter(q=>q.to_id===x.id&&q.status==='confirmed').length;
+  return`<div class="pc"><span class="lt" style="background:${color(x.id)}">${esc(letter(x.id))}</span><h4>${esc(x.nick)}</h4><p>${x.id===me?t('you')+' · ':''}${Lv.name}</p><div class="big">${ic('heart')}${h}</div><div class="bar"><i style="width:${pct}%"></i></div><p>${done} ${done===1?t('done1'):t('doneN')}${Lv.next?t('toNext',Lv.next-h,t('levels')[Lv.i+1]):''}</p>${x.id!==me?`<div class="acts"><button class="btn" data-act="poke" data-id="${esc(x.id)}">${ic('bell')}${t('poke')}</button></div>`:''}</div>`}).join('');
  const ps=pushState();
- const pushBox=ps==='granted'?`<p>Mitteilungen sind an. Du bekommst Bescheid bei neuen Quests, Beweisen und Bestätigungen.</p><div class="acts"><button class="btn" data-act="push">Auf diesem Gerät erneuern</button></div>`
-  :ps==='ios-browser'?`<p>Auf dem iPhone gehen Mitteilungen nur, wenn Kiez Quests auf dem Home-Bildschirm liegt: in Safari unten auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach die App von dort öffnen und hier „Mitteilungen aktivieren“ tippen.</p>`
-  :ps==='denied'?`<p>Mitteilungen sind blockiert. Schalte sie in den iPhone-Einstellungen → Mitteilungen → Kiez Quests wieder ein.</p>`
-  :ps==='unsupported'?`<p>Dieser Browser kann keine Mitteilungen empfangen.</p>`
-  :`<p>Lass dich benachrichtigen, wenn eine Quest reinkommt oder ein Beweis eingereicht wird.</p><div class="acts"><button class="btn pri" data-act="push">${ic('bell')}Mitteilungen aktivieren</button></div>`;
+ const pushBox=ps==='granted'?`<p>${t('pushOn')}</p><div class="acts"><button class="btn" data-act="push">${t('pushRenew')}</button></div>`
+  :ps==='ios-browser'?`<p>${t('pushIOS')}</p>`:ps==='denied'?`<p>${t('pushDenied')}</p>`:ps==='unsupported'?`<p>${t('pushNo')}</p>`
+  :`<p>${t('pushAsk')}</p><div class="acts"><button class="btn pri" data-act="push">${ic('bell')}${t('pushEnable')}</button></div>`;
  const arch=qs().filter(q=>['confirmed','declined'].includes(q.status)&&(q.from_id===me||q.to_id===me)).sort((a,b)=>ts(b.confirmed_at||b.declined_at||b.created_at)-ts(a.confirmed_at||a.declined_at||a.created_at)).slice(0,40);
- return`<h2 class="h2">Crew</h2><div class="players">${pcs}</div>
- <div class="box"><span class="lab">Einladen</span><p>${others().length?'Neues Gerät oder neues Crew-Mitglied? ':''}Schick diesen Link. Wer ihn öffnet, wählt seinen Namen und ist dabei.</p><div class="code">${esc(fmtCode(code))}</div><div class="acts"><button class="btn pri" data-act="share">Einladung teilen</button><button class="btn" data-act="copycode">Code kopieren</button></div></div>
- <div class="box"><span class="lab">Mitteilungen</span>${pushBox}</div>
- <div class="box"><span class="lab">Standort</span>
-  <div class="tog"><span>Live-Standort für die Crew sichtbar</span><input type="checkbox" id="shareloc" ${p.share_loc?'checked':''} aria-label="Live-Standort teilen"></div>
-  <p class="note" style="margin:0">Nur solange die App offen ist. Ausschalten löscht deinen letzten Standort sofort.</p>
-  <p>${validPlace(p.base)?'Deine Basis ist gesetzt. Ohne GPS wird die Entfernung ab dort berechnet.':'Setz dein Zuhause als Basis. Ohne GPS wird die Entfernung ab dort berechnet.'}</p>
-  <div class="acts"><button class="btn" data-act="pickbase">${ic('home')}Basis auf Karte wählen</button>${pos?`<button class="btn" data-act="herebase">${ic('loc')}Hier ist meine Basis</button>`:''}</div></div>
- <div class="box"><label for="nn">Dein Spielername</label><input class="in" id="nn" maxlength="16" value="${esc(p.nick)}"><div class="sw" style="margin-top:10px">${COLORS.map(c=>`<button data-col="${c}" style="background:${c}" aria-label="Farbe" aria-pressed="${color(me)===c}"></button>`).join('')}</div><div class="acts"><button class="btn" data-act="savenick">Speichern</button></div></div>
- <h2 class="h2" style="margin-top:22px">Archiv</h2>
- ${arch.length?`<div class="box" style="margin-top:0">${arch.map(q=>`<div class="mini"><span class="lt" style="background:${color(q.from_id)}">${esc(letter(q.from_id))}</span><div><b>${esc(q.title)}</b><small>${q.status==='confirmed'?'Erfüllt +'+num(q.hearts,1,5)+' Herzen':'Abgelehnt'} · ${q.to_id===me?'für dich':'für '+esc(nick(q.to_id))}</small></div>${q.from_id===me?`<button data-act="again" data-id="${esc(q.id)}">Nochmal</button>`:''}<button data-act="remove" data-id="${esc(q.id)}" aria-label="Löschen">${ic('x')}</button></div>`).join('')}</div>`:'<div class="empty">Erfüllte und abgelehnte Quests landen hier.</div>'}
- <div class="acts" style="margin-top:22px"><button class="btn ghost" data-act="logout">Auf diesem Gerät abmelden</button></div>
- <p class="note">Karte © OpenStreetMap-Mitwirkende, OpenFreeMap. Suche: Photon by Komoot.</p>`}
+ return`<h2 class="h2">${t('crew')}</h2><div class="players">${pcs}</div>
+ <div class="box"><span class="lab">${t('invite')}</span><p>${others().length?t('inviteMore'):''}${t('inviteTxt')}</p><div class="code">${esc(fmtCode(code))}</div><div class="acts"><button class="btn pri" data-act="share">${t('shareInv')}</button><button class="btn" data-act="copycode">${t('copyCode')}</button></div></div>
+ <div class="box"><span class="lab">${t('notif')}</span>${pushBox}</div>
+ <div class="box"><span class="lab">${t('location')}</span>
+  <div class="tog"><span>${t('shareLoc')}</span><input type="checkbox" id="shareloc" ${p.share_loc?'checked':''} aria-label="${esc(t('shareLoc'))}"></div>
+  <p class="note" style="margin:0">${t('shareLocNote')}</p>
+  <p>${validPlace(p.base)?t('baseSet'):t('baseUnset')}</p>
+  <div class="acts"><button class="btn" data-act="pickbase">${ic('home')}${t('basePick')}</button>${pos?`<button class="btn" data-act="herebase">${ic('loc')}${t('baseHere')}</button>`:''}</div></div>
+ <div class="box"><span class="lab">${t('language')}</span><div class="row"><button class="pill" data-lang="de" aria-pressed="${lang==='de'}">Deutsch</button><button class="pill" data-lang="en" aria-pressed="${lang==='en'}">English</button></div></div>
+ <div class="box"><label for="nn">${t('playerName')}</label><input class="in" id="nn" maxlength="16" value="${esc(p.nick)}"><div class="sw" style="margin-top:10px">${COLORS.map(c=>`<button data-col="${c}" style="background:${c}" aria-label="color" aria-pressed="${color(me)===c}"></button>`).join('')}</div><div class="acts"><button class="btn" data-act="savenick">${t('save')}</button></div></div>
+ <h2 class="h2" style="margin-top:22px">${t('archive')}</h2>
+ ${arch.length?`<div class="box" style="margin-top:0">${arch.map(q=>`<div class="mini"><span class="lt" style="background:${color(q.from_id)}">${esc(letter(q.from_id))}</span><div><b>${esc(q.title)}</b><small>${q.status==='confirmed'?t('archDone',num(q.hearts,1,5)):t('archDeclined')} · ${q.to_id===me?t('forYou'):t('forN',esc(nick(q.to_id)))}</small></div>${q.from_id===me?`<button data-act="again" data-id="${esc(q.id)}">${t('again')}</button>`:''}<button data-act="remove" data-id="${esc(q.id)}" aria-label="${t('del')}">${ic('x')}</button></div>`).join('')}</div>`:`<div class="empty">${t('archiveEmpty')}</div>`}
+ <div class="acts" style="margin-top:22px"><button class="btn ghost" data-act="logout">${t('logout')}</button></div>
+ <p class="note">${t('credits')}</p>`}
 async function enablePush(){try{
- const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Mitteilungen wurden nicht erlaubt.');return}
+ const perm=await Notification.requestPermission();if(perm!=='granted'){toast(t('pushNotAllowed'));return}
  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(KQ.vapid)});
- await rpc('kq_push_save',{p_code:code,p_player:me,p_sub:sub.toJSON()});toast('Mitteilungen sind an.')}catch(e){console.warn(e);toast('Mitteilungen gingen nicht: '+(e.message||e))}}
+ await rpc('kq_push_save',{p_code:code,p_player:me,p_sub:sub.toJSON()});toast(t('pushOk'));render()}catch(e){console.warn(e);toast(t('pushFail')+(e.message||e))}}
 function b64(s){const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))}
+function syncLang(){const p=meP();if(p&&p.lang!==lang&&code)rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{lang}}).then(()=>{p.lang=lang}).catch(()=>{})}
 
 /* ---------- Beweis ---------- */
 let proofImg='';
 function proofSheet(id){const q=S.quests[id];proofImg='';
- openSheet(`<h2 class="h2">Mission erledigt?</h2><p class="sub" style="margin-top:0">${esc(q.title)}. Schick ${q.from_id===me?'dir':esc(nick(q.from_id))} einen Beweis.</p>
- <div class="f"><label class="drop" id="drop"><span>${ic('cam')}<br>Foto aufnehmen oder wählen</span><input type="file" accept="image/*" id="pfile"></label>
- <div><label for="pnote">Kommentar (optional)</label><input class="in" id="pnote" maxlength="120" placeholder="Iced Americano ist da."></div>
- <button class="btn pri" data-act="sendproof" data-id="${esc(id)}" style="min-height:52px">Beweis abschicken</button><button class="btn ghost" data-act="close">Abbrechen</button></div>`)}
+ openSheet(`<h2 class="h2">${t('proofT')}</h2><p class="sub" style="margin-top:0">${t('proofSub',esc(q.title),q.from_id===me?t('yourself'):esc(nick(q.from_id)))}</p>
+ <div class="f"><label class="drop" id="drop"><span>${ic('cam')}<br>${t('photo')}</span><input type="file" accept="image/*" id="pfile"></label>
+ <div><label for="pnote">${t('comment')}</label><input class="in" id="pnote" maxlength="120" placeholder="${esc(t('commentPh'))}"></div>
+ <button class="btn pri" data-act="sendproof" data-id="${esc(id)}" style="min-height:52px">${t('sendProof')}</button><button class="btn ghost" data-act="close">${t('cancel')}</button></div>`)}
 async function compress(file){let src;try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){const url=URL.createObjectURL(file);src=new Image();await new Promise((r,j)=>{src.onload=r;src.onerror=j;src.src=url})}
  const W=src.width||src.naturalWidth,H=src.height||src.naturalHeight;let max=1100,q=.78,out='';
  for(let i=0;i<7;i++){const s=Math.min(1,max/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*s);c.height=Math.round(H*s);c.getContext('2d').drawImage(src,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<300000)break;max*=.8;q=Math.max(.5,q-.06)}
@@ -297,113 +407,119 @@ function chime(){try{const C=window.AudioContext||window.webkitAudioContext;cons
 const bq=[];let bOn=false;
 function banner(small,title,txt,id){bq.push({small,title,txt,id});if(!bOn)nextBanner()}
 function nextBanner(){const b=bq.shift(),el=$('#banner');if(!b){bOn=false;el.classList.remove('on');return}bOn=true;el.innerHTML=`<small>${esc(b.small)}</small><strong>${esc(b.title)}</strong>${b.txt?`<p>${esc(b.txt)}</p>`:''}`;el.dataset.id=b.id||'';el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(nextBanner,4500)}
-$('#banner').onclick=()=>{const id=$('#banner').dataset.id;nextBanner();if(id)select(id,true)};
+$('#banner').onclick=()=>{const id=$('#banner').dataset.id;nextBanner();if(id){setCol(false);select(id,true)}};
 function markSeen(k){if(notified.has(k))return;notified.add(k);saveNotified()}
 function saveNotified(){LS.set('notified',[...notified].slice(-500))}
 function notify(){const list=qs();
  if(firstLoad){list.forEach(q=>{if(!(q.to_id===me&&q.status==='open'))notified.add(q.id+':'+q.status)});firstLoad=false;LS.set('init_'+code,true);saveNotified()}
  list.forEach(q=>{const k=q.id+':'+q.status;if(notified.has(k)||shown.has(k)||q.from_id===q.to_id)return;shown.add(k);
-  if(q.to_id===me&&q.status==='open'){banner('Neue Quest von '+nick(q.from_id),q.title,q.note,q.id);return}
-  if(q.from_id===me&&q.status==='accepted')banner(nick(q.to_id)+' ist unterwegs','Quest angenommen',q.title,q.id);
-  else if(q.from_id===me&&q.status==='done')banner('Beweis eingereicht',q.title,'Tippen zum Prüfen',q.id);
-  else if(q.from_id===me&&q.status==='declined')banner(nick(q.to_id)+' hat abgelehnt',q.title,'',q.id);
-  else if(q.to_id===me&&q.status==='confirmed')celebrate('Mission erfüllt',`${ic('heart')} +${num(q.hearts,1,5)} Herzen · ${esc(q.title)}`);
-  else if(q.to_id===me&&q.status==='accepted'&&q.redo)banner('Nachbessern',q.title,nick(q.from_id)+' will noch was',q.id);
+  if(q.to_id===me&&q.status==='open'){banner(t('bNew',nick(q.from_id)),q.title,q.note,q.id);return}
+  if(q.from_id===me&&q.status==='accepted')banner(t('bOnWay',nick(q.to_id)),t('bAccepted'),q.title,q.id);
+  else if(q.from_id===me&&q.status==='done')banner(t('bProof'),q.title,t('bTap'),q.id);
+  else if(q.from_id===me&&q.status==='declined')banner(t('bDeclined',nick(q.to_id)),q.title,'',q.id);
+  else if(q.to_id===me&&q.status==='confirmed')celebrate(t('passed'),`${ic('heart')} ${esc(t('heartsPlus',num(q.hearts,1,5),q.title))}`);
+  else if(q.to_id===me&&q.status==='accepted'&&q.redo)banner(t('bRedo'),q.title,t('bWants',nick(q.from_id)),q.id);
   else return;
   notified.add(k)});saveNotified()}
-function afterData(){if(!S.players[me]){if(!sheetOpen())whoSheet();render();return}notify();render();checkArrival();
- const qid=new URLSearchParams(location.search).get('q');if(qid&&S.quests[qid]){history.replaceState(null,'',location.pathname);select(qid,true)}}
+function afterData(){if(!S.players[me]){if(!sheetOpen())whoSheet();render();return}syncLang();notify();render();checkArrival();
+ const qid=new URLSearchParams(location.search).get('q');if(qid&&S.quests[qid]){history.replaceState(null,'',location.pathname);setCol(false);select(qid,true)}}
 
 /* ---------- Onboarding ---------- */
-function colorRow(sel){return`<div class="sw" id="jc">${COLORS.map((c,i)=>`<button type="button" data-jc="${c}" style="background:${c}" aria-label="Farbe ${i+1}" aria-pressed="${c===sel}"></button>`).join('')}</div>`}
+function colorRow(s){return`<div class="sw" id="jc">${COLORS.map((c,i)=>`<button type="button" data-jc="${c}" style="background:${c}" aria-label="color ${i+1}" aria-pressed="${c===s}"></button>`).join('')}</div>`}
 function bindColors(){$('#jc').onclick=e=>{const b=e.target.closest('[data-jc]');if(!b)return;$('#jc').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}}
 const pickedColor=()=>$('#jc [aria-pressed=true]')?.dataset.jc||COLORS[0];
-function startSheet(prefill){openSheet(`<div class="hero"><b>K</b></div><h2 class="h2" style="text-align:center">Kiez Quests</h2><p class="sub" style="text-align:center;margin-top:0">Schickt euch gegenseitig Missionen durch Berlin. Erledigen, Beweisfoto schicken, Herzen kassieren.</p>
- <div class="f"><div><label for="jcode">Du hast einen Einladungscode?</label><input class="in" id="jcode" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" value="${esc(prefill||'')}"></div>
- <button class="btn pri" data-act="usecode" style="min-height:50px">Crew beitreten</button>
- <p class="note" style="text-align:center">oder</p>
- <div><label for="jn">Neue Crew gründen: dein Spielername</label><input class="in" id="jn" maxlength="16" placeholder="z. B. Maurice"></div>
- <div><span class="lab">Deine Farbe</span>${colorRow(COLORS[1])}</div>
- <button class="btn" data-act="create" style="min-height:50px">Neue Crew gründen</button></div>`,1);bindColors()}
+const langRow=()=>`<div class="row" style="justify-content:center"><button class="pill" data-lang="de" aria-pressed="${lang==='de'}">Deutsch</button><button class="pill" data-lang="en" aria-pressed="${lang==='en'}">English</button></div>`;
+function startSheet(prefill){openSheet(`<div class="hero"><b>K</b></div><h2 class="h2" style="text-align:center">Kiez Quests</h2><p class="sub" style="text-align:center;margin-top:0">${t('hero')}</p>${langRow()}
+ <div class="f" style="margin-top:14px"><div><label for="jcode">${t('haveCode')}</label><input class="in" id="jcode" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" value="${esc(prefill||'')}"></div>
+ <button class="btn pri" data-act="usecode" style="min-height:50px">${t('joinCrew')}</button>
+ <p class="note" style="text-align:center">${t('or')}</p>
+ <div><label for="jn">${t('newCrewName')}</label><input class="in" id="jn" maxlength="16" placeholder="${esc(t('namePh2'))}"></div>
+ <div><span class="lab">${t('yourColor')}</span>${colorRow(COLORS[1])}</div>
+ <button class="btn" data-act="create" style="min-height:50px">${t('createCrew')}</button></div>`,1);bindColors()}
 function whoSheet(){const ps=Object.values(S.players);
- openSheet(`<h2 class="h2">Wer bist du?</h2><p class="sub" style="margin-top:0">Crew ${esc(fmtCode(code))}${ps.length?'. Schon dabei? Dann tipp auf deinen Namen.':''}</p>
- <div class="f">${ps.length?`<div class="row">${ps.map(p=>`<button class="pill" data-iam="${esc(p.id)}" style="border-color:${COLORS.includes(p.color)?p.color:COLORS[0]}">Ich bin ${esc(p.nick)}</button>`).join('')}</div><p class="note">oder neu dazukommen:</p>`:''}
- <div><label for="jn">Dein Spielername</label><input class="in" id="jn" maxlength="16" placeholder="z. B. Luise"></div>
- <div><span class="lab">Deine Farbe</span>${colorRow(ps.length?COLORS[0]:COLORS[1])}</div>
- <button class="btn pri" data-act="join" style="min-height:52px;font-size:18px">Los geht's</button>
- <button class="btn ghost" data-act="logout">Anderen Code eingeben</button></div>`,1);bindColors()}
-function inviteSheet(){const txt=`Ich hab Quests für dich. Tritt meiner Crew bei Kiez Quests bei: ${inviteLink()} (Code ${fmtCode(code)})`;
- openSheet(`<h2 class="h2">Crew steht</h2><p class="sub" style="margin-top:0">Schick deinem Partner die Einladung. Wer den Link öffnet, ist in eurer Crew.</p>
+ openSheet(`<h2 class="h2">${t('whoT')}</h2><p class="sub" style="margin-top:0">Crew ${esc(fmtCode(code))}${ps.length?'. '+t('whoSub'):''}</p>${langRow()}
+ <div class="f" style="margin-top:14px">${ps.length?`<div class="row">${ps.map(p=>`<button class="pill" data-iam="${esc(p.id)}" style="border-color:${COLORS.includes(p.color)?p.color:COLORS[0]}">${esc(t('iam',p.nick))}</button>`).join('')}</div><p class="note">${t('orNew')}</p>`:''}
+ <div><label for="jn">${t('playerName')}</label><input class="in" id="jn" maxlength="16" placeholder="${esc(t('namePh'))}"></div>
+ <div><span class="lab">${t('yourColor')}</span>${colorRow(ps.length?COLORS[0]:COLORS[1])}</div>
+ <button class="btn pri" data-act="join" style="min-height:52px;font-size:18px">${t('letsGo')}</button>
+ <button class="btn ghost" data-act="logout">${t('otherCode')}</button></div>`,1);bindColors()}
+function inviteSheet(){const txt=t('inviteMsg',inviteLink())+` (Code ${fmtCode(code)})`;
+ openSheet(`<h2 class="h2">${t('crewReady')}</h2><p class="sub" style="margin-top:0">${t('crewReadySub')}</p>
  <div class="box" style="margin-top:0"><div class="code">${esc(fmtCode(code))}</div><p id="invtxt" style="word-break:break-all">${esc(txt)}</p></div>
- <div class="acts"><button class="btn pri" data-act="share">Einladung teilen</button><button class="btn" data-act="copyinv">Kopieren</button></div>
- <p class="note">Tipp für euch beide: In Safari auf Teilen → „Zum Home-Bildschirm“. Dann läuft Kiez Quests wie eine App, mit Mitteilungen. Beim ersten Öffnen dort einfach „Ich bin …“ antippen.</p>
- <div class="acts"><button class="btn ghost" data-act="close">Weiter zur Karte</button></div>`)}
+ <div class="acts"><button class="btn pri" data-act="share">${t('shareInv')}</button><button class="btn" data-act="copyinv">${t('copy')}</button></div>
+ <p class="note">${t('homeTip')}</p>
+ <div class="acts"><button class="btn ghost" data-act="close">${t('toMap')}</button></div>`)}
 function setSession(c,p){code=c;me=p;LS.set('code',c);LS.set('pid',p);firstLoad=!LS.get('init_'+c,false);connect()}
 function logout(){LS.del('code');LS.del('pid');code=null;me=null;ready=false;S.players={};S.quests={};render();startSheet()}
+function setLang(l){if(l===lang)return;lang=l;LS.set('lang',l);staticText();syncLang();map.setStyle(KQ.style);
+ if(sheetOpen()){const id=$('#jcode')?'start':($('#jn')?'who':null);if(id==='start')startSheet($('#jcode').value);else if(id==='who')whoSheet()}
+ draft=null;render()}
 
 /* ---------- Events ---------- */
-document.addEventListener('click',async e=>{
- const t=e.target.closest('button,[data-pick]');if(!t||t.closest('.maplibregl-popup'))return;
- const d=t.dataset;
- if(d.tab){tab=d.tab;LS.set('tab',tab);sel=null;if(tab==='new'&&!draft)draft=newDraft();render();$('#panel').scrollTop=0;return}
- if(d.tpl){const x=TPL.find(r=>r[0]===d.tpl);draft.icon=x[0];draft.title=x[0]==='star'?'':x[1];draft.note=x[2];draft.hearts=x[3];render();if(x[0]==='star')$('#ft')?.focus();return}
+document.addEventListener('click',e=>{
+ const tg=e.target.closest('button,[data-pick]');if(!tg||tg.closest('.maplibregl-popup'))return;
+ const d=tg.dataset;
+ if(d.tab){tab=d.tab;LS.set('tab',tab);sel=null;if(tab==='new'&&!draft)draft=newDraft();setCol(false);render();$('#panel').scrollTop=0;return}
+ if(d.lang){setLang(d.lang);return}
+ if(d.tpl){draft.icon=d.tpl;draft.title=d.tpl==='star'?'':tplTitle(d.tpl);draft.note=tplNote(d.tpl);draft.hearts=(TPL.find(r=>r[0]===d.tpl)||[,,2])[2];render();if(d.tpl==='star')$('#ft')?.focus();return}
  if(d.res){const r=draft.res[+d.res];draft.place=r;draft.res=[];draft.q='';render();map.flyTo({center:[r.lng,r.lat],zoom:16});return}
  if(d.h){draft.hearts=+d.h;render();return}
  if(d.u){draft.urg=draft.urg===+d.u?0:+d.u;render();return}
- if(d.dl!==undefined&&t.classList.contains('pill')){draft.dlk=d.dl;render();return}
+ if(d.dl!==undefined&&tg.classList.contains('pill')){draft.dlk=d.dl;render();return}
  if(d.to){draft.to=d.to;render();return}
  if(d.col){act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{color:d.col}});sync()});return}
- if(d.iam){setSession(code,d.iam);closeSheet();toast('Willkommen zurück, '+nick(d.iam)+'!');render();return}
+ if(d.iam){setSession(code,d.iam);closeSheet();toast(t('welcomeBack',nick(d.iam)));syncLang();render();return}
  const id=d.id,q=id&&S.quests[id];
  switch(d.act){
   case'close':closeSheet();return;
   case'unsel':sel=null;render();return;
-  case'share':{const txt=`Ich hab Quests für dich. Tritt meiner Crew bei Kiez Quests bei: ${inviteLink()}`;
-   if(navigator.share){navigator.share({title:'Kiez Quests',text:txt}).catch(()=>{})}else{navigator.clipboard.writeText(txt).then(()=>toast('Einladung kopiert.'),()=>toast('Kopieren ging nicht.'))}return}
-  case'copyinv':navigator.clipboard.writeText($('#invtxt').textContent).then(()=>toast('Kopiert.'),()=>toast('Kopieren ging nicht.'));return;
-  case'copycode':navigator.clipboard.writeText(fmtCode(code)).then(()=>toast('Code kopiert.'),()=>{});return;
-  case'usecode':{const c=$('#jcode').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<8){toast('Der Code hat 12 Zeichen.');return}
-   act(async()=>{const st=await rpc('kq_state',{p_code:c});code=c;LS.set('code',c);me=null;LS.del('pid');firstLoad=!LS.get('init_'+c,false);S.players={};(st.players||[]).forEach(p=>S.players[p.id]=p);S.quests={};(st.quests||[]).forEach(q=>S.quests[q.id]=q);ready=true;connect();whoSheet()});return}
-  case'create':{const n=$('#jn').value.trim();if(!n){toast('Wie heißt du?');$('#jn').focus();return}
+  case'share':{const txt=t('inviteMsg',inviteLink());if(navigator.share){navigator.share({title:'Kiez Quests',text:txt}).catch(()=>{})}else{navigator.clipboard.writeText(txt).then(()=>toast(t('invCopied')),()=>toast(t('copyFail')))}return}
+  case'copyinv':navigator.clipboard.writeText($('#invtxt').textContent).then(()=>toast(t('copied')),()=>toast(t('copyFail')));return;
+  case'copycode':navigator.clipboard.writeText(fmtCode(code)).then(()=>toast(t('codeCopied')),()=>{});return;
+  case'usecode':{const c=$('#jcode').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(c.length<8){toast(t('codeLen'));return}
+   act(async()=>{const st=await rpc('kq_state',{p_code:c});code=c;LS.set('code',c);me=null;LS.del('pid');firstLoad=!LS.get('init_'+c,false);S.players={};(st.players||[]).forEach(p=>S.players[p.id]=p);S.quests={};(st.quests||[]).forEach(x=>S.quests[x.id]=x);ready=true;connect();whoSheet()});return}
+  case'create':{const n=$('#jn').value.trim();if(!n){toast(t('whoName'));$('#jn').focus();return}
    act(async()=>{const r=await rpc('kq_create_crew',{p_nick:n,p_color:pickedColor()});setSession(r.code,r.player_id);await load();closeSheet();inviteSheet()});return}
-  case'join':{const n=$('#jn').value.trim();if(!n){toast('Wie heißt du?');$('#jn').focus();return}
-   act(async()=>{const r=await rpc('kq_join',{p_code:code,p_nick:n,p_color:pickedColor()});setSession(code,r.player_id);closeSheet();await load();sync();toast('Willkommen in der Crew, '+n+'!');if(!pos&&LS.get('geo',null)!==false)startGeo(false)});return}
+  case'join':{const n=$('#jn').value.trim();if(!n){toast(t('whoName'));$('#jn').focus();return}
+   act(async()=>{const r=await rpc('kq_join',{p_code:code,p_nick:n,p_color:pickedColor()});setSession(code,r.player_id);closeSheet();await load();sync();toast(t('welcome',n));if(!pos&&LS.get('geo',null)!==false)startGeo(false)});return}
   case'logout':logout();return;
-  case'pickplace':startPick('Tippe auf einen Laden oder Ort',(place,upd)=>{if(!draft)return;draft.place=place;if(tab==='new')render()});return;
-  case'hereplace':if(pos){draft.place={name:'Mein Standort',addr:'',lat:+pos.lat.toFixed(6),lng:+pos.lng.toFixed(6)};reverse(draft.place).then(()=>render());render()}return;
+  case'pickplace':startPick(t('pickTap'),(place,upd)=>{if(!draft)return;draft.place=place;if(tab==='new')render();if(!upd)setCol(false)});return;
+  case'hereplace':if(pos){draft.place={name:t('myLoc'),addr:'',lat:+pos.lat.toFixed(6),lng:+pos.lng.toFixed(6)};reverse(draft.place).then(()=>render());render()}return;
   case'clearplace':draft.place=null;render();return;
-  case'pickbase':startPick('Tippe auf dein Zuhause',(place,upd)=>{if(!upd)act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{base:{lat:place.lat,lng:place.lng}}});await load();toast('Basis gesetzt.')})});return;
-  case'herebase':act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{base:{lat:+pos.lat.toFixed(5),lng:+pos.lng.toFixed(5)}}});await load();toast('Basis gesetzt.')});return;
-  case'savenick':{const n=$('#nn').value.trim().slice(0,16);if(!n){toast('Name fehlt.');return}act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{nick:n}});sync();toast('Gespeichert.')});return}
+  case'pickbase':startPick(t('pickHome'),(place,upd)=>{if(!upd)act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{base:{lat:place.lat,lng:place.lng}}});await load();setCol(false);toast(t('baseDone'))})});return;
+  case'herebase':act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{base:{lat:+pos.lat.toFixed(5),lng:+pos.lng.toFixed(5)}}});await load();toast(t('baseDone'))});return;
+  case'savenick':{const n=$('#nn').value.trim().slice(0,16);if(!n){toast(t('nameMissing'));return}act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{nick:n}});sync();toast(t('saved'))});return}
   case'push':enablePush();return;
-  case'poke':act(async()=>{await rpc('kq_poke',{p_code:code,p_actor:me,p_target:id});toast(nick(id)+' wurde angestupst (falls Mitteilungen an sind).')});return;
+  case'poke':act(async()=>{await rpc('kq_poke',{p_code:code,p_actor:me,p_target:id});toast(t('poked',nick(id)))});return;
   case'send':sendQuest();return;
   case'accept':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'accept'});sync();if(validPlace(q.place)&&!pos)startGeo(false)});return;
   case'decline':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'decline'});sync()});return;
   case'done':proofSheet(id);return;
-  case'sendproof':{const note=$('#pnote').value.trim().slice(0,120);act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'done',p_note:note,p_img:proofImg||null});closeSheet();sync();toast(q.from_id===me?'Erledigt. Jetzt unter „Für mich“ bestätigen.':'Beweis verschickt.')});return}
-  case'confirm':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'confirm'});notified.add(id+':confirmed');saveNotified();sel=null;chime();celebrate(q.to_id===me?'Mission erfüllt':'Mission bestätigt',`${ic('heart')} +${num(q.hearts,1,5)} für ${esc(nick(q.to_id))}`);sync()});return;
+  case'sendproof':{const note=$('#pnote').value.trim().slice(0,120);act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'done',p_note:note,p_img:proofImg||null});closeSheet();sync();toast(q.from_id===me?t('selfDone'):t('proofSent'))});return}
+  case'confirm':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'confirm'});notified.add(id+':confirmed');saveNotified();sel=null;chime();celebrate(q.to_id===me?t('passed'):t('confirmedT'),`${ic('heart')} ${esc(t('heartsFor',num(q.hearts,1,5),nick(q.to_id)))}`);sync()});return;
   case'redo':act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'redo'});sync()});return;
-  case'withdraw':if(t.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'withdraw'});sel=null;sync();toast('Quest zurückgezogen.')})}else{t.dataset.sure='1';t.textContent='Wirklich?'}return;
-  case'remove':if(t.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'remove'});sync()})}else{t.dataset.sure='1';t.textContent='Löschen?'}return;
+  case'withdraw':if(tg.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'withdraw'});sel=null;sync();toast(t('withdrawn'))})}else{tg.dataset.sure='1';tg.textContent=t('sure')}return;
+  case'remove':if(tg.dataset.sure){act(async()=>{await rpc('kq_quest_act',{p_code:code,p_actor:me,p_id:id,p_action:'remove'});sync()})}else{tg.dataset.sure='1';tg.textContent=t('del')+'?'}return;
   case'again':startNew({icon:safeIcon(q.icon),title:q.title,note:q.note||'',hearts:num(q.hearts,1,5),urg:num(q.urg,0,3),place:validPlace(q.place)?q.place:null,to:q.to_id});return;
  }
- if(d.pick&&!e.target.closest('a,button'))select(d.pick,true)});
+ if(d.pick&&!e.target.closest('a,button')){if(tg.closest('#mapcard')){setCol(false);select(d.pick,false)}else select(d.pick,true)}});
 document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f&&draft)draft[f]=e.target.value;if(e.target.id==='fs'&&draft)search(e.target.value)});
 document.addEventListener('change',async e=>{
  if(e.target.id==='shareloc'){const on=e.target.checked;act(async()=>{await rpc('kq_player_update',{p_code:code,p_player:me,p_patch:{share_loc:on}});if(on){lastLocSent=null;startGeo(false)}await load();if(on)shareLoc();sync()});return}
- if(e.target.id!=='pfile')return;const f=e.target.files[0];if(!f)return;const dp=$('#drop');dp.querySelector('span')&&(dp.querySelector('span').textContent='Bild wird verkleinert …');
- try{proofImg=await compress(f);if(!proofImg)throw 0;dp.innerHTML=`<img alt="Vorschau" src="${proofImg}"><input type="file" accept="image/*" id="pfile">`}catch(_){proofImg='';dp.innerHTML=`<span>Das Bild ging nicht. Versuch ein anderes.</span><input type="file" accept="image/*" id="pfile">`}});
+ if(e.target.id!=='pfile')return;const f=e.target.files[0];if(!f)return;const dp=$('#drop');const sp=dp.querySelector('span');if(sp)sp.textContent=t('shrinking');
+ try{proofImg=await compress(f);if(!proofImg)throw 0;dp.innerHTML=`<img alt="" src="${proofImg}"><input type="file" accept="image/*" id="pfile">`}catch(_){proofImg='';dp.innerHTML=`<span>${t('badImg')}</span><input type="file" accept="image/*" id="pfile">`}});
 $('#sheetbg').addEventListener('click',e=>{if(e.target.id==='sheetbg'&&!e.currentTarget.dataset.lock)closeSheet()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code)load()});
 window.addEventListener('online',()=>code&&load());
+window.addEventListener('resize',()=>{if(!mobile())$('#app').classList.remove('col')});
 setInterval(()=>{if(!document.hidden&&code)load()},20000);
 setInterval(()=>{if(ready&&!sheetOpen()&&['mine','sent'].includes(tab)&&qs().some(q=>q.deadline))render()},30000);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e));
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='kq-sync')load();if(e.data?.type==='kq-open'){const u=new URL(e.data.url);const id=u.searchParams.get('q');load().then(()=>id&&select(id,true))}})}
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='kq-sync')load();if(e.data?.type==='kq-open'){const u=new URL(e.data.url);const id=u.searchParams.get('q');load().then(()=>{if(id){setCol(false);select(id,true)}})}})}
 
 /* ---------- Start ---------- */
 (function boot(){
+ staticText();
  const m=location.hash.match(/join=([A-Za-z0-9-]+)/);
  if(m){const c=m[1].replace(/-/g,'').toUpperCase();history.replaceState(null,'',location.pathname+location.search);
   if(c!==code){code=c;me=null;LS.set('code',c);LS.del('pid');firstLoad=!LS.get('init_'+c,false)}}

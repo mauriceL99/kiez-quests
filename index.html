@@ -39,6 +39,7 @@
  <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></symbol>
 </svg>
 
@@ -56,11 +57,11 @@
   </div>
   <div class="banner" id="banner" role="status"></div>
   <div class="mapcard" id="mapcard"></div>
-  <div class="pick" id="pick"><svg class="ic"><use href="#i-pin"/></svg><span id="picktxt">Tippe auf einen Laden oder Ort</span><button id="pickx">Abbrechen</button></div>
+  <div class="pick" id="pick"><svg class="ic"><use href="#i-pin"/></svg><span id="picktxt"></span><button id="pickx"></button></div>
  </section>
  <section class="panel" id="panel">
-  <nav class="tabs" role="tablist" id="tabs"></nav>
-  <div id="view"><p class="sub" style="margin:14px 2px">Lade …</p></div>
+  <div id="panelhead"><button id="grab" class="grab" aria-label="Liste ein-/ausklappen"></button><nav class="tabs" role="tablist" id="tabs"></nav></div>
+  <div id="view"><p class="sub" style="margin:14px 2px">…</p></div>
  </section>
 </div>
 <div class="sheetbg" id="sheetbg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
